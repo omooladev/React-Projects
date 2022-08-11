@@ -1,0 +1,28 @@
+.tours-container {
+  margin-top: 5rem;
+}
+
+.our-tours {
+  font-weight: bolder;
+  font-size: 2rem;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+#line {
+  height: 0.3rem;
+  width: 6rem;
+  background-color: rgb(27, 146, 211);
+  margin: 0 auto;
+}
+
+.button {
+  background-color: rgb(76, 76, 212);
+  outline: none;
+  border: none;
+  display: block;
+  margin: 1rem auto;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+}

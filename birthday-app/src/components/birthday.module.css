@@ -1,0 +1,28 @@
+.birthday-container {
+  background-color: white;
+  padding: 1rem 5%;
+  width: 90vw;
+  max-width: 40rem;
+  margin: 5rem auto;
+}
+
+.birthday-header {
+  font-weight: normal;
+  padding: 1rem 0;
+}
+
+.clear-button {
+  background-color: rgb(198, 103, 119);
+  width: 100%;
+  color: white;
+  display: block;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  padding: 1rem 0;
+}
+
+.no-birthday {
+  font-size: 1.2rem;
+  font-weight: bold;
+}

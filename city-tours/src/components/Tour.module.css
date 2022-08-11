@@ -1,0 +1,59 @@
+.tour-container {
+  background-color: white;
+  height: auto;
+  width: 100%;
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+
+.image-container {
+  height: 40vh;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.tour-name-container {
+  padding: 1rem 5%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.name {
+  font-size: 1rem;
+}
+.price {
+  background-color: skyblue;
+  color: rgb(93, 93, 192);
+  padding: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.info-container {
+  padding: 0rem 5%;
+}
+.info-container p {
+  display: inline;
+  /* line-height: 1.5rem; */
+  font-size: 0.9rem;
+
+  word-wrap: normal;
+}
+.info-container span {
+  padding: 0 0.5rem;
+  color: blue;
+  cursor: pointer;
+}
+.button {
+  background-color: transparent;
+  color: red;
+  border: 1px solid red;
+  outline: none;
+  cursor: pointer;
+  padding: 0.5rem 3rem;
+  display: block;
+
+  margin: 1rem auto;
+}

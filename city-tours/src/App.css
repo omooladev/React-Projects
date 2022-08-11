@@ -1,0 +1,12 @@
+.container {
+  width: 90vw;
+  max-width: 40rem;
+  margin: 5rem auto;
+}
+
+.error {
+  color: red;
+  text-align: center;
+  margin-top: 5rem;
+  line-height: 2.5rem;
+}
