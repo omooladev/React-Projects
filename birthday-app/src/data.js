@@ -15,7 +15,7 @@ const data = {
     },
     {
       id: 2,
-      name: "emmanuel victoria",
+      name: "omosuyi adewole",
       age: 18,
       picture: image2,
     },
@@ -33,7 +33,7 @@ const data = {
     },
     {
       id: 5,
-      name: "elon musk",
+      name: "omosuyi daniel",
       age: 55,
       picture: image5,
     },
