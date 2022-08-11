@@ -1,5 +1,7 @@
 # City Tours
 
+## Application that lets you find different locations where you can have a tour
+
 [click here](https://city-tours-01.netlify.app/)
 to view the website online
 
@@ -16,3 +18,4 @@ to view the website online
 - Run "npm install"
 - After installation of all the dependencies
 - Run "npm start"
+- Congratulations.
