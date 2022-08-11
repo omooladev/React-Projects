@@ -1,6 +1,6 @@
 # Birthday Application
 
-## This is a Practice application that shows the birthday of users. Although the data is not dynamic
+## This is a Practice application that shows the birthday of users.
 
 [click here](https://birth-day-app.netlify.app/)
 to view the website online
