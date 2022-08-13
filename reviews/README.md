@@ -7,7 +7,7 @@ view the website online
 
 ### A screenshot of the website is shown below
 
-![Screenshot of the website](./src/)
+![Screenshot of the website](./src/assets/appImage.png)
 
 ## Installation
 
