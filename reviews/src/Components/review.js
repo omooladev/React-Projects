@@ -4,7 +4,7 @@ import { FaQuoteRight } from "react-icons/fa";
 import styles from "./review.module.css";
 
 const Review = (props) => {
-  const { id, name, job, image, text } = props;
+  const {name, job, image, text } = props;
 
   return (
     <>
