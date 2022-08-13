@@ -1,0 +1,38 @@
+.reviews-container {
+  background-color: white;
+  margin: 3rem 0;
+  padding: 1.6rem 0;
+  width: 100%;
+}
+
+.button-container {
+  text-align: center;
+}
+.button-container button {
+  outline: none;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+}
+.button-container button:disabled {
+  cursor: not-allowed;
+}
+.button-container button:disabled .icons {
+  color: #ccc;
+}
+.icons {
+  color: rgb(116, 156, 187);
+  font-size: 1.4rem;
+  margin: 0 0.6rem;
+}
+
+.button {
+  background-color: rgb(116, 156, 187);
+  outline: none;
+  border: none;
+  padding: 0.5rem 1.4rem;
+  display: block;
+  margin: 1rem auto;
+  color: rgb(232, 232, 233);
+  cursor: pointer;
+}
