@@ -2,7 +2,8 @@
 
 ## Application that shows you the reviews of people
 
-<!-- [click here](https://) to view the website online -->
+[click here](https://reviews-01.netlify.app/) to
+view the website online
 
 ### A screenshot of the website is shown below
 
