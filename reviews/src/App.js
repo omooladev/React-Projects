@@ -1,5 +1,6 @@
 import "./App.css";
 import Reviews from "./Components/reviews";
+import data from "./data";
 
 const App = () => {
   return (
@@ -8,7 +9,7 @@ const App = () => {
         <h1 id="our-review">Our Reviews</h1>
         <p id="line"></p>
       </div>
-      <Reviews />
+      <Reviews data={data} />
     </section>
   );
 };

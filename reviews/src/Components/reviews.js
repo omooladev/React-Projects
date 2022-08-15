@@ -7,14 +7,13 @@ import {
 //? styles
 import styles from "./reviews.module.css";
 
-//? data
-import data from "../data";
 import Review from "./review";
-const Reviews = () => {
+const Reviews = (props) => {
+  const { data } = props;
+
   const [reviewNumber, setReviewNumber] =
     useState(0);
   const lengthOfData = data.length;
-  console.log(lengthOfData);
   const nextPerson = () => {
     if (reviewNumber < lengthOfData - 1) {
       setReviewNumber((prevData) => {
