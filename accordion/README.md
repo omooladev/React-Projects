@@ -2,7 +2,7 @@
 
 ## Accordion done in reactjs
 
-[click here](https://reviews-01.netlify.app/) to
+[click here](https://accordion-01.netlify.app/) to
 view the website online
 
 ### A screenshot of the website is shown below
