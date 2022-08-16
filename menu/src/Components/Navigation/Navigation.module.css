@@ -1,0 +1,28 @@
+.navigation {
+  margin: 2rem 0;
+
+  width: 30%;
+  margin: 0 auto;
+}
+.navigation ul {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.navigation ul li {
+  list-style: none;
+  color: rgb(162, 108, 8);
+  cursor: pointer;
+  font-size: 1.1rem;
+  text-align: center;
+  border-radius: 4px;
+  padding: 0.3rem 0.5rem;
+  text-transform: capitalize;
+}
+.navigation ul li:hover {
+  transition: 0.8s ease;
+  color: white;
+  background-color: rgb(162, 108, 8);
+}

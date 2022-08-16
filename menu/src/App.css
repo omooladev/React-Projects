@@ -1,0 +1,22 @@
+.container {
+  width: 90vw;
+  margin: 2rem auto;
+  padding: 2rem 0;
+  max-width: 80rem;
+}
+
+.container header {
+  text-align: center;
+  padding: 0.8rem 0;
+}
+.container header h1 {
+  font-size: 2.5rem;
+}
+
+.container #line {
+  height: 0.3rem;
+  width: 5rem;
+  text-align: center;
+  margin: 1rem auto;
+  background-color: rgb(162, 108, 8);
+}
