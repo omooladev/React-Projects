@@ -2,7 +2,7 @@
 
 ## Application that fetches data and display it
 
-[click here](https://menus-01.netlify.app/) to view the website online
+[click here](https://experience-01.netlify.app/) to view the website online
 
 ### A screenshot of the website is shown below
 
