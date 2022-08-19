@@ -1,0 +1,132 @@
+li {
+  list-style: none;
+}
+.experience-container {
+  background-color: transparent;
+  display: flex;
+  flex-direction: row;
+  align-items: top;
+  justify-content: space-between;
+  margin: 3rem 0;
+  width: 100%;
+}
+
+.experience-container .nav-container {
+  background-color: transparent;
+  flex-basis: 20%;
+}
+.experience-container .nav-container li.active {
+  color: rgb(9, 170, 176);
+  border-left: 3px solid rgb(9, 170, 176);
+}
+.experience-container .nav-container li {
+  list-style: none;
+  text-align: center;
+  padding: 0.5rem 0;
+  color: black;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.experience-container .nav-container li:hover {
+  color: rgb(9, 170, 176);
+  transition: 1s ease;
+  border-left: 3px solid rgb(9, 170, 176);
+}
+
+.experience-container .profile-container {
+  flex-basis: 80%;
+}
+.experience-container .profile-container #title {
+  color: black;
+  font-size: 1.7rem;
+  font-weight: normal;
+}
+.experience-container
+  .profile-container
+  #company {
+  font-weight: normal;
+  background-color: rgb(177, 204, 208);
+  display: inline-block;
+  padding: 0.2rem 0.9rem;
+  margin: 0.5rem 0;
+}
+.experience-container .profile-container #dates {
+  padding: 0.4rem 0rem;
+  font-weight: normal;
+  font-size: 1rem;
+}
+.duties {
+  margin: 1.5rem 0;
+}
+.duties li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+
+.duties li p {
+  padding: 0 2rem;
+}
+
+#icon {
+  color: rgb(9, 170, 176);
+  width: 4rem;
+}
+
+.button-container {
+  margin: 3rem 0;
+  text-align: center;
+  display: block;
+}
+.button-container button {
+  background-color: rgb(9, 170, 176);
+
+  outline: none;
+  border: none;
+  color: white;
+  padding: 0.5rem 4rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .experience-container {
+    flex-direction: column;
+    align-items: top;
+    justify-content: space-between;
+    width: 90%;
+    margin: 1rem auto;
+  }
+  .experience-container .nav-container {
+    display: flex;
+    justify-content: space-around;
+    width: 60%;
+    margin: 2rem auto;
+  }
+  .experience-container .nav-container li.active {
+    color: rgb(9, 170, 176);
+    border-left: 0px;
+    border-bottom: 3px solid rgb(9, 170, 176);
+  }
+  .experience-container .nav-container li:hover {
+    transition: 1s ease;
+    border-left: 0px;
+    border-bottom: 3px solid rgb(9, 170, 176);
+  }
+}
+@media (max-width: 600px) {
+  .experience-container .nav-container {
+    width: 80%;
+  }
+  .experience-container
+    .profile-container
+    #title {
+    font-size: 1.3rem;
+  }
+  .experience-container
+    .profile-container
+    #company {
+    font-size: 1.0rem;
+  }
+}
