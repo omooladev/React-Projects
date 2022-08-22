@@ -43,6 +43,13 @@ const App = () => {
     });
 
     setItems(newItems);
+    const newMessage = {
+      type: "success",
+      name: "Edited Item successfully",
+    };
+    setMessage((prevMessage) => {
+      return { ...prevMessage, ...newMessage };
+    });
   };
 
   const getErrorHandler = (error) => {
