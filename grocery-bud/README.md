@@ -1,8 +1,8 @@
-# Grcery Bud
+# Grocery Bud
 
 ## Application that lets you save your grocery list
 
-[click here](https://city-tours-01.netlify.app/)
+[click here](https://grocery-bud-01.netlify.app/)
 to view the website online
 
 ### A screenshot of the website is shown below
