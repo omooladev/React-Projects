@@ -1,0 +1,147 @@
+import { useState, useEffect } from "react";
+import GroceryForm from "./Components/GroceryForm/GroceryForm";
+import GroceryItem from "./Components/GroceryItem/GroceryItem";
+import "./App.css";
+const getLocalStorage = () => {
+  let items = localStorage.getItem(
+    "grocery-items"
+  );
+  if (items) {
+    items = JSON.parse(items);
+    console.log(items);
+    return items;
+  }
+
+  return [];
+};
+const App = () => {
+  const [message, setMessage] = useState({
+    type: "",
+    name: "",
+  });
+  const [isEditing, setIsEditing] =
+    useState(false);
+  const [items, setItems] = useState(
+    getLocalStorage()
+  );
+  const [editInfo, setEditInfo] = useState({
+    id: "",
+    item: "",
+  });
+  const isEditingHandler = (bool, id, item) => {
+    setIsEditing(bool);
+    setEditInfo((prevInfo) => {
+      return { ...prevInfo, id, item };
+    });
+  };
+  const editItemHandler = (newItem, id) => {
+    const newItems = items.map((item) => {
+      if (item.id === id) {
+        return { id, item: newItem };
+      }
+      return item;
+    });
+
+    setItems(newItems);
+  };
+
+  const getErrorHandler = (error) => {
+    setMessage((prevMessage) => {
+      return { ...prevMessage, ...error };
+    });
+  };
+  const getItemHandler = (item) => {
+    setItems((prevItem) => {
+      return [
+        { id: Math.random(), item: item },
+        ...prevItem,
+      ];
+    });
+  };
+  const deleteItemHandler = (id) => {
+    const newItem = items.filter((item) => {
+      return item.id !== id;
+    });
+    setItems(newItem);
+    const newMessage = {
+      type: "success",
+      name: "item deleted successfully",
+    };
+    setMessage((prevMessage) => {
+      return { ...prevMessage, ...newMessage };
+    });
+  };
+
+  const clearItemsHandler = () => {
+    setItems([]);
+    const newMessage = {
+      type: "success",
+      name: "All items cleared successfully",
+    };
+    setMessage((prevMessage) => {
+      return { ...prevMessage, ...newMessage };
+    });
+  };
+  useEffect(() => {
+    const timeOut = setTimeout(() => {
+      setMessage((prevMessage) => {
+        return {
+          ...prevMessage,
+          type: "",
+          name: "",
+        };
+      });
+    }, 2500);
+    return () => {
+      clearTimeout(timeOut);
+    };
+  }, [message]);
+  useEffect(() => {
+    localStorage.setItem(
+      "grocery-items",
+      JSON.stringify(items)
+    );
+  }, [items]);
+  return (
+    <section className="container">
+      {message &&
+        message.name.trim().length > 1 && (
+          <p
+            id={
+              message.type === "success"
+                ? "sucess"
+                : "error"
+            }
+          >
+            {message.name}
+          </p>
+        )}
+
+      <h1 id="grocery-header">Grocery Bud</h1>
+      <GroceryForm
+        getError={getErrorHandler}
+        getItem={getItemHandler}
+        isEditing={isEditing}
+        editInfo={editInfo}
+        onEditItem={editItemHandler}
+        onEditing={(bool) => setIsEditing(bool)}
+      />
+      <GroceryItem
+        items={items}
+        onDelete={deleteItemHandler}
+        onEditing={isEditingHandler}
+      />
+      {items.length > 0 && (
+        <button
+          type="button"
+          id="clear-button"
+          onClick={clearItemsHandler}
+        >
+          Clear Items
+        </button>
+      )}
+    </section>
+  );
+};
+
+export default App;

@@ -1,0 +1,38 @@
+.grocery-form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.grocery-form .form-controls {
+  flex-basis: 70%;
+}
+.grocery-form .form-controls input {
+  width: 100%;
+  outline: none;
+  border: none;
+  background-color: rgb(217, 236, 246);
+  padding: 0.5rem 0.6rem;
+  font-size: 1.2rem;
+  border: 1px solid white;
+}
+.grocery-form .form-controls input:focus {
+  border: 1px solid rgb(112, 108, 108);
+}
+
+.grocery-form .form-action {
+  flex-basis: 20%;
+}
+
+.grocery-form .form-action button {
+  width: 100%;
+  background-color: rgb(140, 195, 224);
+  padding: 0.5rem;
+  font-size: 1rem;
+  text-align: center;
+  color: rgb(19, 18, 18);
+}
