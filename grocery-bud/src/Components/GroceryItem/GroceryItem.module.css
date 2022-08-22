@@ -40,3 +40,12 @@
   .icon#delete-icon {
   color: red;
 }
+@media (max-width: 450px) {
+  .grocery-item p {
+    flex-basis: 80%;
+    font-size: 1rem;
+  }
+  .grocery-item .button-container {
+    flex-basis: 20%;
+  }
+}
