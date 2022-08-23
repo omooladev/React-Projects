@@ -1,28 +1,30 @@
 import { useState } from "react";
+import Card from "../UI/Card";
 //? styles
-import styles from "./birthday.module.css";
-
-//? data
-import data from "../data";
+import styles from "./Birthday.module.css";
 
 //? components
-import Profile from "./UI/profile";
-const Birthday = () => {
+import Profile from "../Profile/Profile";
+const Birthday = (props) => {
+  const { data } = props;
+  const lastUpdate = "23rd August 2022";
   let originalLengthOfData =
     data.lengthOfData || 0;
   const [lengthOfData, setLengthOfData] =
     useState(originalLengthOfData);
   const clearDataHandler = () => {
-    setLengthOfData((prevData) => {
-      return (prevData = 0);
-    });
+    setLengthOfData(0);
   };
   return (
-    <section
+    <Card
       className={styles["birthday-container"]}
     >
       {lengthOfData >= 1 && (
-        <h1 className={styles["birthday-header"]}>
+        <h1
+          className={
+            styles["birthday-container__header"]
+          }
+        >
           {lengthOfData + " birthdays today"}
         </h1>
       )}
@@ -36,7 +38,13 @@ const Birthday = () => {
           );
         })}
       {lengthOfData < 1 && (
-        <p className={styles["no-birthday"]}>
+        <p
+          className={
+            styles[
+              "birthday-container__no-birthday"
+            ]
+          }
+        >
           No birthday Available
         </p>
       )}
@@ -49,7 +57,10 @@ const Birthday = () => {
           Clear All
         </button>
       )}
-    </section>
+      <p id={styles["last-update"]}>
+        Last Updated: <span>{lastUpdate}</span>
+      </p>
+    </Card>
   );
 };
 

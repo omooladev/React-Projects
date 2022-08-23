@@ -1,17 +1,16 @@
 .birthday-container {
-  background-color: white;
   padding: 1rem 5%;
   width: 90vw;
   max-width: 40rem;
   margin: 5rem auto;
 }
 
-.birthday-header {
+.birthday-container .birthday-container__header {
   font-weight: normal;
   padding: 1rem 0;
 }
 
-.clear-button {
+.birthday-container .clear-button {
   background-color: rgb(198, 103, 119);
   width: 100%;
   color: white;
@@ -22,7 +21,16 @@
   padding: 1rem 0;
 }
 
-.no-birthday {
+.birthday-container .no-birthday {
   font-size: 1.2rem;
   font-weight: bold;
+}
+
+#last-update {
+  text-align: center;
+  font-weight: bold;
+  padding: 1rem 0;
+}
+#last-update span {
+  color: orangered;
 }

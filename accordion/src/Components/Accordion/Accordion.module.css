@@ -9,7 +9,6 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  cursor: pointer;
 }
 .question-container__accordion-question h3 {
   font-size: 1rem;

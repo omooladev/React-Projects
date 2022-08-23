@@ -1,7 +1,7 @@
-import Birthday from "./components/birthday";
-
+import Birthday from "./components/Birthday/Birthday";
+import data from "./data";
 const App = () => {
-  return <Birthday/>
+  return <Birthday data={data} />;
 };
 
 export default App;

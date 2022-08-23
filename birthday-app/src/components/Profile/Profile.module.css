@@ -1,16 +1,17 @@
-.profile {
+.birthday-container__profile {
   display: flex;
   flex-direction: row;
   margin: 1rem 0;
 }
 
-.profile .image {
+.birthday-container__profile .image {
   width: 7rem;
   height: 7rem;
   overflow: hidden;
   border-radius: 50%;
+  background-color: #eee;
 }
-.profile .image img {
+.birthday-container__profile .image img {
   width: 7rem;
   height: 7rem;
 }
