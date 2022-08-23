@@ -1,11 +1,12 @@
-import Accordion from "./accordion";
+import Accordion from "../Accordion/Accordion";
+import Card from "../UI/Card";
 
-import styles from "./questions.module.css";
+import styles from "./Questions.module.css";
 const Questions = (props) => {
   const { questions } = props;
 
   return (
-    <div
+    <Card
       className={styles["questions-container"]}
     >
       {questions.map((question) => {
@@ -16,7 +17,7 @@ const Questions = (props) => {
           />
         );
       })}
-    </div>
+    </Card>
   );
 };
 

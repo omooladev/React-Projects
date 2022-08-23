@@ -1,19 +1,20 @@
-.accordion {
+.question-container__accordion {
   margin: 1rem 0;
   padding: 1rem 5%;
   box-shadow: rgb(177, 166, 166) 1px 1px 10px 1px;
 }
 
-.question-header {
+.question-container__accordion-question {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  cursor: pointer;
 }
-.question-header h3 {
+.question-container__accordion-question h3 {
   font-size: 1rem;
 }
-.question-header button {
+.question-container__accordion-question button {
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -22,12 +23,17 @@
   border: none;
   cursor: pointer;
   padding: 0.4rem;
+  background-color: #eee;
+}
+.question-container__accordion-question
+  button:active {
+  background-color: #eee;
 }
 .icons {
   color: rgb(189, 88, 88);
   font-size: 1.1rem;
 }
 
-#info {
+.question-container__accordion-answer {
   padding: 1rem 0;
 }

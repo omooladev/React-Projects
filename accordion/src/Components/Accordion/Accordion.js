@@ -4,7 +4,8 @@ import {
 } from "react-icons/ai";
 import { useState } from "react";
 //? styles
-import styles from "./accordion.module.css";
+import styles from "./Accordion.module.css";
+import Card from "../UI/Card";
 
 const Accordion = (props) => {
   const { title, info } = props;
@@ -16,8 +17,18 @@ const Accordion = (props) => {
     });
   };
   return (
-    <div className={styles["accordion"]}>
-      <div className={styles["question-header"]}>
+    <Card
+      className={
+        styles["question-container__accordion"]
+      }
+    >
+      <div
+        className={
+          styles[
+            "question-container__accordion-question"
+          ]
+        }
+      >
         <h3>{title}</h3>
         <button
           type="button"
@@ -38,9 +49,17 @@ const Accordion = (props) => {
       {!Info ? (
         <p></p>
       ) : (
-        <p id={styles["info"]}>{info}</p>
+        <p
+          className={
+            styles[
+              "question-container__accordion-answer"
+            ]
+          }
+        >
+          {info}
+        </p>
       )}
-    </div>
+    </Card>
   );
 };
 

@@ -1,5 +1,4 @@
 .container {
-  background-color: white;
   width: 90vw;
   max-width: 50rem;
   margin: 4rem auto;
@@ -7,4 +6,12 @@
 }
 .header {
   font-size: 1.2rem;
+}
+
+#last-update {
+  text-align: center;
+  font-weight:bold
+}
+#last-update span {
+  color:orangered
 }
