@@ -1,0 +1,35 @@
+.expenses-expenseList__expenseItem {
+  background-color: rgb(85, 51, 51);
+  margin: 1rem 0;
+  border-radius: 0.6rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  padding: 0.5rem;
+}
+.expenses-expenseList__expenseItem__title {
+  color: white;
+  text-transform: capitalize;
+  font-size: 1.2rem;
+  flex-basis: 70%;
+  padding: 0 1rem;
+}
+.expenses-expenseList__expenseItem__amount {
+  background-color: rgb(86, 1, 31);
+  border: 0.1rem solid white;
+  border-radius: 0.6rem;
+  color: white;
+  font-size: 1.2rem;
+  padding: 0.4rem 0.6rem;
+  width: 15%;
+  text-align: center;
+}
+@media (max-width: 850px) {
+  .expenses-expenseList__expenseItem__title {
+    flex-basis: 55%;
+  }
+  .expenses-expenseList__expenseItem__amount {
+    width: 25%;
+  }
+}

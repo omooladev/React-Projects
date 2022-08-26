@@ -1,4 +1,4 @@
-import Accordion from "../Accordion/Accordion";
+import Accordion from "./Accordion";
 import Card from "../UI/Card";
 
 import styles from "./Questions.module.css";

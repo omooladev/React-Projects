@@ -1,0 +1,48 @@
+.new-expense__form {
+  background-color: transparent;
+}
+.new-expense__form__controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.new-expense__form__control {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  margin: 0.5rem 0;
+}
+.new-expense__form__control label {
+  padding: 0.3rem 0;
+}
+.new-expense__form__control__input {
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  width: 15rem;
+}
+.new-expense__form__actions {
+  padding: 1rem 0;
+}
+.new-expense__form__actions button {
+  background-color: rgb(75, 4, 47);
+  color: white;
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+  margin: 0 auto;
+  display: block;
+  width: 15rem;
+}
+
+@media (max-width: 850px) {
+  .new-expense__form__controls {
+    justify-content: center;
+  }
+  .new-expense__form__control {
+    margin: 0.5rem 0.5rem;
+  }
+  .new-expense__form__control__input {
+    width: 20rem;
+  }
+}

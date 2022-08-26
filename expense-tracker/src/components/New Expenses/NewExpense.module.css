@@ -1,0 +1,16 @@
+.new-expense {
+  background-color: rgb(182, 110, 173);
+  padding: 0 5%;
+  width: 90%;
+  max-width: 50rem;
+  margin: 1rem auto;
+  padding: 1rem 1%;
+}
+.new-expense__button {
+  background-color: rgb(75, 4, 47);
+  color: white;
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+  margin: 0 auto;
+  display: block;
+}

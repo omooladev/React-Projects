@@ -1,0 +1,13 @@
+.expenses {
+  background-color: black;
+  padding: 0 5%;
+  width: 90%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem 1%;
+}
+
+#not-found {
+  color: white;
+  text-align: center;
+}
