@@ -2,7 +2,7 @@
 
 ## A responsive website that let users track their expenses
 
-[click here](https://experience-01.netlify.app/)
+[click here](https://expense-tracker-01-01.netlify.app/)
 to view the website online
 
 ### A screenshot of the website is shown below
