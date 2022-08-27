@@ -7,7 +7,7 @@ const NewExpense = (props) => {
   const [
     showNewExpenseForm,
     setShowNewExpenseForm,
-  ] = useState(false); //TODO change to false later
+  ] = useState(true); //TODO change to false later
   const showNewExpenseFormHandler = () => {
     setShowNewExpenseForm(true);
   };

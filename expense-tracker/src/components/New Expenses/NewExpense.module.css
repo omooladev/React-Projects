@@ -1,10 +1,9 @@
 .new-expense {
   background-color: rgb(182, 110, 173);
-  padding: 0 5%;
   width: 90%;
   max-width: 50rem;
+  padding: 1rem 5%;
   margin: 1rem auto;
-  padding: 1rem 1%;
 }
 .new-expense__button {
   background-color: rgb(75, 4, 47);
