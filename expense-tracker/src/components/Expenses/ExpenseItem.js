@@ -22,6 +22,7 @@ const ExpenseItem = (props) => {
       >
         {title}
       </h2>
+
       <h2
         className={
           styles[

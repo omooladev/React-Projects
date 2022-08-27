@@ -4,7 +4,6 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  
 }
 #expenses-filter__filterByYear {
   color: white;
@@ -14,4 +13,5 @@
   padding: 0.3rem 0.6rem;
   font-size: 1rem;
   outline: none;
+  background-color: white;
 }

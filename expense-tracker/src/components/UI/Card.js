@@ -8,9 +8,9 @@ const Card = (props) => {
   }
 
   return (
-    <section className={classes}>
+    <div className={classes}>
       {props.children}
-    </section>
+    </div>
   );
 };
 
