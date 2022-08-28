@@ -25,3 +25,9 @@
   font-weight: bold;
   padding: 0.3rem 0;
 }
+
+@media (min-width: 700px) {
+  .expenses-expenseList__expenseItem__expenseDate {
+    flex-basis: 15rem;
+  }
+}

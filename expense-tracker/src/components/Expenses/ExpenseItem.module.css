@@ -6,7 +6,8 @@
   justify-content: center;
   align-items: center;
   padding: 0.5rem;
-  margin: 1rem 0;
+  width: 100%;
+  margin: 1rem auto;
 }
 .expenses-expenseList__expenseItem__title {
   color: white;
@@ -26,4 +27,22 @@
   padding: 0.4rem 0.6rem;
   width: 100%;
   text-align: center;
+}
+
+@media (min-width: 600px) {
+  .expenses-expenseList__expenseItem {
+    width: 80%;
+  }
+}
+@media (min-width: 700px) {
+  .expenses-expenseList__expenseItem {
+    width: 100%;
+    flex-direction: row;
+  }
+  .expenses-expenseList__expenseItem__title {
+    width: 40rem;
+  }
+  .expenses-expenseList__expenseItem__amount {
+    width: 15rem;
+  }
 }

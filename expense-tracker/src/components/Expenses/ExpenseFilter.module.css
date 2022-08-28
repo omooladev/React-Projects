@@ -1,9 +1,11 @@
 .expenses-filter {
-  padding: 1rem 1%;
+  padding: 1rem 0.5rem;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  margin: 0 auto;
+  width: 100%;
 }
 #expenses-filter__filterByYear {
   color: white;
@@ -14,4 +16,14 @@
   font-size: 1rem;
   outline: none;
   background-color: white;
+}
+@media (min-width: 600px) {
+  .expenses-filter {
+    width: 80%;
+  }
+}
+@media (min-width: 700px) {
+ .expenses-filter {
+    width: 100%;
+  }
 }

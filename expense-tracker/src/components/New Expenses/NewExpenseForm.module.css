@@ -6,6 +6,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  margin: 0 auto;
 }
 .new-expense__form__control {
   display: flex;
@@ -20,36 +22,47 @@
 }
 .new-expense__form__control__input {
   padding: 0.4rem 0.5rem;
-  font-size: 1.0rem;
+  font-size: 1rem;
   width: inherit;
 }
 .new-expense__form__actions {
   padding: 1rem 0;
+  width: 100%;
+  margin: 0 auto;
 }
 .new-expense__form__actions button {
   background-color: rgb(75, 4, 47);
   color: white;
   padding: 0.8rem 1rem;
   border-radius: 0.6rem;
-  margin: 0 auto;
   display: block;
-  width: 15rem;
+  width: 100%;
 }
 
-/* 
-
-
-
- */
-
-/* @media (max-width: 850px) {
+@media (min-width: 400px) {
+  .new-expense__form__control {
+    flex-direction: row;
+  }
+  .new-expense__form__control label {
+    flex-basis: 30%;
+  }
+}
+@media (min-width: 700px) {
   .new-expense__form__controls {
-    justify-content: center;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
   }
   .new-expense__form__control {
-    margin: 0.5rem 0.5rem;
-  }
-  .new-expense__form__control__input {
+    flex-direction: column;
+    margin: 0.5rem;
     width: 20rem;
   }
-} */
+  .new-expense__form__control label {
+    text-align: left;
+    width: 100%;
+  }
+  .new-expense__form__actions {
+    width: 20rem;
+  }
+}
