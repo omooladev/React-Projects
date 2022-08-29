@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import GroceryForm from "./Components/GroceryForm/GroceryForm";
 import GroceryItem from "./Components/GroceryItem/GroceryItem";
 import "./App.css";
+import ErrorModal from "./Components/UI/ErrorModal";
 const getLocalStorage = () => {
   let items = localStorage.getItem(
     "grocery-items"
@@ -15,6 +16,8 @@ const getLocalStorage = () => {
   return [];
 };
 const App = () => {
+  const [showModal, setShowModal] =
+    useState(false);
   const [message, setMessage] = useState({
     type: "",
     name: "",
@@ -90,18 +93,23 @@ const App = () => {
     });
   };
   useEffect(() => {
-    const timeOut = setTimeout(() => {
-      setMessage((prevMessage) => {
-        return {
-          ...prevMessage,
-          type: "",
-          name: "",
-        };
-      });
-    }, 2500);
-    return () => {
-      clearTimeout(timeOut);
-    };
+    if (message.type === "success") {
+      const timeOut = setTimeout(() => {
+        setMessage((prevMessage) => {
+          return {
+            ...prevMessage,
+            type: "",
+            name: "",
+          };
+        });
+      }, 2500);
+      return () => {
+        clearTimeout(timeOut);
+      };
+    } else if (message.type === "error") {
+      setShowModal(true);
+      return;
+    }
   }, [message]);
   useEffect(() => {
     localStorage.setItem(
@@ -112,16 +120,18 @@ const App = () => {
   return (
     <section className="container">
       {message &&
-        message.name.trim().length > 1 && (
-          <p
-            id={
-              message.type === "success"
-                ? "sucess"
-                : "error"
-            }
-          >
-            {message.name}
-          </p>
+        message.name.trim().length > 1 &&
+        message.type === "success" && (
+          <p id={"sucess"}>{message.name}</p>
+        )}
+      {showModal &&
+        message &&
+        message.name.trim().length > 1 &&
+        message.type === "error" && (
+          <ErrorModal
+            title={message.name}
+            onConfirm={() => setShowModal(false)}
+          />
         )}
 
       <h1 id="grocery-header">Grocery Bud</h1>
