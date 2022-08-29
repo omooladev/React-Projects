@@ -112,16 +112,9 @@ const App = () => {
   return (
     <section className="container">
       {message &&
-        message.name.trim().length > 1 && (
-          <p
-            id={
-              message.type === "success"
-                ? "sucess"
-                : "error"
-            }
-          >
-            {message.name}
-          </p>
+        message.name.trim().length > 1 &&
+        message.type === "success" && (
+          <p id={"success"}>{message.name}</p>
         )}
 
       <h1 id="grocery-header">Grocery Bud</h1>
