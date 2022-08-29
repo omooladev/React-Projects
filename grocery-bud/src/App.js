@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import GroceryForm from "./Components/GroceryForm/GroceryForm";
 import GroceryItem from "./Components/GroceryItem/GroceryItem";
 import "./App.css";
+import ErrorModal from "./Components/UI/Modal";
 const getLocalStorage = () => {
   let items = localStorage.getItem(
     "grocery-items"
@@ -90,18 +91,22 @@ const App = () => {
     });
   };
   useEffect(() => {
-    const timeOut = setTimeout(() => {
-      setMessage((prevMessage) => {
-        return {
-          ...prevMessage,
-          type: "",
-          name: "",
-        };
-      });
-    }, 2500);
-    return () => {
-      clearTimeout(timeOut);
-    };
+    if (message.type === "success") {
+      const timeOut = setTimeout(() => {
+        setMessage((prevMessage) => {
+          return {
+            ...prevMessage,
+            type: "",
+            name: "",
+          };
+        });
+      }, 2500);
+      return () => {
+        clearTimeout(timeOut);
+      };
+    } else if (message.type === "error") {
+      return;
+    }
   }, [message]);
   useEffect(() => {
     localStorage.setItem(
@@ -114,8 +119,11 @@ const App = () => {
       {message &&
         message.name.trim().length > 1 &&
         message.type === "success" && (
-          <p id={"success"}>{message.name}</p>
+          <p id={"sucess"}>{message.name}</p>
         )}
+      {message &&
+        message.name.trim().length > 1 &&
+        message.type === "error" && <ErrorModal />}
 
       <h1 id="grocery-header">Grocery Bud</h1>
       <GroceryForm
