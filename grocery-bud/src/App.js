@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import GroceryForm from "./Components/GroceryForm/GroceryForm";
 import GroceryItem from "./Components/GroceryItem/GroceryItem";
 import "./App.css";
-import ErrorModal from "./Components/UI/Modal";
+import ErrorModal from "./Components/UI/ErrorModal";
 const getLocalStorage = () => {
   let items = localStorage.getItem(
     "grocery-items"
