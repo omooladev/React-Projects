@@ -16,6 +16,8 @@ const getLocalStorage = () => {
   return [];
 };
 const App = () => {
+  const [showModal, setShowModal] =
+    useState(false);
   const [message, setMessage] = useState({
     type: "",
     name: "",
@@ -105,6 +107,7 @@ const App = () => {
         clearTimeout(timeOut);
       };
     } else if (message.type === "error") {
+      setShowModal(true);
       return;
     }
   }, [message]);
@@ -121,9 +124,15 @@ const App = () => {
         message.type === "success" && (
           <p id={"sucess"}>{message.name}</p>
         )}
-      {message &&
+      {showModal &&
+        message &&
         message.name.trim().length > 1 &&
-        message.type === "error" && <ErrorModal />}
+        message.type === "error" && (
+          <ErrorModal
+            title={message.name}
+            onConfirm={() => setShowModal(false)}
+          />
+        )}
 
       <h1 id="grocery-header">Grocery Bud</h1>
       <GroceryForm
