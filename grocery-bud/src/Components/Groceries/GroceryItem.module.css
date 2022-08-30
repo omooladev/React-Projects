@@ -21,17 +21,16 @@
   justify-content: inherit;
 }
 
-.grocery-item li .button-container button .icon {
-  font-size: 5rem;
+.grocery-item .button-container .icon {
+  font-size: 1rem;
 }
 .grocery-item
-  li
-  .button-container button
+  .button-container
+  button
   .icon#edit-icon {
   color: blue;
 }
 .grocery-item
-  li
   .button-container
   .icon#delete-icon {
   color: red;
