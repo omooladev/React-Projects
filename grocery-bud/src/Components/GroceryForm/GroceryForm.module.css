@@ -25,12 +25,10 @@
   flex-basis: 20%;
 }
 
-.grocery-form .form-action button {
+.form-action button {
   width: 100%;
   background-color: rgb(140, 195, 224);
   padding: 0.5rem;
-  font-size: 1rem;
-  text-align: center;
   color: rgb(19, 18, 18);
 }
 

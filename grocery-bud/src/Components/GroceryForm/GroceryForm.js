@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import Button from "../UI/Button";
 import Input from "../UI/Input";
 //? import statements
 import styles from "./GroceryForm.module.css";
@@ -53,9 +54,9 @@ const GroceryForm = (props) => {
         />
       </div>
       <div className={styles["form-action"]}>
-        <button type="submit">
+        <Button type="submit">
           {isEditing ? "Edit" : "Submit"}
-        </button>
+        </Button>
       </div>
     </form>
   );
