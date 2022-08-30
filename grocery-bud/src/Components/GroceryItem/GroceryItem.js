@@ -4,8 +4,18 @@ import styles from "./GroceryItem.module.css";
 const GroceryItem = (props) => {
   const { items } = props;
 
+  //* delete a particular item
   const deleteItemHandler = (id) => {
-    props.onDelete(id);
+    const filteredItem = items.filter((item) => {
+      return item.id !== id;
+    });
+    props.onGetFilteredItems(filteredItem);
+    //* configure message
+    const newMessage = {
+      type: "success",
+      name: "item deleted successfully",
+    };
+    props.onReceiveMessage(newMessage);
   };
   const editItemHandler = (id, item) => {
     props.onEditing(true, id, item);

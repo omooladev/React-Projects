@@ -9,7 +9,7 @@ const getLocalStorage = () => {
   );
   if (items) {
     items = JSON.parse(items);
-    console.log(items);
+
     return items;
   }
 
@@ -68,19 +68,29 @@ const App = () => {
       ];
     });
   };
-  const deleteItemHandler = (id) => {
-    const newItem = items.filter((item) => {
-      return item.id !== id;
-    });
-    setItems(newItem);
-    const newMessage = {
-      type: "success",
-      name: "item deleted successfully",
-    };
+  const getFilteredItemsHandler = (
+    filteredItems
+  ) => {
+    setItems(filteredItems);
+  };
+  const receiveMessageHandler = (newMessage) => {
     setMessage((prevMessage) => {
       return { ...prevMessage, ...newMessage };
     });
   };
+  // const deleteItemHandler = (id) => {
+  //   const newItem = items.filter((item) => {
+  //     return item.id !== id;
+  //   });
+  //   setItems(newItem);
+  //   const newMessage = {
+  //     type: "success",
+  //     name: "item deleted successfully",
+  //   };
+  //   setMessage((prevMessage) => {
+  //     return { ...prevMessage, ...newMessage };
+  //   });
+  // };
 
   const clearItemsHandler = () => {
     setItems([]);
@@ -145,8 +155,12 @@ const App = () => {
       />
       <GroceryItem
         items={items}
-        onDelete={deleteItemHandler}
+        // onDelete={deleteItemHandler}
         onEditing={isEditingHandler}
+        onGetFilteredItems={
+          getFilteredItemsHandler
+        }
+        onReceiveMessage={receiveMessageHandler}
       />
       {items.length > 0 && (
         <button
