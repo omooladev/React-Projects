@@ -1,8 +1,4 @@
 .grocery-item {
-  width: 100%;
-}
-
-.grocery-item li {
   margin: 1rem 0;
   display: flex;
   flex-direction: row;
@@ -15,37 +11,36 @@
   transition: 1s ease;
 }
 .grocery-item p {
-  flex-basis: 90%;
+  flex-basis: 80%;
   font-size: 1.2rem;
 }
 .grocery-item .button-container {
-  flex-basis: 10%;
+  flex-basis: 20%;
   display: inherit;
   align-items: inherit;
   justify-content: inherit;
 }
 
-.grocery-item li .button-container .icon {
+.grocery-item .button-container .icon {
   font-size: 1rem;
 }
 .grocery-item
-  li
   .button-container
+  button
   .icon#edit-icon {
   color: blue;
 }
 .grocery-item
-  li
   .button-container
   .icon#delete-icon {
   color: red;
 }
-@media (max-width: 450px) {
+
+@media (min-width: 500px) {
   .grocery-item p {
-    flex-basis: 80%;
-    font-size: 1rem;
+    flex-basis: 90%;
   }
   .grocery-item .button-container {
-    flex-basis: 20%;
+    flex-basis: 10%;
   }
 }

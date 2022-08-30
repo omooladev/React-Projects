@@ -1,11 +1,15 @@
 import { useState, useEffect } from "react";
-//? import statments
+import Button from "../UI/Button";
+import Input from "../UI/Input";
+//? import statements
 import styles from "./GroceryForm.module.css";
 
 const GroceryForm = (props) => {
   const { isEditing, editInfo } = props;
+  //* states
   const [item, setItem] = useState("");
 
+  // functions
   const changeItemHandler = (event) => {
     const item = event.target.value;
     setItem(item);
@@ -24,10 +28,10 @@ const GroceryForm = (props) => {
           type: "error",
           name: "please provide a value",
         };
-        props.getError(error);
+        props.onGetError(error);
       } else {
         setItem("");
-        props.getItem(item);
+        props.onGetItem(item);
       }
     } else {
       props.onEditItem(item, editInfo.id);
@@ -41,17 +45,18 @@ const GroceryForm = (props) => {
       onSubmit={submitFormHandler}
     >
       <div className={styles["form-controls"]}>
-        <input
+        <Input
           type="text"
           placeholder="e.g eggs"
           value={item}
           onChange={changeItemHandler}
+          className={styles["input"]}
         />
       </div>
       <div className={styles["form-action"]}>
-        <button type="submit">
+        <Button type="submit">
           {isEditing ? "Edit" : "Submit"}
-        </button>
+        </Button>
       </div>
     </form>
   );

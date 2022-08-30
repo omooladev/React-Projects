@@ -1,21 +1,17 @@
 import { useState, useEffect } from "react";
 import GroceryForm from "./Components/GroceryForm/GroceryForm";
-import GroceryItem from "./Components/GroceryItem/GroceryItem";
+
 import "./App.css";
 import ErrorModal from "./Components/UI/ErrorModal";
-const getLocalStorage = () => {
-  let items = localStorage.getItem(
-    "grocery-items"
-  );
-  if (items) {
-    items = JSON.parse(items);
-    console.log(items);
-    return items;
-  }
+import GroceryList from "./Components/Groceries/GroceryList";
+import getLocalStorageItems from "./Components/LocalStorageItems";
+import Button from "./Components/UI/Button";
 
-  return [];
-};
 const App = () => {
+  //*states
+  const [items, setItems] = useState(
+    getLocalStorageItems()
+  );
   const [showModal, setShowModal] =
     useState(false);
   const [message, setMessage] = useState({
@@ -24,19 +20,19 @@ const App = () => {
   });
   const [isEditing, setIsEditing] =
     useState(false);
-  const [items, setItems] = useState(
-    getLocalStorage()
-  );
   const [editInfo, setEditInfo] = useState({
     id: "",
     item: "",
   });
+  //? functions
+  //* get all the editing details of our item
   const isEditingHandler = (bool, id, item) => {
     setIsEditing(bool);
     setEditInfo((prevInfo) => {
       return { ...prevInfo, id, item };
     });
   };
+  //* successfully edit an item
   const editItemHandler = (newItem, id) => {
     const newItems = items.map((item) => {
       if (item.id === id) {
@@ -44,22 +40,18 @@ const App = () => {
       }
       return item;
     });
-
     setItems(newItems);
     const newMessage = {
       type: "success",
       name: "Edited Item successfully",
     };
-    setMessage((prevMessage) => {
-      return { ...prevMessage, ...newMessage };
-    });
+    receiveMessageHandler(newMessage);
   };
 
   const getErrorHandler = (error) => {
-    setMessage((prevMessage) => {
-      return { ...prevMessage, ...error };
-    });
+    receiveMessageHandler(error);
   };
+  //* get the item submitted and output it
   const getItemHandler = (item) => {
     setItems((prevItem) => {
       return [
@@ -67,31 +59,34 @@ const App = () => {
         ...prevItem,
       ];
     });
-  };
-  const deleteItemHandler = (id) => {
-    const newItem = items.filter((item) => {
-      return item.id !== id;
-    });
-    setItems(newItem);
     const newMessage = {
       type: "success",
-      name: "item deleted successfully",
+      name: `${item} added to grocery list`,
     };
+    receiveMessageHandler(newMessage);
+  };
+  //* get and set new items after deleting an item
+  const getFilteredItemsHandler = (
+    filteredItems
+  ) => {
+    setItems(filteredItems);
+  };
+
+  const receiveMessageHandler = (newMessage) => {
     setMessage((prevMessage) => {
       return { ...prevMessage, ...newMessage };
     });
   };
-
+  //* clear all the grocery items
   const clearItemsHandler = () => {
     setItems([]);
     const newMessage = {
       type: "success",
       name: "All items cleared successfully",
     };
-    setMessage((prevMessage) => {
-      return { ...prevMessage, ...newMessage };
-    });
+    receiveMessageHandler(newMessage);
   };
+  //* side effects
   useEffect(() => {
     if (message.type === "success") {
       const timeOut = setTimeout(() => {
@@ -119,43 +114,40 @@ const App = () => {
   }, [items]);
   return (
     <section className="container">
-      {message &&
-        message.name.trim().length > 1 &&
-        message.type === "success" && (
-          <p id={"sucess"}>{message.name}</p>
-        )}
-      {showModal &&
-        message &&
-        message.name.trim().length > 1 &&
-        message.type === "error" && (
-          <ErrorModal
-            title={message.name}
-            onConfirm={() => setShowModal(false)}
-          />
-        )}
-
+      {message.type === "success" && (
+        <p id={"success"}>{message.name}</p>
+      )}
+      {showModal && message.type === "error" && (
+        <ErrorModal
+          title={message.name}
+          onConfirm={() => setShowModal(false)}
+        />
+      )}
       <h1 id="grocery-header">Grocery Bud</h1>
       <GroceryForm
-        getError={getErrorHandler}
-        getItem={getItemHandler}
         isEditing={isEditing}
         editInfo={editInfo}
+        onGetError={getErrorHandler}
+        onGetItem={getItemHandler}
         onEditItem={editItemHandler}
         onEditing={(bool) => setIsEditing(bool)}
       />
-      <GroceryItem
+      <GroceryList
         items={items}
-        onDelete={deleteItemHandler}
         onEditing={isEditingHandler}
+        onGetFilteredItems={
+          getFilteredItemsHandler
+        }
+        onReceiveMessage={receiveMessageHandler}
       />
       {items.length > 0 && (
-        <button
+        <Button
           type="button"
           id="clear-button"
           onClick={clearItemsHandler}
         >
           Clear Items
-        </button>
+        </Button>
       )}
     </section>
   );
