@@ -9,13 +9,14 @@
 }
 
 .grocery-form .form-controls {
-  flex-basis: 70%;
+  flex-basis: 60%;
 }
 .input {
   background-color: rgb(217, 236, 246);
   padding: 0.5rem 0.6rem;
   border: 1px solid white;
   width: 100%;
+  font-size: 1rem;
 }
 .input:focus {
   border: 1px solid rgb(112, 108, 108);
@@ -32,11 +33,11 @@
   color: rgb(19, 18, 18);
 }
 
-@media (max-width: 450px) {
+@media (min-width: 400px) {
   .grocery-form .form-controls {
-    flex-basis: 60%;
+    flex-basis: 70%;
   }
   .grocery-form .form-controls input {
-    font-size: 1rem;
+    font-size: 1.2rem;
   }
 }

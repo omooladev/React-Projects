@@ -11,11 +11,11 @@
   transition: 1s ease;
 }
 .grocery-item p {
-  flex-basis: 90%;
+  flex-basis: 80%;
   font-size: 1.2rem;
 }
 .grocery-item .button-container {
-  flex-basis: 10%;
+  flex-basis: 20%;
   display: inherit;
   align-items: inherit;
   justify-content: inherit;
@@ -34,4 +34,13 @@
   .button-container
   .icon#delete-icon {
   color: red;
+}
+
+@media (min-width: 500px) {
+  .grocery-item p {
+    flex-basis: 90%;
+  }
+  .grocery-item .button-container {
+    flex-basis: 10%;
+  }
 }
