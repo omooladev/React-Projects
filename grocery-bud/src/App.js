@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import GroceryForm from "./Components/GroceryForm/GroceryForm";
-import GroceryItem from "./Components/GroceryItem/GroceryItem";
+
 import "./App.css";
 import ErrorModal from "./Components/UI/ErrorModal";
+import GroceryList from "./Components/Groceries/GroceryList";
 const getLocalStorage = () => {
   let items = localStorage.getItem(
     "grocery-items"
@@ -153,7 +154,7 @@ const App = () => {
         onEditItem={editItemHandler}
         onEditing={(bool) => setIsEditing(bool)}
       />
-      <GroceryItem
+      <GroceryList
         items={items}
         // onDelete={deleteItemHandler}
         onEditing={isEditingHandler}
