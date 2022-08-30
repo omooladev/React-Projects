@@ -28,10 +28,10 @@ const GroceryForm = (props) => {
           type: "error",
           name: "please provide a value",
         };
-        props.getError(error);
+        props.onGetError(error);
       } else {
         setItem("");
-        props.getItem(item);
+        props.onGetItem(item);
       }
     } else {
       props.onEditItem(item, editInfo.id);
