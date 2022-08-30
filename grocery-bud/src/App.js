@@ -122,7 +122,7 @@ const App = () => {
       {message &&
         message.name.trim().length > 1 &&
         message.type === "success" && (
-          <p id={"sucess"}>{message.name}</p>
+          <p id={"success"}>{message.name}</p>
         )}
       {showModal &&
         message &&

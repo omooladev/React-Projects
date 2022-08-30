@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
-//? import statments
+import Input from "../UI/Input";
+//? import statements
 import styles from "./GroceryForm.module.css";
 
 const GroceryForm = (props) => {
   const { isEditing, editInfo } = props;
+  //* states
   const [item, setItem] = useState("");
 
+  // functions
   const changeItemHandler = (event) => {
     const item = event.target.value;
     setItem(item);
@@ -41,11 +44,12 @@ const GroceryForm = (props) => {
       onSubmit={submitFormHandler}
     >
       <div className={styles["form-controls"]}>
-        <input
+        <Input
           type="text"
           placeholder="e.g eggs"
           value={item}
           onChange={changeItemHandler}
+          className={styles["input"]}
         />
       </div>
       <div className={styles["form-action"]}>
