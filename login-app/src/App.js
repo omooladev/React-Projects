@@ -1,31 +1,21 @@
-import { useState } from "react";
-import Home from "./components/Home/Home";
 //* import statements
+import { useContext, Fragment } from "react";
+import { AuthContext } from "./store/auth-context";
+
 import "./App.css";
-import Dashboard from "./components/Dashboard/Dashboard";
-import { getLoggedIn } from "./localStorage.js";
+import Home from "./components/Home/Home";
+import Header from "./components/Header/Header";
+import Login from "./components/Login/Login";
+
 const App = () => {
-  const [isLoggedIn, setIsLoggedIn] =
-    useState(getLoggedIn);
-  //* functions
-  const loginHandler = () => {
-    localStorage.setItem("isLoggedIn", true);
-    setIsLoggedIn(true);
-  };
-  const logoutHandler = () => {
-    localStorage.removeItem("isLoggedIn");
-    setIsLoggedIn(false);
-  };
+  const ctx = useContext(AuthContext);
 
   return (
-    <>
-      <Home
-        isLoggedIn={isLoggedIn}
-        onLogin={loginHandler}
-        onLogout={logoutHandler}
-      />
-      {isLoggedIn && <Dashboard />}
-    </>
+    <Fragment>
+      <Header />
+      {!ctx.isLoggedIn && <Login />}
+      {ctx.isLoggedIn && <Home />}
+    </Fragment>
   );
 };
 

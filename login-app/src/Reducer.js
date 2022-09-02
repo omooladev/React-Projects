@@ -1,3 +1,10 @@
+export const formDefaultState = {
+  emailValue: "",
+  passwordValue: "",
+  emailIsValid: null,
+  passwordIsValid: null,
+  formIsValid: null,
+};
 export const FormReducer = (state, action) => {
   if (action.type === "EMAIL_INPUT") {
     return {
