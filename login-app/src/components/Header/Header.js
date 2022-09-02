@@ -1,10 +1,17 @@
 //* import statements
-import { useState, useEffect } from "react";
+import {
+  useState,
+  useEffect,
+  useContext,
+} from "react";
+import { AuthContext } from "../../store/auth-context";
 import Navigation from "./Navigation";
+import MobileMenu from "../MobileMenu/MobileMenu";
 import styles from "./Header.module.css";
-import MobileMenu from "../../MobileMenu/MobileMenu";
-const Header = (props) => {
-  const { isLoggedIn } = props;
+
+const Header = () => {
+  const authCtx = useContext(AuthContext);
+
   //*states
   const [showNavigation, setShowNavigation] =
     useState(false);
@@ -12,35 +19,31 @@ const Header = (props) => {
   const showNavigationHandler = (bool) => {
     setShowNavigation(bool);
   };
-  const logoutHandler = (bool) => {
-    props.onLogout(bool);
-  };
+
   useEffect(() => {
-    if (!isLoggedIn) {
+    if (!authCtx.isLoggedIn) {
       setShowNavigation(false);
     }
-  }, [isLoggedIn]);
+  }, [authCtx.isLoggedIn]);
   return (
     <div className={styles["header"]}>
       <h1 id={styles["header-logo"]}>
         A typical Page
       </h1>
-      {isLoggedIn && (
+      {authCtx.isLoggedIn && (
         <Navigation
           className={styles["header__navigation"]}
-          onLogout={logoutHandler}
         />
       )}
-      {isLoggedIn && showNavigation && (
+      {authCtx.isLoggedIn && showNavigation && (
         <Navigation
           className={
             styles["mobile-menu__navigation"]
           }
-          onLogout={logoutHandler}
         />
       )}
 
-      {isLoggedIn && (
+      {authCtx.isLoggedIn && (
         <MobileMenu
           onShowNavigation={showNavigationHandler}
         />
