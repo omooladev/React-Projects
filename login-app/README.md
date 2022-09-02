@@ -2,7 +2,7 @@
 
 ## Application that lets you login and logout
 
-[click here](https://grocery-bud-01.netlify.app/)
+[click here](https://login-app-01.netlify.app/)
 to view the website online
 
 ### A screenshot of the website is shown below
