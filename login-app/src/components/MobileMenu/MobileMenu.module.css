@@ -1,0 +1,47 @@
+.mobile-menu {
+  overflow: hidden;
+  position: absolute;
+  height: auto;
+  cursor: pointer;
+  top: 50%;
+  right: 5%;
+  height: 3rem;
+  margin-top: -1.5rem;
+  display: block;
+}
+
+.mobile-menu li {
+  transition: 0.5s ease;
+  height: 0.3rem;
+  width: 2.2rem;
+  margin: 0.5rem 0;
+  background-color: rgb(201, 193, 225);
+}
+
+.mobile-menu .active {
+  background-color: red;
+}
+
+.mobile-menu li:nth-child(2) {
+  background-color: rgb(238, 70, 9);
+}
+
+.mobile-menu.active li:nth-child(1) {
+  transform: rotate(135deg) translateY(-0.5rem)
+    translateX(0.7rem);
+  transition: 0.5s ease;
+}
+.mobile-menu.active li:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu.active li:nth-child(3) {
+  transform: rotate(-135deg) translateY(0.5rem)
+    translateX(0.6rem);
+  transition: 0.5s ease;
+}
+
+@media (min-width: 600px) {
+  .mobile-menu {
+    display: none;
+  }
+}

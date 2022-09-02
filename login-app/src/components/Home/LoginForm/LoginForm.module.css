@@ -1,0 +1,98 @@
+.form-card {
+  background-color: white;
+  width: 90vw;
+  max-width: 35rem;
+  margin: 1rem auto;
+  box-shadow: 1px 1px 1px 5px rgb(238, 234, 234);
+}
+
+.form-card form {
+  padding: 2rem 5%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-card form .form-controls {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.form-card form .form-controls .form-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+.form-card
+  form
+  .form-controls
+  .form-control
+  input {
+  width: 100%;
+  padding: 0.3rem 0.6rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid black;
+}
+.form-card
+  form
+  .form-controls
+  .form-control
+  label {
+  width: 100%;
+  padding-bottom: 0.5rem;
+  font-size: 1.1rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.form-actions {
+  width: 100%;
+  margin: 1rem 0;
+}
+.login-button {
+  cursor: pointer;
+  background-color: purple;
+  color: white;
+  border-radius: 1rem;
+  width: 100%;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+}
+.form-card
+  form
+  .form-controls
+  .form-control.invalid
+  input {
+  background-color: rgba(230, 5, 230, 0.3);
+}
+.login-button.invalid {
+  cursor: not-allowed;
+  background-color: rgb(206, 193, 206);
+  color: rgb(98, 98, 98);
+  border-radius: 1rem;
+  width: 100%;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+}
+
+@media (min-width: 600px) {
+  .form-card form .form-controls .form-control {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1rem 0;
+    width: 100%;
+  }
+  .form-card
+    form
+    .form-controls
+    .form-control
+    label {
+    flex-basis: 40%;
+    text-align: left;
+  }
+}
