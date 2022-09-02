@@ -1,58 +1,25 @@
-//* import statements
-import { useState, useEffect } from "react";
-import axios from "axios";
-
 //* import components
-import Loading from "./components/Loading";
-import Tours from "./components/Tours";
-
+import Loading from "./components/Loading/Loading";
+import { useContext } from "react";
+import { AuthContext } from "./store/auth-context";
+import Tours from "./components/Tours/Tours";
 //* import styles
 import "./App.css";
 
-//TODO uri to the server
-const uri =
-  "https://course-api.com/react-tours-project";
-
 const App = () => {
-  //TODO states
-  const [tours, setTours] = useState([]);
-  const [isLoading, setIsLoading] =
-    useState(true);
-
-  //? error states
-  const [hasError, setHasError] = useState(false);
-  const [errorName, setErrorName] = useState("");
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  //? functions
-  const fetchData = async () => {
-    try {
-      const { data } = await axios.get(uri);
-      setHasError(false);
-      setTours(data);
-    } catch (error) {
-      console.log(error.message);
-      setHasError(true);
-      setErrorName(error.message);
-    }
-    setIsLoading(false);
-  };
-  const refreshToursHandler = () => {
-    setIsLoading(true);
-    fetchData();
-  };
+  const appCtx = useContext(AuthContext);
+ 
   return (
     <section className="container">
-      {isLoading && <Loading />}
-      {!isLoading && hasError && (
-        <h1 className="error">{errorName}</h1>
-      )}
-      {!isLoading && !hasError && (
+      {appCtx.isLoading && <Loading />}
+      {!appCtx.isLoading &&
+        appCtx.error.hasError && (
+          <h1 className="error">
+            {appCtx.error.errorName}
+          </h1>
+        )}
+      {!appCtx.isLoading && !appCtx.hasError && (
         <Tours
-          tours={tours}
-          onRefreshTour={refreshToursHandler}
         />
       )}
     </section>

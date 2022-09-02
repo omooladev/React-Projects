@@ -16,29 +16,32 @@
 .tour-name-container {
   padding: 1rem 5%;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
 }
 
 .name {
   font-size: 1rem;
+  padding: 0.5rem 0;
+  text-align: center;
 }
 .price {
   background-color: skyblue;
   color: rgb(93, 93, 192);
-  padding: 0.3rem;
-  font-size: 0.9rem;
+  padding: 0.3rem 1rem;
+  font-size: 1rem;
+  font-weight: bold;
 }
 
 .info-container {
   padding: 0rem 5%;
+  text-align: center;
 }
 .info-container p {
   display: inline;
-  /* line-height: 1.5rem; */
+  line-height: 1.5rem;
   font-size: 0.9rem;
-
   word-wrap: normal;
 }
 .info-container span {
@@ -56,4 +59,13 @@
   display: block;
 
   margin: 1rem auto;
+}
+
+@media (min-width: 700px) {
+  .tour-name-container {
+    flex-direction: row;
+  }
+  .info-container {
+    text-align: left;
+  }
 }

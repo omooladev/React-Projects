@@ -1,8 +1,14 @@
 //?imports
-import { useState, useEffect } from "react";
+import {
+  useState,
+  useEffect,
+  useContext,
+} from "react";
+import { AuthContext } from "../../store/auth-context";
 //? styles
 import styles from "./Tour.module.css";
 const Tour = (props) => {
+  const tourCtx = useContext(AuthContext);
   const { id, image, info, name, price } = props;
   const [isReadMore, setReadMore] =
     useState(false);
@@ -29,9 +35,6 @@ const Tour = (props) => {
     setInfo(slicedInfo + "...");
   };
 
-  const deleteTourHandler = (id) => {
-    props.onDeleteTour();
-  };
   return (
     <section className={styles["tour-container"]}>
       <div
@@ -65,7 +68,7 @@ const Tour = (props) => {
       <button
         className={styles["button"]}
         type="button"
-        onClick={() => deleteTourHandler(id)}
+        onClick={() => tourCtx.onDeleteTour(id)}
       >
         Not Interested
       </button>

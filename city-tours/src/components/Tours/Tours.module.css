@@ -4,7 +4,7 @@
 
 .our-tours {
   font-weight: bolder;
-  font-size: 2rem;
+  font-size: 1.5rem;
   text-align: center;
   padding: 0.5rem 0;
 }
@@ -23,6 +23,15 @@
   margin: 1rem auto;
   color: white;
   padding: 0.5rem 1rem;
-  font-size: 1.2rem;
+  font-size: 0.8rem;
   cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  .our-tours {
+    font-size: 1.9rem;
+  }
+  .button {
+    font-size: 1.1rem;
+  }
 }
