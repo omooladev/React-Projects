@@ -6,8 +6,9 @@ export const AuthContext = React.createContext({
   onLogout: () => {},
 });
 
-export const AuthContextProvider = (props) => {
+const AuthContextProvider = (props) => {
   //*states
+
   const [isLoggedIn, setIsLoggedIn] =
     useState(getLoggedIn);
   //* functions
@@ -31,3 +32,5 @@ export const AuthContextProvider = (props) => {
     </AuthContext.Provider>
   );
 };
+
+export default AuthContextProvider;
