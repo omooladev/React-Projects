@@ -11,4 +11,4 @@ const FormControl = (props) => {
   );
 };
 
-export default React.memo(FormControl);
+export default FormControl;
