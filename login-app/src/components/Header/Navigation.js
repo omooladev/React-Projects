@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import React, { useContext } from "react";
 import { AuthContext } from "../../store/auth-context";
 
 const Navigation = (props) => {
@@ -16,4 +16,4 @@ const Navigation = (props) => {
   );
 };
 
-export default Navigation;
+export default React.memo(Navigation);

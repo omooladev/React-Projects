@@ -1,3 +1,4 @@
+import React from "react";
 const FormControl = (props) => {
   const { Input, Label } = props;
   const { child, properties } = Label;
@@ -10,4 +11,4 @@ const FormControl = (props) => {
   );
 };
 
-export default FormControl;
+export default React.memo(FormControl);

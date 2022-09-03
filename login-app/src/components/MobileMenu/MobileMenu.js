@@ -10,7 +10,6 @@ const MobileMenu = (props) => {
       element = event.target;
     }
     element.classList.toggle(styles["active"]);
-    
 
     if (
       element.className.indexOf("active") === -1

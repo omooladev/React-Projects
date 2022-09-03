@@ -1,3 +1,4 @@
+import React from "react";
 import styles from "./Button.module.css";
 const Button = (props) => {
   let classes;
@@ -16,4 +17,4 @@ const Button = (props) => {
   );
 };
 
-export default Button;
+export default React.memo(Button);

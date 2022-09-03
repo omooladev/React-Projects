@@ -2,6 +2,7 @@ import {
   useReducer,
   useEffect,
   useContext,
+  useCallback,
 } from "react";
 import FormControl from "../UI/FormControl";
 import Button from "../UI/Button";
@@ -11,7 +12,7 @@ import {
   FormReducer,
 } from "../../Reducer";
 import { AuthContext } from "../../store/auth-context";
-const LoginForm = (props) => {
+const LoginForm = () => {
   //* states
   const [formState, dispatchForm] = useReducer(
     FormReducer,
@@ -19,8 +20,12 @@ const LoginForm = (props) => {
   );
   const changeEmailHandler = (event) => {
     const value = event.target.value;
-    dispatchForm({ type: "EMAIL_INPUT", value });
+    dispatchForm({
+      type: "EMAIL_INPUT",
+      value,
+    });
   };
+
   const changePasswordHandler = (event) => {
     const value = event.target.value;
     dispatchForm({
@@ -28,15 +33,18 @@ const LoginForm = (props) => {
       value,
     });
   };
-  const blurInputHandler = (event) => {
-    const inputType = event.target.type;
-    if (inputType === "email") {
-      dispatchForm({ type: "EMAIL_BLUR" });
-    }
-    if (inputType === "password") {
-      dispatchForm({ type: "PASSWORD_BLUR" });
-    }
-  };
+  const blurInputHandler = useCallback(
+    (event) => {
+      const inputType = event.target.type;
+      if (inputType === "email") {
+        dispatchForm({ type: "EMAIL_BLUR" });
+      }
+      if (inputType === "password") {
+        dispatchForm({ type: "PASSWORD_BLUR" });
+      }
+    },
+    []
+  );
 
   //*validity
   const {
