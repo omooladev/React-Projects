@@ -33,7 +33,8 @@ const LoginForm = () => {
 
   //*context
   const authCtx = useContext(AuthContext);
-  const clickSignUpHandler = async () => {
+  const clickSignUpHandler = () => {
+    authCtx.onSaveLoginState(false, false, "");
     authCtx.onSignUp(true);
   };
 
@@ -104,6 +105,18 @@ const LoginForm = () => {
           }`}
         />
       </div>
+      {authCtx.loginReplyStates.isLoading && (
+        <p>Loading...</p>
+      )}
+      {!authCtx.loginReplyStates.isLoading && (
+        <p
+          className={`${"error"} ${
+            authCtx.loginReplyStates.error
+          }`}
+        >
+          {authCtx.loginReplyStates.reply}
+        </p>
+      )}
       <div className={styles["form-actions"]}>
         <Button
           className={`${styles["login-button"]} ${
@@ -114,6 +127,7 @@ const LoginForm = () => {
           Login
         </Button>
       </div>
+
       <Button
         type="button"
         className={styles.signUp}

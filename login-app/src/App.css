@@ -22,3 +22,11 @@ input {
   margin: 1rem auto;
   box-shadow: 1px 1px 1px 5px rgb(238, 234, 234);
 }
+
+.error.true {
+  color: red;
+}
+
+.error.false {
+  color: green;
+}

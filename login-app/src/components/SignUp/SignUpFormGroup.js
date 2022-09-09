@@ -1,5 +1,6 @@
 //* import styles
 import { useContext } from "react";
+import RegisterUser from "../../db/RegisterUser";
 import { AuthContext } from "../../store/auth-context";
 import styles from "./SignUpForm.module.css";
 import SignUpForm1 from "./SignUpForm1";
@@ -9,6 +10,7 @@ import SignUpFormAction1 from "./SignUpFormAction1";
 const SignUpFormGroup = (props) => {
   const authCtx = useContext(AuthContext);
   const { formState, onDispatchForm } = props;
+  
   const submitFormHandler = async (event) => {
     event.preventDefault();
     const values = {
@@ -19,6 +21,14 @@ const SignUpFormGroup = (props) => {
       confirmPassword:
         formState.confirmPasswordValue,
     };
+    if (values.emailAddress) {
+      authCtx.onSaveEmailExist(
+        false,
+        values.emailAddress
+      );
+    }
+    // console.log(formState.emailIsValid);
+
     onDispatchForm({
       type: "FORM_SUBMIT",
       values,
@@ -41,12 +51,7 @@ const SignUpFormGroup = (props) => {
         emailAddress: values.emailAddress,
         password: values.password,
       };
-      const DATA = await authCtx.onRegister(data);
-      if (DATA) {
-        setTimeout(() => {
-          authCtx.onSignUp(false);
-        }, 1000);
-      }
+      await RegisterUser(authCtx, data);
     }
   };
   return (
