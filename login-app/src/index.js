@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import AuthContextProvider from "./store/auth-context";
+import AuthContextProvider from "./store/AuthContextProvider";
 
 const root = ReactDOM.createRoot(
   document.getElementById("root")

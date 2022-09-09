@@ -1,7 +1,11 @@
-export const getLoggedIn = () => {
-  const isLoggedIn =
-    localStorage.getItem("isLoggedIn");
-  if (isLoggedIn) {
-    return isLoggedIn;
+
+
+export const LoginAppStates = () => {
+  let loginAppStates =
+    localStorage.getItem("login-app-states");
+  if (loginAppStates) {
+    loginAppStates = JSON.parse(loginAppStates);
+    return loginAppStates;
   }
+  return {};
 };
