@@ -1,17 +1,14 @@
 import {
   useReducer,
   useEffect,
-  useContext,
-  useCallback,
+  useContext
 } from "react";
 import FormControl from "../UI/FormControl";
 import Button from "../UI/Button";
 import styles from "./LoginForm.module.css";
-import {
-  formDefaultState,
-  FormReducer,
-} from "../../Reducer";
 import { AuthContext } from "../../store/auth-context";
+import { formDefaultState } from "../../Reducers/FormDefaultState";
+import FormReducer from "../../Reducers/FormReducer";
 const LoginForm = () => {
   //* states
   const [formState, dispatchForm] = useReducer(
@@ -33,18 +30,12 @@ const LoginForm = () => {
       value,
     });
   };
-  const blurInputHandler = useCallback(
-    (event) => {
-      const inputType = event.target.type;
-      if (inputType === "email") {
-        dispatchForm({ type: "EMAIL_BLUR" });
-      }
-      if (inputType === "password") {
-        dispatchForm({ type: "PASSWORD_BLUR" });
-      }
-    },
-    []
-  );
+
+  //*context
+  const authCtx = useContext(AuthContext);
+  const clickSignUpHandler = () => {
+    authCtx.onSignUp(true);
+  };
 
   //*validity
   const {
@@ -53,8 +44,6 @@ const LoginForm = () => {
     formIsValid,
   } = formState;
 
-  //*context
-  const authCtx = useContext(AuthContext);
   const submitFormHandler = (event) => {
     event.preventDefault();
     const loginDetails = {
@@ -84,7 +73,6 @@ const LoginForm = () => {
             id: "email",
             value: formState.emailValue,
             onChange: changeEmailHandler,
-            onBlur: blurInputHandler,
           }}
           Label={{
             child: { label: "E-Mail" },
@@ -102,7 +90,6 @@ const LoginForm = () => {
             id: "password",
             value: formState.passwordValue,
             onChange: changePasswordHandler,
-            onBlur: blurInputHandler,
           }}
           Label={{
             child: { label: "Password" },
@@ -127,6 +114,14 @@ const LoginForm = () => {
           Login
         </Button>
       </div>
+      <Button
+        type="button"
+        className={styles.signUp}
+        onClick={clickSignUpHandler}
+      >
+        Don't have an account?
+        <span> Sign up</span>
+      </Button>
     </form>
   );
 };

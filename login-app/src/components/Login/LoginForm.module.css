@@ -21,7 +21,7 @@
   width: 100%;
   padding: 0.3rem 0.6rem;
   font-size: 1rem;
-  border-radius: 0.5rem;
+  border-radius: 0.3rem;
   border: 1px solid black;
 }
 .form .form-controls .form-control label {
@@ -58,6 +58,17 @@
   font-size: 1rem;
 }
 
+.signUp {
+  font-size: 1rem;
+  cursor: default;
+  color: black;
+   background-color:white
+}
+.signUp span {
+  color: blue;
+  cursor: pointer;
+}
+
 @media (min-width: 600px) {
   .form .form-controls .form-control {
     flex-direction: row;
@@ -69,5 +80,6 @@
   .form .form-controls .form-control label {
     flex-basis: 40%;
     text-align: left;
+    padding:0
   }
 }
