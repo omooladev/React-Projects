@@ -4,10 +4,13 @@ import { AuthContext } from "../../store/auth-context";
 import Button from "../UI/Button";
 //* import styles
 import styles from "./SignUpForm.module.css";
-const SignUpFormAction1 = () => {
+const SignUpFormAction1 = (props) => {
+  const { onDispatchForm } = props;
   //*context
   const authCtx = useContext(AuthContext);
-  const clickLoginHandler = () => {
+  const clickLoginHandler = async () => {
+    await onDispatchForm({ type: "RESET" });
+
     authCtx.onSignUp(false);
   };
 
