@@ -28,10 +28,10 @@ const Home = () => {
       {showProfile && (
         <div className={styles.profile}>
           <h3>
-            LastName:<p>{userData.lastName}</p>
+            Last Name:<p>{userData.lastName}</p>
           </h3>
           <h3>
-            FirstName:
+            First Name:
             <p>{userData.firstName}</p>
           </h3>
           <h3>
