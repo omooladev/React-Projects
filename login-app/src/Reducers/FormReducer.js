@@ -153,6 +153,17 @@ const FormReducer = (state, action) => {
     };
   }
 
+  if (action.type === "RESET") {
+    state.error.lastNameError = "";
+    state.error.firstNameError = "";
+    state.error.emailError = "";
+    state.error.passwordError = "";
+    state.error.confirmPasswordError = "";
+    return {
+      ...state,
+    };
+  }
+
   throw new Error("action type invalid");
 };
 

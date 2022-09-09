@@ -1,7 +1,7 @@
 import {
   useReducer,
   useEffect,
-  useContext
+  useContext,
 } from "react";
 import FormControl from "../UI/FormControl";
 import Button from "../UI/Button";
@@ -33,7 +33,7 @@ const LoginForm = () => {
 
   //*context
   const authCtx = useContext(AuthContext);
-  const clickSignUpHandler = () => {
+  const clickSignUpHandler = async () => {
     authCtx.onSignUp(true);
   };
 
