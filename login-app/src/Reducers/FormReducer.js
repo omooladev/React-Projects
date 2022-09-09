@@ -35,9 +35,9 @@ const FormReducer = (state, action) => {
       state.error.emailError =
         "This field is required";
     }
-    if (action.emailExistError) {
-      console.log(action.emailExistError);
-    }
+    // if (action.emailExistError) {
+    //   console.log(action.emailExistError);
+    // }
     return {
       ...state,
       emailValue: action.value,
@@ -51,9 +51,11 @@ const FormReducer = (state, action) => {
       state.emailIsValid = false;
     } else {
       state.error.emailError = "";
-      // state.emailIsValid = false;
     }
-    return { ...state };
+    return {
+      ...state,
+      emailIsValid: action.value.includes("@"),
+    };
   }
 
   if (action.type === "PASSWORD_INPUT") {
@@ -159,6 +161,14 @@ const FormReducer = (state, action) => {
     state.error.emailError = "";
     state.error.passwordError = "";
     state.error.confirmPasswordError = "";
+    return {
+      ...state,
+    };
+  }
+  if (action.type === "EMAIL_EXIST_RESET") {
+    state.error.emailError = "";
+    state.emailIsValid = false;
+
     return {
       ...state,
     };

@@ -10,7 +10,6 @@ const SignUpFormAction1 = (props) => {
   const authCtx = useContext(AuthContext);
   const clickLoginHandler = async () => {
     await onDispatchForm({ type: "RESET" });
-
     authCtx.onSignUp(false);
   };
 
@@ -20,7 +19,13 @@ const SignUpFormAction1 = (props) => {
         <p>Loading...</p>
       )}
       {!authCtx.registerReplyStates.isLoading && (
-        <p>{authCtx.registerReplyStates.reply}</p>
+        <p
+          className={`${"error"} ${
+            authCtx.registerReplyStates.error
+          }`}
+        >
+          {authCtx.registerReplyStates.reply}
+        </p>
       )}
 
       <div className={styles["form-actions"]}>

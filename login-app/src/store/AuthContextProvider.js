@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import LoginUser from "../db/LoginUser";
 import { LoginAppStates } from "../localStorage";
-import axios from "axios";
-import { AuthContext } from "./auth-context";
 
+import { AuthContext } from "./auth-context";
 const fireBaseUsersUri =
   "https://login-app-01-01-default-rtdb.firebaseio.com/users.json";
+
 const AuthContextProvider = (props) => {
   const [appStates, setAppStates] = useState(
     LoginAppStates
@@ -13,6 +14,12 @@ const AuthContextProvider = (props) => {
     error: "",
     email: "",
   });
+  const [loginReplyStates, setLoginReplyStates] =
+    useState({
+      isLoading: false,
+      error: false,
+      reply: "",
+    });
   const [
     registerReplyStates,
     setRegisterReplyStates,
@@ -23,9 +30,56 @@ const AuthContextProvider = (props) => {
   });
   //* functions
 
-  const loginHandler = () => {
+  const loginHandler = async (data) => {
+    setLoginReplyStates((prevState) => {
+      return {
+        ...prevState,
+        isLoading: true,
+        error: false,
+        reply: "",
+      };
+    });
+    const USER = await LoginUser(
+      fireBaseUsersUri,
+      data
+    );
+    if (USER.dataExist === "valid") {
+      setLoginReplyStates((prevState) => {
+        return {
+          ...prevState,
+          isLoading: false,
+          error: false,
+          reply: "",
+        };
+      });
+      saveUserDataHandler(USER.data);
+    } else if (USER.dataExist === "invalid") {
+      setLoginReplyStates((prevState) => {
+        return {
+          ...prevState,
+          isLoading: false,
+          error: true,
+          reply: USER.errorName,
+        };
+      });
+    } else {
+      setLoginReplyStates((prevState) => {
+        return {
+          ...prevState,
+          isLoading: false,
+          error: true,
+          reply: USER,
+        };
+      });
+    }
+  };
+  const saveUserDataHandler = (data) => {
     setAppStates((prevStates) => {
-      return { ...prevStates, isLoggedIn: true };
+      return {
+        ...prevStates,
+        isLoggedIn: true,
+        userData: data,
+      };
     });
   };
   const signUpHandler = (bool) => {
@@ -35,88 +89,52 @@ const AuthContextProvider = (props) => {
   };
   const logoutHandler = () => {
     setAppStates((prevStates) => {
-      return { ...prevStates, isLoggedIn: false };
+      return {
+        ...prevStates,
+        isLoggedIn: false,
+        userData: {},
+      };
     });
   };
-
-  const registerUserHandler = async (
-    userData
+  const saveEmailExistHandler = (
+    error,
+    email
+  ) => {
+    setEmailExist((prevState) => {
+      return {
+        ...prevState,
+        error,
+        email,
+      };
+    });
+  };
+  const saveLoginStateHandler = (
+    isLoading,
+    error,
+    reply
+  ) => {
+    setLoginReplyStates((prevState) => {
+      return {
+        ...prevState,
+        isLoading,
+        error,
+        reply,
+      };
+    });
+  };
+  const saveRegisterStateHandler = (
+    isLoading,
+    error,
+    reply
   ) => {
     setRegisterReplyStates((prevState) => {
       return {
         ...prevState,
-        isLoading: true,
-        error: false,
-        reply: "",
+        isLoading,
+        error,
+        reply,
       };
     });
-    try {
-      const Users = await fetchUsers();
-      if (
-        Users.indexOf(userData.emailAddress) ===
-        -1
-      ) {
-        const { data } = await axios.post(
-          "https://login-app-01-01-default-rtdb.firebaseio.com/users.json",
-          JSON.stringify(userData)
-        );
-
-        setRegisterReplyStates((prevState) => {
-          return {
-            ...prevState,
-            isLoading: false,
-            error: false,
-            reply: "User registered Successfully",
-          };
-        });
-        return data;
-      } else {
-        setEmailExist((prevState) => {
-          return {
-            ...prevState,
-            error: true,
-            email: userData.emailAddress,
-          };
-        });
-        return setRegisterReplyStates(
-          (prevState) => {
-            return {
-              ...prevState,
-              isLoading: false,
-              error: false,
-              reply: "",
-            };
-          }
-        );
-      }
-    } catch (error) {
-      setRegisterReplyStates((prevState) => {
-        return {
-          ...prevState,
-          isLoading: false,
-          error: true,
-          reply: error.message,
-        };
-      });
-    }
-  };
-  const fetchUsers = async () => {
-    try {
-      const { data } = await axios.get(
-        `${fireBaseUsersUri}`
-      );
-      const keys = [];
-      const allEmailAddress = [];
-      for (const key in data) {
-        keys.push(key);
-        allEmailAddress.push(
-          data[key].emailAddress
-        );
-      }
-      return allEmailAddress;
-    } catch (error) {
-      throw new Error(error.message);
-    }
   };
 
   useEffect(() => {
@@ -131,13 +149,19 @@ const AuthContextProvider = (props) => {
       value={{
         appStates,
         emailExist,
+        loginReplyStates,
         registerReplyStates,
         isLoggedIn: appStates.isLoggedIn,
         toSignUp: appStates.toSignUp,
+        userData: appStates.userData,
         onSignUp: signUpHandler,
         onLogin: loginHandler,
         onLogout: logoutHandler,
-        onRegister: registerUserHandler,
+        onSaveUserData: saveUserDataHandler,
+        onSaveLoginState: saveLoginStateHandler,
+        onSaveRegisterState:
+          saveRegisterStateHandler,
+        onSaveEmailExist: saveEmailExistHandler,
       }}
     >
       {props.children}

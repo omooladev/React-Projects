@@ -23,15 +23,17 @@ const SignUpForm2 = (props) => {
     });
   };
   useEffect(() => {
-    if (emailCtx.emailExist) {
-      onDispatchForm({
-        type: "EMAIL_EXIST",
-        value: emailCtx.emailExist.email,
-        emailExistError:
-          emailCtx.emailExist.error,
-      });
-    }
+    onDispatchForm({
+      type: "EMAIL_EXIST",
+      value: emailCtx.emailExist.email,
+      emailExistError: emailCtx.emailExist.error,
+    });
   }, [emailCtx.emailExist, onDispatchForm]);
+  useEffect(() => {
+    onDispatchForm({
+      type: "EMAIL_EXIST_RESET",
+    });
+  }, [emailCtx.toSignUp, onDispatchForm]);
   return (
     <Fragment>
       <div className={styles["form-controls"]}>
