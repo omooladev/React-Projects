@@ -80,7 +80,7 @@ const FormReducer = (state, action) => {
       ...state,
       passwordValue: action.value,
       passwordIsValid:
-        action.value.trim().length >= 6
+        action.value.trim().length >= 6,
     };
   }
   if (action.type === "CONFIRM-PASSWORD_INPUT") {
@@ -145,7 +145,12 @@ const FormReducer = (state, action) => {
     return { ...state };
   }
   if (action.type === "FORM_VALIDITY") {
-    return { ...state };
+    return {
+      ...state,
+      formIsValid:
+        state.emailIsValid &&
+        state.passwordIsValid,
+    };
   }
 
   throw new Error("action type invalid");
