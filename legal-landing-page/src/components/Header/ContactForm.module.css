@@ -2,13 +2,14 @@
   background-color: rgb(23, 22, 23);
   width: 90%;
   margin: 0 auto;
-  padding: 1rem 0.5rem;
+  padding: 1rem 5%;
 }
 
 .form h3 {
   color: white;
   text-align: center;
   font-size: 1.3rem;
+  padding: 0.2rem 0;
 }
 
 .form h6 {
