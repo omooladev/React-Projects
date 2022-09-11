@@ -1,0 +1,54 @@
+.header {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: -20px 0px;
+  width: 100%;
+  height: auto;
+  padding: 1rem 0;
+}
+.header .header__section1 {
+  display: flex;
+  flex-direction: column;
+  padding: 0rem 5%;
+  width: 100%;
+}
+
+.header .header__section1 img {
+  width: 80%;
+}
+.header .header__section1 #phone_number {
+  font-size: 1rem;
+  color: white;
+  font-weight: bold;
+  padding: 1rem 0;
+}
+
+/* cannot view this in mobile device */
+.header .header__section2 #face-of-header {
+  display: none;
+}
+@media (min-width: 700px) {
+  .header {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100vh;
+    padding: 0 5%;
+  }
+  .header .header__section1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header .header__section1 img {
+  }
+  .header .header__section1 #phone_number {
+    color: white;
+    font-weight: bold;
+  }
+  .header .header__section2 #face-of-header {
+    display: block;
+  }
+}
