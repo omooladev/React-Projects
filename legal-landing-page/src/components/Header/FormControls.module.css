@@ -1,0 +1,25 @@
+.form_controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form_controls .form_control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0.2rem 0;
+  width: 100%;
+}
+
+.form_controls .form_control input {
+  width: 100%;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form_controls .form_control label {
+  font-size: 1.1rem;
+  color: #eee;
+  padding: 0.5rem 0;
+}
