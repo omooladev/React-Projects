@@ -17,7 +17,7 @@ const Header = ({
       >
         <img src={logo} alt="logo" />
         <h2 id={styles.phone_number}>
-          +1-123-754-301
+          +1-959-200-777
         </h2>
       </section>
       <section
