@@ -1,0 +1,39 @@
+/* .main-section__1 {
+  background-color: rgb(242, 220, 220);
+}
+
+.main-section__1:hover {
+  background-color: rgb(228, 145, 11);
+} */
+
+.main-section__1 {
+  background-color: white;
+  padding: 2rem 0;
+}
+.main-section__1__services {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(242, 220, 220);
+  width: 90%;
+  margin: 1rem auto;
+  height: 20rem;
+  padding: 0 0.5rem;
+}
+.main-section__1__services #image {
+  background-color: white;
+  border-radius: 50%;
+  padding: 2rem;
+}
+
+.main-section__1__services h2 {
+  color: rgb(125, 78, 1);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  padding: 1rem 0;
+  text-align: center;
+}
+.main-section__1__services p {
+  text-align: center;
+  color: black;
+}

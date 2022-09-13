@@ -4,6 +4,8 @@ import logo from "./assets/logo.png";
 import headerBackground from "./assets/banner-bg.jpg";
 import faceOfHeader from "./assets/banner-left.png";
 import "./App.css";
+import Main from "./components/Main/Main";
+import DataContextProvider from "./store/DataContextProvider";
 
 function App() {
   const headerImages = {
@@ -14,6 +16,9 @@ function App() {
   return (
     <Fragment>
       <Header {...headerImages} />
+      <DataContextProvider>
+        <Main />
+      </DataContextProvider>
     </Fragment>
   );
 }
