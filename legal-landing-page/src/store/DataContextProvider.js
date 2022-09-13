@@ -1,10 +1,14 @@
 import { DataContext } from "./data-context";
-import { lawData } from "../data";
+import {
+  section1Data,
+  section2Data,
+} from "../data";
 const DataContextProvider = (props) => {
   return (
     <DataContext.Provider
       value={{
-        section1Data: lawData,
+        section1Data,
+        section2Data,
       }}
     >
       {props.children}

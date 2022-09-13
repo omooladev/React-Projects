@@ -1,0 +1,25 @@
+.main-section__2 {
+  background-color: rgb(242, 220, 220);
+  padding: 2rem 5%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.main-section__2__image {
+  width: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  height: 50vh;
+}
+
+.main-section__2__text {
+  text-align: center;
+}
+
+.main-section__2__text h2 {
+  padding: 0.5rem 0;
+}
+.main-section__2__text p {
+  padding: 0.5rem 0;
+}

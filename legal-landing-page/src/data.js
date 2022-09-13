@@ -2,8 +2,9 @@ import image1 from "./assets/service1.png";
 import image2 from "./assets/service2.png";
 import image3 from "./assets/service3.png";
 import image4 from "./assets/service4.png";
+import image5 from "./assets/why-choose.jpg";
 
-export const lawData = [
+export const section1Data = [
   {
     id: 1,
     title: "Criminal Law",
@@ -33,3 +34,10 @@ export const lawData = [
     image: image4,
   },
 ];
+
+export const section2Data = {
+  whyChooseImage: image5,
+  headerText: "Why Choose Our Legal Service",
+  paragraphText:
+    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum eos quam eligendi optio cumque. Consectetur repellat officia obcaecati, quod deserunt cumque nisi recusandae neque odio, mollitia natus nemo id minima!",
+};

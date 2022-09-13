@@ -10,7 +10,6 @@ const Section1 = () => {
       className={styles["main-section__1"]}
     >
       {section1Data.map((data) => {
-        console.log(data);
         return (
           <div
             key={data.id}
