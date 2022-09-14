@@ -9,6 +9,10 @@ body {
   background-color: black;
 }
 
+li {
+  list-style: none;
+}
+
 #error {
   color: rgb(247, 38, 38);
 }

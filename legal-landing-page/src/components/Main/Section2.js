@@ -8,7 +8,9 @@ const Section2 = () => {
     whyChooseImage,
     headerText,
     paragraphText,
+    listItems,
   } = section2Data;
+  console.log(listItems);
 
   return (
     <section
@@ -30,6 +32,19 @@ const Section2 = () => {
         <h2>{headerText}</h2>
         <p>{paragraphText}</p>
         <p>{paragraphText}</p>
+        <ul>
+          {listItems.map((item) => {
+            return (
+              <li key={item.id}>
+                <img
+                  src={item.icon}
+                  alt={item.text}
+                />
+                <p>{item.text}</p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

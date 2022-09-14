@@ -23,3 +23,17 @@
 .main-section__2__text p {
   padding: 0.5rem 0;
 }
+
+.main-section__2__text ul {
+}
+.main-section__2__text ul li {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  margin: 0.5rem 0;
+}
+
+.main-section__2__text ul li p {
+  padding: 0 0.5rem;
+  text-align: center;
+}
