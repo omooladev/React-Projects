@@ -10,7 +10,6 @@ const Section2 = () => {
     paragraphText,
     listItems,
   } = section2Data;
-  console.log(listItems);
 
   return (
     <section

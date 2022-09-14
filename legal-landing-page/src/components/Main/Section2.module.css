@@ -24,13 +24,13 @@
   padding: 0.5rem 0;
 }
 
-.main-section__2__text ul {
-}
+/* .main-section__2__text ul {
+} */
 .main-section__2__text ul li {
   display: flex;
   align-items: center;
   justify-content: left;
-  margin: 0.5rem 0;
+  margin: 0.5rem auto;
 }
 
 .main-section__2__text ul li p {

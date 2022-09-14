@@ -1,10 +1,15 @@
+//? section1
 import image1 from "./assets/service1.png";
 import image2 from "./assets/service2.png";
 import image3 from "./assets/service3.png";
 import image4 from "./assets/service4.png";
+//? section2
 import image5 from "./assets/why-choose.jpg";
 import icon from "./assets/check_box_outlined@2x.png";
-
+//? section3
+import image6 from "./assets/t1.jpg";
+import image7 from "./assets/t2.jpg";
+import image8 from "./assets/t3.jpg";
 export const section1Data = [
   {
     id: 1,
@@ -59,3 +64,27 @@ export const section2Data = {
     },
   ],
 };
+
+export const section3Data = [
+  {
+    id: 1,
+    name: "Jason Mathew",
+    about:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis, numquam!",
+    image: image6,
+  },
+  {
+    id: 2,
+    name: "Richard Howk",
+    about:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis, numquam!",
+    image: image7,
+  },
+  {
+    id: 3,
+    name: "Anderson Job",
+    about:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis, numquam!",
+    image: image8,
+  },
+];

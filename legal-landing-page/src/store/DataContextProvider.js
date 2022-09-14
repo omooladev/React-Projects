@@ -2,6 +2,7 @@ import { DataContext } from "./data-context";
 import {
   section1Data,
   section2Data,
+  section3Data,
 } from "../data";
 const DataContextProvider = (props) => {
   return (
@@ -9,6 +10,7 @@ const DataContextProvider = (props) => {
       value={{
         section1Data,
         section2Data,
+        section3Data,
       }}
     >
       {props.children}
