@@ -4,8 +4,6 @@ import styles from "./Section3.module.css";
 const Section3 = () => {
   const { section3Data } =
     useContext(DataContext);
-  //   const {} = section3Data;
-  console.log(section3Data);
 
   return (
     <section

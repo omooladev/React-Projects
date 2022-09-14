@@ -1,0 +1,31 @@
+.main-section__4 {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 5%;
+}
+.main-section__4 h2 {
+  padding: 1.5rem 0;
+}
+.main-section__4 p {
+  padding: 1rem 0;
+}
+
+.main-section__4 h2,
+.main-section__4 p {
+  color: white;
+  text-align: center;
+}
+
+.main-section__4 button {
+  background-color: rgb(157, 104, 5);
+  color: white;
+  border-radius: 5rem;
+  padding: 0.5rem 0;
+  width: 100%;
+  cursor: pointer;
+}

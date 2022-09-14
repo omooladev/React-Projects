@@ -10,6 +10,8 @@ import icon from "./assets/check_box_outlined@2x.png";
 import image6 from "./assets/t1.jpg";
 import image7 from "./assets/t2.jpg";
 import image8 from "./assets/t3.jpg";
+//? section3
+import image9 from "./assets/appointment.jpg";
 export const section1Data = [
   {
     id: 1,
@@ -88,3 +90,5 @@ export const section3Data = [
     image: image8,
   },
 ];
+
+export const section4Image = image9;
