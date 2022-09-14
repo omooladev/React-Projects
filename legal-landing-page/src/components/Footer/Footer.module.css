@@ -1,0 +1,10 @@
+.footer {
+  background-color: rgb(125, 78, 1);
+  text-align: center;
+  padding: 1rem 5%;
+  color: white;
+}
+
+footer p #footer-copyright__logo {
+  padding: 0rem 0.2rem;
+}

@@ -6,6 +6,7 @@ import faceOfHeader from "./assets/banner-left.png";
 import "./App.css";
 import Main from "./components/Main/Main";
 import DataContextProvider from "./store/DataContextProvider";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   const headerImages = {
@@ -19,6 +20,7 @@ function App() {
       <DataContextProvider>
         <Main />
       </DataContextProvider>
+      <Footer />
     </Fragment>
   );
 }
