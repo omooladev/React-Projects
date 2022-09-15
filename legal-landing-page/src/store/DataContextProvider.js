@@ -1,5 +1,6 @@
 import { DataContext } from "./data-context";
 import {
+  headerImages,
   section1Data,
   section2Data,
   section3Data,
@@ -10,6 +11,7 @@ const DataContextProvider = (props) => {
   return (
     <DataContext.Provider
       value={{
+        headerImages,
         section1Data,
         section2Data,
         section3Data,

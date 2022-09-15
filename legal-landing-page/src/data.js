@@ -15,7 +15,15 @@ import image9 from "./assets/appointment.jpg";
 //? section5
 import image10 from "./assets/testi1.jpg";
 import image11 from "./assets/testi2.jpg";
+import logo from "./assets/logo.png";
+import headerBackground from "./assets/banner-bg.jpg";
+import faceOfHeader from "./assets/banner-left.png";
 
+export const headerImages = {
+  logo,
+  headerBackground,
+  faceOfHeader,
+};
 export const section1Data = [
   {
     id: 1,

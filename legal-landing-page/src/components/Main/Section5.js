@@ -6,8 +6,6 @@ const Section5 = () => {
   const { section5Data } =
     useContext(DataContext);
 
-  console.log(section5Data);
-
   return (
     <section
       className={styles["main-section__5"]}

@@ -1,10 +1,13 @@
+import { useContext } from "react";
+import { DataContext } from "../../store/data-context";
 import ContactForm from "./ContactForm";
 import styles from "./Header.module.css";
-const Header = ({
-  logo,
-  headerBackground,
-  faceOfHeader,
-}) => {
+const Header = () => {
+  const { headerImages } =
+    useContext(DataContext);
+  const { logo, headerBackground, faceOfHeader } =
+    headerImages;
+
   return (
     <section
       className={styles.header}
