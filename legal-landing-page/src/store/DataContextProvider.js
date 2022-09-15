@@ -4,6 +4,7 @@ import {
   section2Data,
   section3Data,
   section4Image,
+  section5Data,
 } from "../data";
 const DataContextProvider = (props) => {
   return (
@@ -13,6 +14,7 @@ const DataContextProvider = (props) => {
         section2Data,
         section3Data,
         section4Image,
+        section5Data,
       }}
     >
       {props.children}

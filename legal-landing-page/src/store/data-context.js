@@ -4,4 +4,5 @@ export const DataContext = React.createContext({
   section2Data: {},
   section3Data: [],
   section4Image: "",
+  section5Data: [],
 });

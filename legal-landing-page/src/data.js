@@ -10,8 +10,12 @@ import icon from "./assets/check_box_outlined@2x.png";
 import image6 from "./assets/t1.jpg";
 import image7 from "./assets/t2.jpg";
 import image8 from "./assets/t3.jpg";
-//? section3
+//? section4
 import image9 from "./assets/appointment.jpg";
+//? section5
+import image10 from "./assets/testi1.jpg";
+import image11 from "./assets/testi2.jpg";
+
 export const section1Data = [
   {
     id: 1,
@@ -92,3 +96,22 @@ export const section3Data = [
 ];
 
 export const section4Image = image9;
+
+export const section5Data = [
+  {
+    id: 1,
+    name: "John Smith",
+    location: "Seatle Washington",
+    about:
+      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis at laudantium rerum tenetur commodi mollitia, harum repellendus deserunt consequuntur magni reiciendis iste ipsa, nisi, illum animi dolore quo dolorum hic ratione quae et consequatur totam reprehenderit? Enim, nobis molestiae. Praesentium.",
+    image: image10,
+  },
+  {
+    id: 2,
+    name: "John Smith",
+    location: "Seatle Washington",
+    about:
+      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis at laudantium rerum tenetur commodi mollitia, harum repellendus deserunt consequuntur magni reiciendis iste ipsa, nisi, illum animi dolore quo dolorum hic ratione quae et consequatur totam reprehenderit? Enim, nobis molestiae. Praesentium.",
+    image: image11,
+  },
+];
