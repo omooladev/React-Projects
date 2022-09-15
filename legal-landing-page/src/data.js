@@ -12,9 +12,7 @@ import image7 from "./assets/t2.jpg";
 import image8 from "./assets/t3.jpg";
 //? section4
 import image9 from "./assets/appointment.jpg";
-//? section5
-import image10 from "./assets/testi1.jpg";
-import image11 from "./assets/testi2.jpg";
+
 import logo from "./assets/logo.png";
 import headerBackground from "./assets/banner-bg.jpg";
 import faceOfHeader from "./assets/banner-left.png";
@@ -112,7 +110,7 @@ export const section5Data = [
     location: "Seatle Washington",
     about:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis at laudantium rerum tenetur commodi mollitia, harum repellendus deserunt consequuntur magni reiciendis iste ipsa, nisi, illum animi dolore quo dolorum hic ratione quae et consequatur totam reprehenderit? Enim, nobis molestiae. Praesentium.",
-    image: image10,
+    image: image7,
   },
   {
     id: 2,
@@ -120,6 +118,6 @@ export const section5Data = [
     location: "Seatle Washington",
     about:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis at laudantium rerum tenetur commodi mollitia, harum repellendus deserunt consequuntur magni reiciendis iste ipsa, nisi, illum animi dolore quo dolorum hic ratione quae et consequatur totam reprehenderit? Enim, nobis molestiae. Praesentium.",
-    image: image11,
+    image: image8,
   },
 ];
