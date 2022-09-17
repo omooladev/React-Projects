@@ -2,7 +2,7 @@
   background-color: rgb(242, 220, 220);
   padding: 2rem 5%;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
 }
 
 .main-section__2__image {
@@ -36,4 +36,19 @@
 .main-section__2__text ul li p {
   padding: 0 0.5rem;
   text-align: center;
+}
+
+@media (min-width: 900px) {
+  .main-section__2 {
+    flex-direction: row;
+    padding: 2rem 10%;
+    justify-content: center;
+    align-items: center;
+  }
+  .main-section__2__image {
+    width: 50rem;
+  }
+  .main-section__2__text {
+    padding: 0 1rem;
+  }
 }

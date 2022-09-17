@@ -29,3 +29,24 @@
   width: 100%;
   cursor: pointer;
 }
+
+@media (min-width: 500px) {
+  .main-section__4 button {
+    padding: 0.8rem 0;
+    width: 50%;
+    margin: 2rem 0;
+  }
+  .main-section__4 button:hover {
+    background-color: rgb(91, 61, 4);
+    transition: 1s ease;
+    color: rgb(133, 128, 128);
+  }
+}
+@media (min-width: 1000px) {
+  .main-section__4 {
+    height: 50vh;
+  }
+  .main-section__4 button {
+    width: 20rem;
+  }
+}

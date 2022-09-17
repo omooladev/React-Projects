@@ -1,7 +1,7 @@
 import { useContext } from "react";
-import { DataContext } from "../../store/data-context";
+import { DataContext } from "../../../store/data-context";
 import styles from "./Section4.module.css";
-import Button from "../UI/Button";
+import Button from "../../UI/Button";
 const Section4 = () => {
   const { section4Image } =
     useContext(DataContext);

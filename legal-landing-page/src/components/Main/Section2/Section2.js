@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { DataContext } from "../../store/data-context";
+import { DataContext } from "../../../store/data-context";
 import styles from "./Section2.module.css";
 const Section2 = () => {
   const { section2Data } =

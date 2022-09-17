@@ -1,15 +1,17 @@
 .header {
+  position: relative;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: -20px 0px;
   width: 100%;
   height: auto;
-  padding: 1rem 0;
+  padding: 1rem 5%;
+  overflow: hidden;
 }
 .header .header__section1 {
   display: flex;
   flex-direction: column;
-  padding: 0rem 5%;
+
   width: 100%;
 }
 
@@ -27,28 +29,32 @@
 .header .header__section2 #face-of-header {
   display: none;
 }
-@media (min-width: 700px) {
-  .header {
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    width: 100%;
-    height: 100vh;
-    padding: 0 5%;
-  }
-  .header .header__section1 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
+@media (min-width: 400px) {
   .header .header__section1 img {
+    width: 60%;
   }
-  .header .header__section1 #phone_number {
-    color: white;
-    font-weight: bold;
+}
+@media (min-width: 500px) {
+  .header .header__section1 img {
+    width: 12rem;
+  }
+}
+@media (min-width: 600px) {
+  .header .header__section2 #face-of-header {
+    display: inline-block;
+    width: 20rem;
+    position: absolute;
+    top: 10rem;
+    left: 5%;
+  }
+}
+@media (min-width: 1000px) {
+  .header {
+    padding: 1rem 10%;
   }
   .header .header__section2 #face-of-header {
-    display: block;
+    width: 25rem;
+    top: 6rem;
+    left: 10%;
   }
 }

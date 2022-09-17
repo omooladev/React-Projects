@@ -35,3 +35,18 @@
 .main-section__3__attorney p {
   text-align: center;
 }
+
+@media (min-width: 500px) {
+  .main-section__3__attorneys {
+    align-items: center;
+    justify-content: center;
+  }
+  .main-section__3__attorney {
+    width: 20rem;
+  }
+}
+@media (min-width: 700px) {
+  .main-section__3__attorney {
+    margin: 0.5rem 1rem;
+  }
+}
