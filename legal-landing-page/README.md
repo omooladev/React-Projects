@@ -1,19 +1,19 @@
 # Legal Landing Page
 
-
-
 [click here](https://legal-landing-page.netlify.app/)
 to view the website online
 
 ### A screenshot of the website is shown below
 
-- This is an image showing the login page
+- This is an image showing the landing page on
+  mobile device
 
-![Screenshot of the website](./src/assets/appImage1.png)
+![Screenshot of the website](./src/assets/appImageMobile.png)
 
-- This is an image showing the dashboard page
+- This is an image showing the landing page on
+  Desktop view
 
-![Screenshot of the website](./src/assets/appImage2.png)
+![Screenshot of the website](./src/assets/appImageDesktop.png)
 
 ## Installation
 
