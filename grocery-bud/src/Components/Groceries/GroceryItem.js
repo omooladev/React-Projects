@@ -1,16 +1,33 @@
 // //? import icons
+import { useContext } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
+import { AuthContext } from "../../store/auth-context";
 import Button from "../UI/Button";
 import styles from "./GroceryItem.module.css";
 const GroceryItem = (props) => {
   const { id, item } = props;
+  const {
+    items,
+    onGetFilteredItems,
+    onReceiveMessage,
+    onEditing,
+    onEditItem,
+  } = useContext(AuthContext);
 
-  //   //* delete a particular item
   const deleteItemHandler = (id) => {
-    props.onDeleteItem(id);
+    const filteredItem = items.filter((item) => {
+      return item.id !== id;
+    });
+    onGetFilteredItems(filteredItem);
+    //* configure message
+    const newMessage = {
+      type: "success",
+      name: "item deleted successfully",
+    };
+    onReceiveMessage(newMessage);
   };
-  const editItemHandler = (id, item) => {
-    props.onEdit(true, id, item);
+  const editItemHandler = (bool, id, item) => {
+    onEditItem(bool, id, item);
   };
   return (
     <li className={styles["grocery-item"]}>

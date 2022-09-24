@@ -1,11 +1,23 @@
-import { useState, useEffect } from "react";
+import {
+  useState,
+  useEffect,
+  useContext,
+} from "react";
+import { AuthContext } from "../../store/auth-context";
 import Button from "../UI/Button";
 import Input from "../UI/Input";
 //? import statements
 import styles from "./GroceryForm.module.css";
 
-const GroceryForm = (props) => {
-  const { isEditing, editInfo } = props;
+const GroceryForm = () => {
+  const {
+    isEditing,
+    editInfo,
+    onGetError,
+    onGetItem,
+    onEditItem,
+    onEditing,
+  } = useContext(AuthContext);
   //* states
   const [item, setItem] = useState("");
 
@@ -28,15 +40,15 @@ const GroceryForm = (props) => {
           type: "error",
           name: "please provide a value",
         };
-        props.onGetError(error);
+        onGetError(error);
       } else {
         setItem("");
-        props.onGetItem(item);
+        onGetItem(item);
       }
     } else {
-      props.onEditItem(item, editInfo.id);
+      onEditItem(item, editInfo.id);
       setItem("");
-      props.onEditing(false);
+      onEditing(false);
     }
   };
   return (
