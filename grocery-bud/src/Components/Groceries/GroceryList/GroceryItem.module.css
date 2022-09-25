@@ -1,0 +1,46 @@
+.grocery-item {
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+}
+.grocery-item li:hover {
+  background-color: rgb(225, 224, 224);
+  transition: 1s ease;
+}
+.grocery-item p {
+  flex-basis: 80%;
+  font-size: 1.2rem;
+}
+.grocery-item .button-container {
+  flex-basis: 20%;
+  display: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+}
+
+.grocery-item .button-container .icon {
+  font-size: 1rem;
+}
+.grocery-item
+  .button-container
+  button
+  .icon#edit-icon {
+  color: blue;
+}
+.grocery-item
+  .button-container
+  .icon#delete-icon {
+  color: red;
+}
+
+@media (min-width: 500px) {
+  .grocery-item p {
+    flex-basis: 90%;
+  }
+  .grocery-item .button-container {
+    flex-basis: 10%;
+  }
+}
