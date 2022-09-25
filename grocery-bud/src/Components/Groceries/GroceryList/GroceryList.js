@@ -1,5 +1,6 @@
 import { useContext } from "react";
-import { AuthContext } from "../../store/auth-context";
+import { AuthContext } from "../../../store/auth-context";
+
 import GroceryItem from "./GroceryItem";
 import styles from "./GroceryList.module.css";
 const GroceryList = () => {

@@ -2,7 +2,6 @@ import { AuthContext } from "./auth-context";
 import { useState, useEffect } from "react";
 import getLocalStorageItems from "../data/LocalStorageItems";
 const AuthContextProvider = (props) => {
-  //*states
   const [items, setItems] = useState(
     getLocalStorageItems()
   );
@@ -114,13 +113,14 @@ const AuthContextProvider = (props) => {
         isEditing,
         message,
         editInfo,
+        onIsEditing: isEditingHandler,
         onShowModal: (bool) => {
           setShowModal(bool);
         },
         onEditing: (bool) => {
           setIsEditing(bool);
         },
-        onEdit: isEditingHandler,
+
         onEditItem: editItemHandler,
         onGetItem: getItemHandler,
         onGetError: getErrorHandler,

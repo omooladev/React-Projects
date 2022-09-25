@@ -3,9 +3,10 @@ import {
   useEffect,
   useContext,
 } from "react";
-import { AuthContext } from "../../store/auth-context";
-import Button from "../UI/Button";
-import Input from "../UI/Input";
+import { AuthContext } from "../../../store/auth-context";
+
+import Button from "../../UI/Button";
+import Input from "../../UI/Input";
 //? import statements
 import styles from "./GroceryForm.module.css";
 

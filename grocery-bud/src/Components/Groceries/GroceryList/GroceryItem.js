@@ -1,17 +1,18 @@
 // //? import icons
 import { useContext } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
-import { AuthContext } from "../../store/auth-context";
-import Button from "../UI/Button";
+import { AuthContext } from "../../../store/auth-context";
+import Button from "../../UI/Button";
+
 import styles from "./GroceryItem.module.css";
 const GroceryItem = (props) => {
   const { id, item } = props;
+
   const {
     items,
     onGetFilteredItems,
     onReceiveMessage,
-    onEditing,
-    onEditItem,
+    onIsEditing,
   } = useContext(AuthContext);
 
   const deleteItemHandler = (id) => {
@@ -27,7 +28,7 @@ const GroceryItem = (props) => {
     onReceiveMessage(newMessage);
   };
   const editItemHandler = (bool, id, item) => {
-    onEditItem(bool, id, item);
+    onIsEditing(bool, id, item);
   };
   return (
     <li className={styles["grocery-item"]}>
@@ -36,7 +37,7 @@ const GroceryItem = (props) => {
         <Button
           type="button"
           onClick={() =>
-            editItemHandler(id, item)
+            editItemHandler(true, id, item)
           }
         >
           <FaEdit

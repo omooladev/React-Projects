@@ -1,6 +1,6 @@
 import ErrorModal from "../Components/UI/ErrorModal";
-import GroceryList from "../Components/Groceries/GroceryList";
-import GroceryForm from "../Components/GroceryForm/GroceryForm";
+import GroceryList from "../Components/Groceries/GroceryList/GroceryList";
+import GroceryForm from "../Components/Groceries/GroceryForm/GroceryForm";
 import Button from "../Components/UI/Button";
 import { useContext } from "react";
 import { AuthContext } from "../store/auth-context";
@@ -9,9 +9,7 @@ const Layout = () => {
     items,
     message,
     showModal,
-
     onShowModal,
-
     onClearItems,
   } = useContext(AuthContext);
   return (

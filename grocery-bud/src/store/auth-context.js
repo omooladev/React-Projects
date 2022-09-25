@@ -7,6 +7,7 @@ export const AuthContext = React.createContext({
   message: {},
   editInfo: {},
   onShowModal: () => {},
+  onIsEditing: () => {},
   onEditing: () => {},
   onEdit: () => {},
   onEditItem: () => {},
