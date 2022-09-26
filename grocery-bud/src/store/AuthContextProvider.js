@@ -1,6 +1,7 @@
 import { AuthContext } from "./auth-context";
 import { useState, useEffect } from "react";
 import getLocalStorageItems from "../data/LocalStorageItems";
+import { useCallback } from "react";
 const AuthContextProvider = (props) => {
   const [items, setItems] = useState(
     getLocalStorageItems()
@@ -19,12 +20,15 @@ const AuthContextProvider = (props) => {
   });
   //? functions
   //   //* get all the editing details of our item
-  const isEditingHandler = (bool, id, item) => {
-    setIsEditing(bool);
-    setEditInfo((prevInfo) => {
-      return { ...prevInfo, id, item };
-    });
-  };
+  const isEditingHandler = useCallback(
+    (bool, id, item) => {
+      setIsEditing(bool);
+      setEditInfo((prevInfo) => {
+        return { ...prevInfo, id, item };
+      });
+    },
+    []
+  );
   //* successfully edit an item
   const editItemHandler = (newItem, id) => {
     const newItems = items.map((item) => {

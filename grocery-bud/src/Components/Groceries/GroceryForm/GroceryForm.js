@@ -3,6 +3,7 @@ import {
   useEffect,
   useContext,
 } from "react";
+import { useHistory } from "react-router-dom";
 import { AuthContext } from "../../../store/auth-context";
 
 import Button from "../../UI/Button";
@@ -11,6 +12,8 @@ import Input from "../../UI/Input";
 import styles from "./GroceryForm.module.css";
 
 const GroceryForm = () => {
+  const history = useHistory();
+
   const {
     isEditing,
     editInfo,
@@ -50,6 +53,7 @@ const GroceryForm = () => {
       onEditItem(item, editInfo.id);
       setItem("");
       onEditing(false);
+      history.push("/groceries");
     }
   };
   return (

@@ -29,14 +29,41 @@
   button
   .icon#edit-icon {
   color: blue;
+  opacity: 1;
 }
+
 .grocery-item
   .button-container
   .icon#delete-icon {
   color: red;
+  opacity: 1;
+}
+.grocery-item .button-container button {
+  cursor: pointer;
+}
+.grocery-item .button-container button:disabled {
+  cursor: not-allowed;
+}
+.grocery-item
+  .button-container
+  button:disabled
+  .icon#edit-icon {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.grocery-item
+  .button-container
+  button:disabled
+  .icon#delete-icon {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 @media (min-width: 500px) {
+  .grocery-item {
+    background-color: rgb(243, 240, 240);
+    padding: 0.5rem;
+  }
   .grocery-item p {
     flex-basis: 90%;
   }

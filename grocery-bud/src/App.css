@@ -41,3 +41,14 @@ li {
 #success {
   background-color: green;
 }
+
+.not-found {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.details__not-found {
+  color: rgb(198, 1, 1);
+  padding: 2rem 0;
+  text-align: center;
+}

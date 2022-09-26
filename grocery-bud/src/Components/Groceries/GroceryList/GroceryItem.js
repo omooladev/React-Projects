@@ -1,4 +1,7 @@
-// //? import icons
+import {
+  useHistory,
+  useRouteMatch,
+} from "react-router-dom";
 import { useContext } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import { AuthContext } from "../../../store/auth-context";
@@ -7,9 +10,12 @@ import Button from "../../UI/Button";
 import styles from "./GroceryItem.module.css";
 const GroceryItem = (props) => {
   const { id, item } = props;
+  const history = useHistory();
+  const match = useRouteMatch();
 
   const {
     items,
+    isEditing,
     onGetFilteredItems,
     onReceiveMessage,
     onIsEditing,
@@ -29,6 +35,7 @@ const GroceryItem = (props) => {
   };
   const editItemHandler = (bool, id, item) => {
     onIsEditing(bool, id, item);
+    history.push(`${match.url}/${id}`);
   };
   return (
     <li className={styles["grocery-item"]}>
@@ -39,6 +46,7 @@ const GroceryItem = (props) => {
           onClick={() =>
             editItemHandler(true, id, item)
           }
+          disabled={isEditing ? true : false}
         >
           <FaEdit
             className={styles["icon"]}
@@ -48,6 +56,7 @@ const GroceryItem = (props) => {
         <Button
           type="button"
           onClick={() => deleteItemHandler(id)}
+          disabled={isEditing ? true : false}
         >
           <FaTrash
             className={styles["icon"]}
@@ -60,18 +69,3 @@ const GroceryItem = (props) => {
 };
 
 export default GroceryItem;
-
-/* <button
-          type="button"
-          //   onClick={() =>
-          //     editItemHandler(id, item)
-          //   }
-        >
-         
-        </button>
-        <button
-          type="button"
-          //   onClick={() => deleteItemHandler(id)}
-        >
-          
-        </button> */
