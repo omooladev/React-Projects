@@ -1,0 +1,23 @@
+.notification {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  background-color: white;
+  margin: 1rem 0;
+  padding: 0.5rem;
+}
+.notification.unread {
+  background-color: var(
+    --neutral-light-grayish-blue-1
+  );
+}
+.notification .image {
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+  height: 4rem;
+  width: 4rem;
+  background-color: #eee;
+}
+
+

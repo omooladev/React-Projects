@@ -1,0 +1,18 @@
+.notifications {
+  padding: 1rem 5%;
+  background-color: white;
+  margin: 1rem auto;
+  box-shadow: rgb(225, 223, 223) 1px 1px 10px -5px;
+  width: 90%;
+  max-width: 35rem;
+}
+.all_notification {
+  margin: 1rem 0;
+  background-color: transparent;
+}
+@media (min-width: 1440px) {
+  .notifications {
+    width: 35rem;
+    padding: 1rem 2.5%;
+  }
+}

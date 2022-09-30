@@ -1,0 +1,21 @@
+.header,
+.header div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header div .unread_messages {
+  background-color: var(--primary-blue-color);
+  color: var(--neutral-white);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  margin: 0 0.5rem;
+}
+
+.header button {
+  background-color: transparent;
+  color: var(--neutral-very-dark-blue);
+  font-size: 1rem;
+}

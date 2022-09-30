@@ -1,0 +1,75 @@
+.notificationText {
+  flex: 2;
+  padding: 0.5rem;
+}
+
+.notificationText .notification {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+.notificationText .notification .commentImage {
+  height: 4rem;
+  width: 4rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-radius: 0.5rem;
+}
+.notificationText
+  .notification
+  .notification_text {
+  padding: 0.2rem 0;
+}
+.notificationText
+  .notification
+  .notification_text
+  .name {
+  font-weight: bold;
+  padding-right: 0.4rem;
+}
+.notificationText
+  .notification
+  .notification_text
+  .notification_type {
+  color: rgb(141, 137, 137);
+  padding-right: 0.4rem;
+}
+.notificationText
+  .notification
+  .notification_text
+  .message_info {
+  font-weight: bold;
+  padding-right: 0.4rem;
+}
+.notificationText
+  .notification
+  .notification_text
+  .unread {
+  display: inline-block;
+  height: 0.5rem;
+  width: 0.5rem;
+  background-color: red;
+  border-radius: 50%;
+  align-self: center;
+  margin: 0.1rem 0;
+}
+
+.notificationText .notification .time {
+  color: rgb(141, 137, 137);
+}
+
+.chess-club {
+  color: blue;
+}
+
+.private_message {
+  margin: 0.5rem 0;
+  padding: 1rem 0.5rem;
+  padding-right: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(182, 180, 180);
+  background-color: white;
+  color: rgb(141, 137, 137);
+  font-size: 0.9rem;
+}

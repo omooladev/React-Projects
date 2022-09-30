@@ -1,0 +1,53 @@
+/* General Styles */
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("./assets/fonts/PlusJakartaSans-VariableFont_wght.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("./assets/fonts/static/PlusJakartaSans-ExtraBold.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: bolder;
+}
+
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("./assets/fonts/static/PlusJakartaSans-Medium.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: normal;
+}
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-red-color: hsl(1, 90%, 64%);
+  --primary-blue-color: hsl(219, 85%, 26%);
+  --neutral-white: hsl(0, 0%, 100%);
+  --neutral-very-light-grayish-blue: hsl(
+    210,
+    60%,
+    98%
+  );
+  --neutral-light-grayish-blue-1: hsl(
+    211,
+    68%,
+    94%
+  );
+  --neutral-light-grayish-blue-2: hsl(
+    205,
+    33%,
+    90%
+  );
+  --neutral-grayish-blue: hsl(219, 14%, 63%);
+  --neutral-dark-grayish-blue: hsl(219, 12%, 42%);
+  --neutral-very-dark-blue: hsl(224, 21%, 14%);
+}
