@@ -1,5 +1,9 @@
 # Notification page
 
+## This page was created from the design seen on
+
+[Frontend Mentor Website](https://www.frontendmentor.io/challenges/notifications-page-DqK5QAmKbC)
+
 [click here](https://notification-page-01-01.netlify.app/)
 to view the website online
 
