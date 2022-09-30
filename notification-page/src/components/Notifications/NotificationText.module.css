@@ -1,6 +1,6 @@
 .notificationText {
   flex: 2;
-  padding: 0.5rem;
+  padding: 0 0.5rem;
 }
 
 .notificationText .notification {
@@ -10,16 +10,15 @@
 }
 .notificationText .notification .commentImage {
   height: 4rem;
-  width: 4rem;
+  width: 2.5rem;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
   border-radius: 0.5rem;
 }
-.notificationText
-  .notification
-  .notification_text {
-  padding: 0.2rem 0;
+
+.picture-comment {
+  width: 7rem;
 }
 .notificationText
   .notification
@@ -27,6 +26,7 @@
   .name {
   font-weight: bold;
   padding-right: 0.4rem;
+  display: inline-block;
 }
 .notificationText
   .notification
@@ -46,7 +46,7 @@
   .notification
   .notification_text
   .unread {
-  display: inline-block;
+  display: inline;
   height: 0.5rem;
   width: 0.5rem;
   background-color: red;
@@ -72,4 +72,14 @@
   background-color: white;
   color: rgb(141, 137, 137);
   font-size: 0.9rem;
+}
+
+@media (min-width: 350px) {
+  .notificationText .notification .commentImage {
+    width: 4rem;
+  }
+
+  .picture-comment {
+    width: auto;
+  }
 }

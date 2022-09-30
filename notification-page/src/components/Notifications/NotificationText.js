@@ -18,7 +18,17 @@ const NotificationText = (props) => {
   return (
     <section className={classes.notificationText}>
       <section className={classes.notification}>
-        <div>
+        <div
+          className={
+            classes.notification_mainText +
+            " " +
+            `${
+              type && type === "picture_comment"
+                ? classes["picture-comment"]
+                : ""
+            }`
+          }
+        >
           <div
             className={classes.notification_text}
           >
