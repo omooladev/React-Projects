@@ -3,13 +3,11 @@ import {
   useRouteMatch,
 } from "react-router-dom";
 import FormControl from "../UI/FormControl";
-import { FcGoogle } from "react-icons/fc";
-import {
-  BsFacebook,
-  BsTwitter,
-} from "react-icons/bs";
+
 import Button from "../UI/Button";
 import styles from "./LoginForm.module.css";
+import ThirdPartyLogin from "./ThirdPartyLogin";
+import NoAccount from "./NoAccount";
 const LoginForm = () => {
   const match = useRouteMatch();
 
@@ -75,28 +73,8 @@ const LoginForm = () => {
         <p>Or continue with</p>
         <hr />
       </section>
-      <section className={styles.icons}>
-        <Button>
-          <FcGoogle />
-        </Button>
-        <Button>
-          <BsTwitter />
-        </Button>
-        <Button>
-          <BsFacebook />
-        </Button>
-      </section>
-      <section className={styles.no_account}>
-        <p>Don't have an account?</p>
-        <Link
-          to={match.path.replace(
-            "/login",
-            "/signup"
-          )}
-        >
-          Sign up
-        </Link>
-      </section>
+      <ThirdPartyLogin />
+      <NoAccount />
     </form>
   );
 };

@@ -12,7 +12,6 @@
 #user_surname #surname {
   color: rgb(208, 64, 7);
   text-transform: capitalize;
-  font-style: italic;
 }
 
 #welcome_message {
