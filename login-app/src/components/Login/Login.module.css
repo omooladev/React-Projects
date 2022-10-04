@@ -1,0 +1,22 @@
+#user_surname {
+  text-align: center;
+  font-size: 1.5rem;
+  padding: 0.5rem 0;
+}
+#user_surname span {
+  display: inline-block;
+}
+#user_surname #welcome {
+  padding: 0 0.4rem;
+}
+#user_surname #surname {
+  color: rgb(208, 64, 7);
+  text-transform: capitalize;
+  font-style: italic;
+}
+
+#welcome_message {
+  font-size: 1rem;
+  text-align: center;
+  color: rgb(134, 131, 131);
+}

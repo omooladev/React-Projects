@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./FormControl.module.css";
 const FormControl = (props) => {
   const { Input, Label, error, errorClassName } =
     props;
@@ -22,10 +23,10 @@ const FormControl = (props) => {
   }
 
   return (
-    <div className={props.className}>
+    <section className={styles["form-control"]}>
       {label}
       <input {...Input} />
-    </div>
+    </section>
   );
 };
 

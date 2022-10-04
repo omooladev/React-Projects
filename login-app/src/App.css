@@ -11,6 +11,9 @@ body {
 li {
   list-style: none;
 }
+a {
+  text-decoration: none;
+}
 input {
   border: none;
   outline: none;
@@ -21,6 +24,11 @@ input {
   max-width: 35rem;
   margin: 1rem auto;
   box-shadow: 1px 1px 1px 5px rgb(238, 234, 234);
+  padding: 1rem 5%;
+}
+
+.reply {
+  text-align: center;
 }
 
 .error.true {
