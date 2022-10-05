@@ -29,6 +29,16 @@
   font-weight: bold;
 }
 
+.form-control.invalid .error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0rem;
+}
+.form-control.invalid .error p,
+.form-control.invalid .error span {
+  color: red;
+}
 .form-control.invalid input {
   background-color: rgba(230, 5, 230, 0.3);
 }

@@ -8,8 +8,40 @@ import Button from "../UI/Button";
 import styles from "./LoginForm.module.css";
 import ThirdPartyLogin from "./ThirdPartyLogin";
 import NoAccount from "./NoAccount";
+
+import useInput from "../../hooks/useInput";
 const LoginForm = () => {
   const match = useRouteMatch();
+  const { formState, changeInputHandler } =
+    useInput();
+
+  const {
+    emailIsValid,
+    emailIsTouched,
+    emailErrorName,
+  } = formState.emailState;
+  const {
+    passwordIsValid,
+    passwordIsTouched,
+    passwordErrorName,
+  } = formState.passwordState;
+  const emailInputIsValid =
+    emailIsValid && emailIsTouched;
+  const passwordInputIsValid =
+    passwordIsValid && passwordIsTouched;
+  // console.log(emailIsValid, emailIsTouched);
+  // console.log(emailInputIsValid);
+
+  const changeEmailHandler = (event) => {
+    changeInputHandler(event, { type: "EMAIL" });
+    // changeInputHandler({ type: "EMAIL" });
+  };
+  const changePasswordHandler = (event) => {
+    changeInputHandler(event, {
+      type: "PASSWORD",
+    });
+    // changeInputHandler({ type: "EMAIL" });
+  };
 
   return (
     <form className={styles.form}>
@@ -20,8 +52,8 @@ const LoginForm = () => {
           Input={{
             type: "email",
             id: "email",
-            // value: formState.passwordValue,
-            // onChange: changePasswordHandler,
+            value: formState.emailState["email"],
+            onChange: changeEmailHandler,
           }}
           Label={{
             child: { label: "Email" },
@@ -29,9 +61,8 @@ const LoginForm = () => {
               htmlFor: "email",
             },
           }}
-          // className={`${styles["form-control"]} ${
-          //   passwordIsValid ? "" : styles["invalid"]
-          // }`}
+          inputIsValid={emailInputIsValid}
+          errorName={emailErrorName}
         />
         <FormControl
           Input={{
@@ -39,7 +70,7 @@ const LoginForm = () => {
             id: "password",
 
             // value: formState.passwordValue,
-            // onChange: changePasswordHandler,
+            onChange: changePasswordHandler,
           }}
           Label={{
             child: { label: "Password" },
@@ -47,9 +78,8 @@ const LoginForm = () => {
               htmlFor: "password",
             },
           }}
-          // className={`${styles["form-control"]} ${
-          //   passwordIsValid ? "" : styles["invalid"]
-          // }`}
+          inputIsValid={passwordInputIsValid}
+          errorName={passwordErrorName}
         />
       </section>
       <h4 className="reply">Reply</h4>
@@ -87,7 +117,6 @@ export default LoginForm;
 //   useContext,
 // } from "react";
 
-// import Button from "../UI/Button";
 //
 // import { AuthContext } from "../../store/auth-context";
 // import { formDefaultState } from "../../Reducers/FormDefaultState";
@@ -145,82 +174,5 @@ export default LoginForm;
 //       clearTimeout(timeout);
 //     };
 //   }, [emailIsValid, passwordIsValid]);
-//   return (
-//     <form
-//       onSubmit={submitFormHandler}
-//       className={styles.form}
-//     >
-//       <div className={styles["form-controls"]}>
-//         <FormControl
-//           Input={{
-//             type: "email",
-//             id: "email",
-//             value: formState.emailValue,
-//             onChange: changeEmailHandler,
-//           }}
-//           Label={{
-//             child: { label: "E-Mail" },
-//             properties: {
-//               htmlFor: "email",
-//             },
-//           }}
-//           className={`${styles["form-control"]} ${
-//             emailIsValid ? "" : styles["invalid"]
-//           }`}
-//         />
-//         <FormControl
-//           Input={{
-//             type: "password",
-//             id: "password",
-//             value: formState.passwordValue,
-//             onChange: changePasswordHandler,
-//           }}
-//           Label={{
-//             child: { label: "Password" },
-//             properties: {
-//               htmlFor: "password",
-//             },
-//           }}
-//           className={`${styles["form-control"]} ${
-//             passwordIsValid
-//               ? ""
-//               : styles["invalid"]
-//           }`}
-//         />
-//       </div>
-//       {authCtx.loginReplyStates.isLoading && (
-//         <p>Loading...</p>
-//       )}
-//       {!authCtx.loginReplyStates.isLoading && (
-//         <p
-//           className={`${"error"} ${
-//             authCtx.loginReplyStates.error
-//           }`}
-//         >
-//           {authCtx.loginReplyStates.reply}
-//         </p>
-//       )}
-//       <div className={styles["form-actions"]}>
-//         <Button
-//           className={`${styles["login-button"]} ${
-//             formIsValid ? "" : styles["invalid"]
-//           }`}
-//           type="submit"
-//         >
-//           Login
-//         </Button>
-//       </div>
-
-//       <Button
-//         type="button"
-//         className={styles.signUp}
-//         onClick={clickSignUpHandler}
-//       >
-//         Don't have an account?
-//         <span> Sign up</span>
-//       </Button>
-//     </form>
-//   );
-// };
 
 // export default LoginForm;
