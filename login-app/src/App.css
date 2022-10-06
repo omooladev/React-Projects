@@ -31,10 +31,7 @@ input {
   text-align: center;
 }
 
-.error.true {
+.error {
   color: red;
-}
-
-.error.false {
-  color: green;
+  text-align: center;
 }

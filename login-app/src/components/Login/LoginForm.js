@@ -8,43 +8,45 @@ import Button from "../UI/Button";
 import styles from "./LoginForm.module.css";
 import ThirdPartyLogin from "./ThirdPartyLogin";
 import NoAccount from "./NoAccount";
+import { useRef, useState } from "react";
 
-import useInput from "../../hooks/useInput";
 const LoginForm = () => {
   const match = useRouteMatch();
-  const { formState, changeInputHandler } =
-    useInput();
+  const [isLoading, setIsLoading] =
+    useState(false);
+  const [error, setError] = useState("");
+  const emailInputRef = useRef();
+  const passwordInputRef = useRef();
 
-  const {
-    emailIsValid,
-    emailIsTouched,
-    emailErrorName,
-  } = formState.emailState;
-  const {
-    passwordIsValid,
-    passwordIsTouched,
-    passwordErrorName,
-  } = formState.passwordState;
-  const emailInputIsValid =
-    emailIsValid && emailIsTouched;
-  const passwordInputIsValid =
-    passwordIsValid && passwordIsTouched;
-  // console.log(emailIsValid, emailIsTouched);
-  // console.log(emailInputIsValid);
+  const loginFormHandler = (event) => {
+    event.preventDefault();
+    const email = emailInputRef.current.value;
+    const password =
+      passwordInputRef.current.value;
+    const userDetails = {
+      email,
+      password,
+    };
 
-  const changeEmailHandler = (event) => {
-    changeInputHandler(event, { type: "EMAIL" });
-    // changeInputHandler({ type: "EMAIL" });
-  };
-  const changePasswordHandler = (event) => {
-    changeInputHandler(event, {
-      type: "PASSWORD",
-    });
-    // changeInputHandler({ type: "EMAIL" });
+    if (email && password) {
+      setError("");
+      return userDetails;
+    } else if (!email && !password) {
+      return setError(
+        "Invalid Email or Password"
+      );
+    } else if (!email || !email.includes("@")) {
+      return setError("Invalid Email");
+    } else if (!password) {
+      return setError("Invalid Password");
+    }
   };
 
   return (
-    <form className={styles.form}>
+    <form
+      className={styles.form}
+      onSubmit={loginFormHandler}
+    >
       <section
         className={styles["form-controls"]}
       >
@@ -52,8 +54,7 @@ const LoginForm = () => {
           Input={{
             type: "email",
             id: "email",
-            value: formState.emailState["email"],
-            onChange: changeEmailHandler,
+            ref: emailInputRef,
           }}
           Label={{
             child: { label: "Email" },
@@ -61,16 +62,13 @@ const LoginForm = () => {
               htmlFor: "email",
             },
           }}
-          inputIsValid={emailInputIsValid}
-          errorName={emailErrorName}
+          inputIsValid={null}
         />
         <FormControl
           Input={{
             type: "password",
             id: "password",
-
-            // value: formState.passwordValue,
-            onChange: changePasswordHandler,
+            ref: passwordInputRef,
           }}
           Label={{
             child: { label: "Password" },
@@ -78,14 +76,16 @@ const LoginForm = () => {
               htmlFor: "password",
             },
           }}
-          inputIsValid={passwordInputIsValid}
-          errorName={passwordErrorName}
+          inputIsValid={null}
         />
       </section>
-      <h4 className="reply">Reply</h4>
+      {error && <p className="error">{error}</p>}
       <section className={styles.form_actions}>
-        <Button id={styles["login-button"]}>
-          Log In
+        <Button
+          id={styles["login-button"]}
+          disabled={isLoading ? "disabled" : ""}
+        >
+          {isLoading ? "Loading..." : "Log In"}
         </Button>
         <Link
           to={match.path.replace(
