@@ -12,8 +12,9 @@ import { useRef, useState } from "react";
 
 const LoginForm = () => {
   const match = useRouteMatch();
-  const [isLoading, setIsLoading] =
-    useState(false);
+  const isLoading = false;
+  // const [isLoading, setIsLoading] =
+  //   useState(false);
   const [error, setError] = useState("");
   const emailInputRef = useRef();
   const passwordInputRef = useRef();
