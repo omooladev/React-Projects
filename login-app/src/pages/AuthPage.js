@@ -23,7 +23,7 @@ const AuthPage = () => {
       <Route path={`${match.path}/login`}>
         <Login />
       </Route>
-      <Route path={`${match}/signup`}>
+      <Route path={`${match.path}/signup`}>
         <SignUp />
       </Route>
     </Switch>
