@@ -8,15 +8,19 @@
   transition: 0.2s ease;
   opacity: 0;
 }
-.navigation ul {
-  background-color: transparent;
-}
-
 .navigation.active {
   top: 100%;
   transition: 0.2s ease;
   opacity: 1;
   z-index: -1;
+}
+.navigation ul {
+  background-color: transparent;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .navigation.active ul {
   background-color: rgb(79, 3, 79);
@@ -28,7 +32,6 @@
 }
 .navigation.active ul li {
   width: 100%;
-
   margin: 0.5rem 0;
   padding: 0 5%;
 }
@@ -39,9 +42,45 @@
   color: rgb(201, 196, 216);
   padding: 0.5rem 0;
   border-radius: 0.5rem;
-  transition: 0.5s ease-in;
 }
-.navigation.active ul li a:hover {
-  background-color: rgb(128, 1, 128);
-  transition: 0.5s ease-in;
+
+@media (min-width: 600px) {
+  .navigation,
+  .navigation.active {
+    position: static;
+    opacity: 1;
+    z-index: 999;
+    width: auto;
+  }
+  .navigation.active ul,
+  .navigation ul {
+    background-color: transparent;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    float: right;
+  }
+  .navigation.active ul li,
+  .navigation ul li {
+    width: auto;
+    margin: 0rem 0.5rem;
+    padding: 0;
+  }
+  .navigation.active ul li a,
+  .navigation ul li a {
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.5rem;
+  }
+  .navigation.active ul li a:hover,
+  .navigation ul li a:hover {
+    background-color: rgb(128, 1, 128);
+    transition: 0.5s ease-in;
+  }
+
+  .active_navLink {
+    background-color: rgb(191, 10, 10);
+  }
 }

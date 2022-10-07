@@ -21,14 +21,24 @@ const Navigation = (props) => {
       <ul>
         {!isLoggedIn && (
           <li>
-            <NavLink to="/auth/login">
+            <NavLink
+              to="/auth/login"
+              activeClassName={
+                styles["active_navLink"]
+              }
+            >
               Log In
             </NavLink>
           </li>
         )}
         {!isLoggedIn && (
           <li>
-            <NavLink to="/auth/signup">
+            <NavLink
+              to="/auth/signup"
+              activeClassName={
+                styles["active_navLink"]
+              }
+            >
               Sign Up
             </NavLink>
           </li>

@@ -1,6 +1,7 @@
 .header {
   position: relative;
-  background-color: purple;
+  background-color: rgb(80, 22, 80);
+  border-bottom: 3px solid rgb(208, 64, 7);
   padding: 1rem 5%;
   position: relative;
   z-index: 1;
