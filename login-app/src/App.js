@@ -18,9 +18,9 @@ import Layout from "./Layout/Layout";
 const AuthPage = React.lazy(() =>
   import("./pages/AuthPage")
 );
-const NotFound = React.lazy(() =>
-  import("./pages/NotFound")
-);
+// const NotFound = React.lazy(() =>
+//   import("./pages/NotFound")
+// );
 
 import NotFound from "./pages/NotFound";
 
