@@ -22,6 +22,8 @@ const NotFound = React.lazy(() =>
   import("./pages/NotFound")
 );
 
+import NotFound from "./pages/NotFound";
+
 const App = () => {
   return (
     <Suspense fallback={<p>loading</p>}>
