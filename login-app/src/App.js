@@ -14,7 +14,7 @@ import {
   Redirect,
 } from "react-router-dom";
 import Layout from "./Layout/Layout";
-import NotFound from "./pages/NotFound";
+// import NotFound from "./pages/NotFound";
 
 const AuthPage = React.lazy(() =>
   import("./pages/AuthPage")
@@ -36,9 +36,9 @@ const App = () => {
         <Route path="/auth">
           <AuthPage />
         </Route>
-        <Route path="*">
+        {/* <Route path="*">
           <NotFound />
-        </Route>
+        </Route> */}
       </Switch>
     </Suspense>
   );
