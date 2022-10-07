@@ -1,0 +1,47 @@
+.navigation {
+  position: absolute;
+  display: block;
+  width: 100%;
+  top: 0%;
+  left: 0%;
+  z-index: -1;
+  transition: 0.2s ease;
+  opacity: 0;
+}
+.navigation ul {
+  background-color: transparent;
+}
+
+.navigation.active {
+  top: 100%;
+  transition: 0.2s ease;
+  opacity: 1;
+  z-index: -1;
+}
+.navigation.active ul {
+  background-color: rgb(79, 3, 79);
+  height: 15vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.navigation.active ul li {
+  width: 100%;
+
+  margin: 0.5rem 0;
+  padding: 0 5%;
+}
+.navigation.active ul li a {
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  color: rgb(201, 196, 216);
+  padding: 0.5rem 0;
+  border-radius: 0.5rem;
+  transition: 0.5s ease-in;
+}
+.navigation.active ul li a:hover {
+  background-color: rgb(128, 1, 128);
+  transition: 0.5s ease-in;
+}

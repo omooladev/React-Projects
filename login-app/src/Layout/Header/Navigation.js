@@ -1,16 +1,40 @@
 import React, { useContext } from "react";
+import {
+  NavLink,
+  useRouteMatch,
+} from "react-router-dom";
 import { AuthContext } from "../../store/auth-context";
 
+import styles from "./Navigation.module.css";
 const Navigation = (props) => {
-  const classes = props.className;
-  const authCtx = useContext(AuthContext);
-
+  const match = useRouteMatch();
+  console.log(match);
+  const isLoggedIn = false;
+  const { showNavigation } =
+    useContext(AuthContext);
   return (
-    <nav className={classes}>
+    <nav
+      className={`${styles.navigation} ${
+        showNavigation ? styles["active"] : ""
+      }`}
+    >
       <ul>
-        <li>Users</li>
-        <li>Admin</li>
-        <li onClick={authCtx.onLogout}>Logout</li>
+        {!isLoggedIn && (
+          <li>
+            <NavLink to="/auth/login">
+              Log In
+            </NavLink>
+          </li>
+        )}
+        {!isLoggedIn && (
+          <li>
+            <NavLink to="/auth/signup">
+              Sign Up
+            </NavLink>
+          </li>
+        )}
+        {isLoggedIn && <li>Profile</li>}
+        {isLoggedIn && <li>Logout</li>}
       </ul>
     </nav>
   );

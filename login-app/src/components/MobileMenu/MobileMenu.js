@@ -1,6 +1,10 @@
+import { useContext } from "react";
+import { AuthContext } from "../../store/auth-context";
 import styles from "./MobileMenu.module.css";
 
 const MobileMenu = (props) => {
+  const { ToggleNavigationHandler } =
+    useContext(AuthContext);
   const clickMobileMenuHandler = (event) => {
     let element;
     const className = event.target.className;
@@ -10,13 +14,7 @@ const MobileMenu = (props) => {
       element = event.target;
     }
     element.classList.toggle(styles["active"]);
-
-    if (
-      element.className.indexOf("active") === -1
-    ) {
-      return props.onShowNavigation(false);
-    }
-    return props.onShowNavigation(true);
+    ToggleNavigationHandler();
   };
   return (
     <ul

@@ -7,7 +7,7 @@ import "./App.css";
 // import Header from "./components/Header/Header";
 // import Login from "./components/Login/Login";
 // import SignUp from "./components/SignUp/SignUp";
-import React from "react";
+import React, { Suspense } from "react";
 import {
   Route,
   Switch,
@@ -18,10 +18,13 @@ import Layout from "./Layout/Layout";
 const AuthPage = React.lazy(() =>
   import("./pages/AuthPage")
 );
+const NotFound = React.lazy(() =>
+  import("./pages/NotFound")
+);
 
 const App = () => {
   return (
-    <>
+    <Suspense fallback={<p>loading</p>}>
       <Layout />
       <Switch>
         <Route path="/" exact>
@@ -30,8 +33,11 @@ const App = () => {
         <Route path="/auth">
           <AuthPage />
         </Route>
+        <Route path="*">
+          <NotFound />
+        </Route>
       </Switch>
-    </>
+    </Suspense>
   );
   // <Fragment>
   //   <Header />

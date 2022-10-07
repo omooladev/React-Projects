@@ -1,4 +1,4 @@
-// import { useEffect, useState } from "react";
+import { useState } from "react";
 // import LoginUser from "../db/LoginUser";
 // import { LoginAppStates } from "../localStorage";
 
@@ -7,8 +7,21 @@ import { AuthContext } from "./auth-context";
 //   "https://login-app-01-01-default-rtdb.firebaseio.com/users.json";
 
 const AuthContextProvider = (props) => {
+  const [showNavigation, setShowNavigation] =
+    useState(false);
+
+  const ToggleNavigationHandler = () => {
+    setShowNavigation((prevState) => {
+      return !prevState;
+    });
+  };
   return (
-    <AuthContext.Provider value={{}}>
+    <AuthContext.Provider
+      value={{
+        showNavigation,
+        ToggleNavigationHandler,
+      }}
+    >
       {props.children}
     </AuthContext.Provider>
   );

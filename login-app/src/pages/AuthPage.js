@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  Redirect,
   Route,
   Switch,
   useRouteMatch,
@@ -13,12 +14,16 @@ const SignUp = React.lazy(() =>
 );
 const AuthPage = () => {
   const match = useRouteMatch();
+  // console.log(match);
   return (
     <Switch>
-      <Route path={`${match.path}/login`} exact>
+      <Route path={match.path} exact>
+        <Redirect to={`${match.path}/login`} />
+      </Route>
+      <Route path={`${match.path}/login`}>
         <Login />
       </Route>
-      <Route path={`${match}/signup`} exact>
+      <Route path={`${match}/signup`}>
         <SignUp />
       </Route>
     </Switch>
