@@ -34,8 +34,14 @@
   width: 100%;
   margin: 0.5rem 0;
   padding: 0 5%;
+  display: block;
 }
-.navigation.active ul li a {
+.navigation ul li a,
+.navigation ul li {
+  display: none;
+}
+.navigation.active ul li a,
+.navigation ul li a {
   cursor: pointer;
   display: block;
   text-align: center;
@@ -68,8 +74,13 @@
     margin: 0rem 0.5rem;
     padding: 0;
   }
+  .navigation ul li {
+    display: block;
+  }
+
   .navigation.active ul li a,
   .navigation ul li a {
+    display: block;
     color: white;
     padding: 0.3rem 0.6rem;
     border-radius: 0.5rem;

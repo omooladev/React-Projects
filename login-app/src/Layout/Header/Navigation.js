@@ -1,14 +1,13 @@
 import React, { useContext } from "react";
 import {
   NavLink,
-  useRouteMatch,
+  
 } from "react-router-dom";
 import { AuthContext } from "../../store/auth-context";
 
 import styles from "./Navigation.module.css";
 const Navigation = (props) => {
-  const match = useRouteMatch();
-  console.log(match);
+  
   const isLoggedIn = false;
   const { showNavigation } =
     useContext(AuthContext);

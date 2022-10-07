@@ -9,15 +9,26 @@ import styles from "./LoginForm.module.css";
 import ThirdPartyLogin from "./ThirdPartyLogin";
 import NoAccount from "./NoAccount";
 import { useRef, useState } from "react";
+import { useContext } from "react";
+import { AuthContext } from "../../store/auth-context";
 
 const LoginForm = () => {
   const match = useRouteMatch();
   const isLoading = false;
+  const {
+    showNavigation,
+    ToggleNavigationHandler,
+  } = useContext(AuthContext);
   // const [isLoading, setIsLoading] =
   //   useState(false);
   const [error, setError] = useState("");
   const emailInputRef = useRef();
   const passwordInputRef = useRef();
+  const focusInputHandler = () => {
+    if (showNavigation) {
+      return ToggleNavigationHandler();
+    }
+  };
 
   const loginFormHandler = (event) => {
     event.preventDefault();
@@ -56,6 +67,7 @@ const LoginForm = () => {
             type: "email",
             id: "email",
             ref: emailInputRef,
+            onFocus: focusInputHandler,
           }}
           Label={{
             child: { label: "Email" },
@@ -70,6 +82,7 @@ const LoginForm = () => {
             type: "password",
             id: "password",
             ref: passwordInputRef,
+            onFocus: focusInputHandler,
           }}
           Label={{
             child: { label: "Password" },
