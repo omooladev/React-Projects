@@ -14,6 +14,7 @@ import {
   Redirect,
 } from "react-router-dom";
 import Layout from "./Layout/Layout";
+import LoadingSpinner from "./components/UI/LoadingSpinner";
 // import NotFound from "./pages/NotFound";
 
 const AuthPage = React.lazy(() =>
@@ -23,11 +24,9 @@ const AuthPage = React.lazy(() =>
 //   import("./pages/NotFound")
 // );
 
-
-
 const App = () => {
   return (
-    <Suspense fallback={<p>loading</p>}>
+    <Suspense fallback={<LoadingSpinner />}>
       <Layout />
       <Switch>
         <Route path="/" exact>

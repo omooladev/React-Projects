@@ -1,13 +1,12 @@
-// import Card from "../UI/Card";
+import Card from "../UI/Card";
 // import SignUpForm from "./SignUpForm";
 
 const SignUp = () => {
-  return;
-  // return (
-  //   <Card className="form-card">
-  //     <SignUpForm />
-  //   </Card>
-  // );
+  return (
+    <Card className="form-card">
+      <h1>signup</h1>
+    </Card>
+  );
 };
 
 export default SignUp;
