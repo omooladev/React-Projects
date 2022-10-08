@@ -29,14 +29,19 @@
 
 .form-control.invalid .error {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
   padding-bottom: 0.5rem;
+  flex-wrap: wrap;
 }
 .form-control.invalid .error label {
   padding-bottom: 0.1rem;
+  width: auto;
+  padding-right: 0.5rem;
 }
 .form-control.invalid .error p {
   font-size: 0.9rem;
+  padding-bottom: 0.1rem;
 }
 .form-control.invalid .error p,
 .form-control.invalid .error span {
