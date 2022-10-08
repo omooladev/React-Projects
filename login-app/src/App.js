@@ -26,20 +26,23 @@ const AuthPage = React.lazy(() =>
 
 const App = () => {
   return (
-    <Suspense fallback={<LoadingSpinner />}>
+    <>
+     
       <Layout />
-      <Switch>
-        <Route path="/" exact>
-          <Redirect to="/auth" />
-        </Route>
-        <Route path="/auth">
-          <AuthPage />
-        </Route>
-        {/* <Route path="*">
+      <Suspense fallback={<LoadingSpinner />}>
+        <Switch>
+          <Route path="/" exact>
+            <Redirect to="/auth" />
+          </Route>
+          <Route path="/auth">
+            <AuthPage />
+          </Route>
+          {/* <Route path="*">
           <NotFound />
         </Route> */}
-      </Switch>
-    </Suspense>
+        </Switch>
+      </Suspense>
+    </>
   );
   // <Fragment>
   //   <Header />
