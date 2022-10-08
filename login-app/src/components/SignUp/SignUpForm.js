@@ -1,22 +1,23 @@
-import { useReducer } from "react";
-import { formDefaultState } from "../../Reducers/FormDefaultState";
-import FormReducer from "../../Reducers/FormReducer";
-
-import SignUpFormGroup from "./SignUpFormGroup";
-
+import SignUpForm1 from "./SignUpForm1";
+import styles from "./SignUpForm.module.css";
+import SignUpForm2 from "./SignUpForm2";
+import SignUpForm3 from "./SignUpForm3";
+import SignUpFormActions from "./SignUpFormActions";
 const SignUpForm = () => {
-  //reducer
-  const [formState, dispatchForm] = useReducer(
-    FormReducer,
-    formDefaultState
-  );
-
   return (
-    <SignUpFormGroup
-      //onSubmit={submitFormHandler}
-      onDispatchForm={dispatchForm}
-      formState={formState}
-    />
+    <>
+      <form className={styles.form}>
+        <div className={styles["form-controls"]}>
+          <SignUpForm1 />
+          <SignUpForm2 />
+          <SignUpForm3 />
+        </div>
+        <p className="error">Reply</p>
+        <div className={styles["form-actions"]}>
+          <SignUpFormActions />
+        </div>
+      </form>
+    </>
   );
 };
 

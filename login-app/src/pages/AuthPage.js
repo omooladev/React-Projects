@@ -14,7 +14,6 @@ const SignUp = React.lazy(() =>
 );
 const AuthPage = () => {
   const match = useRouteMatch();
-  // console.log(match);
   return (
     <Switch>
       <Route path={match.path} exact>

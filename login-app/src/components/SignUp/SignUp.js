@@ -1,11 +1,14 @@
 import Card from "../UI/Card";
-// import SignUpForm from "./SignUpForm";
+import SignUpForm from "./SignUpForm";
+import styles from "./SignUp.module.css";
 
 const SignUp = () => {
-  console.log("signup");
   return (
     <Card className="form-card">
-      <h1>signup</h1>
+      <h2 className={styles.create_account}>
+        Create an account
+      </h2>
+      <SignUpForm />
     </Card>
   );
 };

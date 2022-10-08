@@ -1,7 +1,4 @@
 .form-control {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   margin: 0.5rem 0;
 }
 .form-control input {
@@ -24,16 +21,19 @@
 .form-control label {
   width: 100%;
   padding-bottom: 0.5rem;
-  font-size: 1.1rem;
-  text-align: center;
+  font-size: 1rem;
   font-weight: bold;
+  display: block;
+  text-align: left;
 }
 
 .form-control.invalid .error {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding-bottom: 0rem;
+  padding-bottom: 0.5rem;
+}
+.form-control.invalid .error label {
+  padding-bottom: 0.1rem;
 }
 .form-control.invalid .error p,
 .form-control.invalid .error span {

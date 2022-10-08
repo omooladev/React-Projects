@@ -1,0 +1,40 @@
+.register-button {
+  cursor: pointer;
+  background-color: purple;
+  color: white;
+  border-radius: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+}
+.third-party_signUp {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  background-color: white;
+  border: 0.5px solid black;
+  border-radius: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0;
+}
+.third-party_signUp span {
+  padding: 0 0.5rem;
+}
+.third-party_signUp .icon {
+  font-size: 1.2rem;
+  background-color: transparent;
+}
+
+.have_Account {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  cursor: default;
+  color: black;
+  background-color: white;
+}
+.have_Account a {
+  color: blue;
+}
