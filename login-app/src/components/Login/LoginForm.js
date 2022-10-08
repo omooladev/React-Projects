@@ -24,7 +24,7 @@ const LoginForm = () => {
   const [error, setError] = useState("");
   const emailInputRef = useRef();
   const passwordInputRef = useRef();
-  const focusInputHandler = () => {
+  const focusFormHandler = () => {
     if (showNavigation) {
       return ToggleNavigationHandler();
     }
@@ -58,6 +58,7 @@ const LoginForm = () => {
     <form
       className={styles.form}
       onSubmit={loginFormHandler}
+      onFocus={focusFormHandler}
     >
       <section
         className={styles["form-controls"]}
@@ -67,7 +68,6 @@ const LoginForm = () => {
             type: "email",
             id: "email",
             ref: emailInputRef,
-            onFocus: focusInputHandler,
           }}
           Label={{
             child: { label: "Email" },
@@ -82,7 +82,6 @@ const LoginForm = () => {
             type: "password",
             id: "password",
             ref: passwordInputRef,
-            onFocus: focusInputHandler,
           }}
           Label={{
             child: { label: "Password" },
