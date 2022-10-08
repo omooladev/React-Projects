@@ -35,6 +35,9 @@
 .form-control.invalid .error label {
   padding-bottom: 0.1rem;
 }
+.form-control.invalid .error p {
+  font-size: 0.9rem;
+}
 .form-control.invalid .error p,
 .form-control.invalid .error span {
   color: red;
@@ -56,6 +59,10 @@
   align-items: center;
   padding: 0.3rem 0.3rem;
 }
+/* .password_container:focus {
+  border: 50px solid rgba(3, 6, 182, 0.471);
+  background-color: aliceblue;
+} */
 .password_container button {
   background-color: transparent;
   display: flex;
@@ -66,6 +73,7 @@
   border: none;
   padding: 0 0.3rem;
   background-color: transparent;
+  font-size: 1rem;
 }
 .password_container .icon {
   font-size: 1.2rem;
