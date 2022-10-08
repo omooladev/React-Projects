@@ -42,3 +42,31 @@
 .form-control.invalid input {
   background-color: rgba(230, 5, 230, 0.3);
 }
+.form-control.invalid .password_container {
+  background-color: rgba(230, 5, 230, 0.3);
+}
+.form-control.invalid .password_container input {
+  background-color: transparent;
+}
+.password_container {
+  border-radius: 0.3rem;
+  border: 1px solid black;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 0.3rem;
+}
+.password_container button {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+}
+.password_container input,
+.password_container input:focus {
+  border: none;
+  padding: 0 0.3rem;
+  background-color: transparent;
+}
+.password_container .icon {
+  font-size: 1.2rem;
+}

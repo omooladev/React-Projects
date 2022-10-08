@@ -27,7 +27,6 @@ const AuthPage = React.lazy(() =>
 const App = () => {
   return (
     <>
-     
       <Layout />
       <Suspense fallback={<LoadingSpinner />}>
         <Switch>
