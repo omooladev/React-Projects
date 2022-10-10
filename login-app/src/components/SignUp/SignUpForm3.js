@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import useInput from "../../hooks/useInput";
 import FormControl from "../UI/FormControl";
 //* import styles
@@ -17,12 +17,27 @@ const SignUpForm3 = (props) => {
   } = passwordState;
 
   useEffect(() => {
-    const value = passwordValue;
-    validatePassword({
-      value,
-      type: "text password",
-    });
+    const timeOut = setTimeout(() => {
+      validatePassword({
+        value: passwordValue,
+        type: "text password",
+      });
+    }, 500);
+    return () => {
+      clearTimeout(timeOut);
+    };
   }, [validatePassword, passwordValue]);
+
+  useEffect(() => {
+    const timeOut = setTimeout(() => {
+      props.getData({
+        password: passwordValue,
+      });
+    }, 500);
+    return () => {
+      clearTimeout(timeOut);
+    };
+  }, [passwordValue, props]);
   return (
     <FormControl
       Input={{
@@ -45,4 +60,4 @@ const SignUpForm3 = (props) => {
   );
 };
 
-export default SignUpForm3;
+export default React.memo(SignUpForm3);

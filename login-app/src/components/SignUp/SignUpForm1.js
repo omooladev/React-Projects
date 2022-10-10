@@ -1,10 +1,14 @@
+import React from "react";
+
 import { useEffect } from "react";
 import useInput from "../../hooks/useInput";
+
 import FormControl from "../UI/FormControl";
 //* import styles
 
 //TODO this contains just two form controls
-const SignUpForm1 = () => {
+const SignUpForm1 = (props) => {
+  // console.log("signed up 1");
   const {
     inputState: lastNameState,
     changeInputHandler: changeLastName,
@@ -13,7 +17,6 @@ const SignUpForm1 = () => {
   const {
     inputState: firstNameState,
     changeInputHandler: changeFirstName,
-
     validateInput: validateFirstName,
   } = useInput();
 
@@ -22,6 +25,7 @@ const SignUpForm1 = () => {
     isValid: lastNameIsValid,
     errorName: lastNameErrorName,
   } = lastNameState;
+
   const {
     value: firstNameValue,
     isValid: firstNameIsValid,
@@ -29,20 +33,40 @@ const SignUpForm1 = () => {
   } = firstNameState;
 
   useEffect(() => {
-    const value = lastNameValue;
-    validateLastName({
-      value,
-      type: "text lastname",
-    });
-  }, [validateLastName, lastNameValue]);
+    const timeOut = setTimeout(() => {
+      validateLastName({
+        value: lastNameValue,
+        type: "text",
+      });
+    }, 500);
+    return () => {
+      clearTimeout(timeOut);
+    };
+  }, [lastNameValue, validateLastName]);
+  useEffect(() => {
+    const timeOut = setTimeout(() => {
+      validateFirstName({
+        value: firstNameValue,
+        type: "text",
+      });
+    }, 500);
+
+    return () => {
+      clearTimeout(timeOut);
+    };
+  }, [firstNameValue, validateFirstName]);
 
   useEffect(() => {
-    const value = firstNameValue;
-    validateFirstName({
-      value,
-      type: "text firstname",
-    });
-  }, [validateFirstName, firstNameValue]);
+    const timeOut = setTimeout(() => {
+      props.getData({
+        lastname: lastNameValue,
+        firstname: firstNameValue,
+      });
+    }, 500);
+    return () => {
+      clearTimeout(timeOut);
+    };
+  }, [lastNameValue, firstNameValue, props]);
 
   return (
     <>
@@ -50,10 +74,7 @@ const SignUpForm1 = () => {
         Input={{
           type: "text",
           id: "lastname",
-          onChange: (event) =>
-            changeLastName(event, {
-              type: "INPUT",
-            }),
+          onChange: changeLastName,
         }}
         Label={{
           child: { label: "Last Name" },
@@ -69,10 +90,7 @@ const SignUpForm1 = () => {
         Input={{
           type: "text",
           id: "firstname",
-          onChange: (event) =>
-            changeFirstName(event, {
-              type: "INPUT",
-            }),
+          onChange: changeFirstName,
         }}
         Label={{
           child: { label: "First Name" },
@@ -87,4 +105,4 @@ const SignUpForm1 = () => {
   );
 };
 
-export default SignUpForm1;
+export default React.memo(SignUpForm1);

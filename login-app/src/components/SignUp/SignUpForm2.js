@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import useInput from "../../hooks/useInput";
 import FormControl from "../UI/FormControl";
 
@@ -17,20 +17,34 @@ const SignUpForm2 = (props) => {
   } = emailState;
 
   useEffect(() => {
-    const value = emailValue;
-    validateEmail({
-      value,
-      type: "text email",
-    });
+    const timeOut = setTimeout(() => {
+      validateEmail({
+        value: emailValue,
+        type: "text email",
+      });
+    }, 500);
+    return () => {
+      clearTimeout(timeOut);
+    };
   }, [validateEmail, emailValue]);
+
+  useEffect(() => {
+    const timeOut = setTimeout(() => {
+      props.getData({
+        email: emailValue,
+      });
+    }, 500);
+    return () => {
+      clearTimeout(timeOut);
+    };
+  }, [emailValue, props]);
   return (
     <FormControl
       Input={{
         type: "email",
         id: "email",
-        // value: formState.emailValue,
+
         onChange: changeEmail,
-        // onBlur: blurInputHandler,
       }}
       Label={{
         child: { label: "Email Address" },
@@ -44,4 +58,4 @@ const SignUpForm2 = (props) => {
   );
 };
 
-export default SignUpForm2;
+export default React.memo(SignUpForm2);

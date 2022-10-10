@@ -8,16 +8,19 @@ const useInput = () => {
     errorName: "",
   });
 
-  const changeInputHandler = (event) => {
-    const value = event.target.value;
-    setInputState((prevState) => {
-      return {
-        ...prevState,
-        value,
-        isTouched: true,
-      };
-    });
-  };
+  const changeInputHandler = useCallback(
+    (event) => {
+      const value = event.target.value;
+      setInputState((prevState) => {
+        return {
+          ...prevState,
+          value,
+          isTouched: true,
+        };
+      });
+    },
+    []
+  );
 
   const validateEmail = useCallback((value) => {
     const errorName = "Invalid Email Address";
@@ -75,6 +78,7 @@ const useInput = () => {
         };
       });
     }
+
     return setInputState((prevState) => {
       return {
         ...prevState,
@@ -118,7 +122,6 @@ const useInput = () => {
   return {
     inputState,
     changeInputHandler,
-
     validateInput,
   };
 };
