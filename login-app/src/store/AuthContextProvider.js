@@ -1,4 +1,5 @@
 import { useState } from "react";
+import useHttp from "../hooks/useHttp";
 // import LoginUser from "../db/LoginUser";
 // import { LoginAppStates } from "../localStorage";
 
@@ -9,17 +10,40 @@ import { AuthContext } from "./auth-context";
 const AuthContextProvider = (props) => {
   const [showNavigation, setShowNavigation] =
     useState(false);
+  const [isLoading, setIsLoading] =
+    useState(false);
+  const { sendRequest } = useHttp();
 
   const ToggleNavigationHandler = () => {
     setShowNavigation((prevState) => {
       return !prevState;
     });
   };
+  const loginHandler = async (data) => {
+    setIsLoading(true);
+    const url =
+      "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=";
+    const Request = await sendRequest(url, data);
+    setIsLoading(false);
+    return Request;
+  };
+  const signUpHandler = async (data) => {
+    setIsLoading(true);
+    const url =
+      "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=";
+    const Request = await sendRequest(url, data);
+    setIsLoading(false);
+
+    return Request;
+  };
   return (
     <AuthContext.Provider
       value={{
+        isLoading,
         showNavigation,
         ToggleNavigationHandler,
+        login: loginHandler,
+        signUp: signUpHandler,
       }}
     >
       {props.children}

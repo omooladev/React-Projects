@@ -43,16 +43,16 @@ const App = () => {
       </Suspense>
     </>
   );
-  // <Fragment>
-  //   <Header />
-  //   {appCtx.isLoggedIn && <Home />}
-  //   {!appCtx.isLoggedIn && !appCtx.toSignUp && (
-  //     <Login />
-  //   )}
-  //   {!appCtx.isLoggedIn && appCtx.toSignUp && (
-  //     <SignUp />
-  //   )}
-  // </Fragment>
 };
+// <Fragment>
+//   <Header />
+//   {appCtx.isLoggedIn && <Home />}
+//   {!appCtx.isLoggedIn && !appCtx.toSignUp && (
+//     <Login />
+//   )}
+//   {!appCtx.isLoggedIn && appCtx.toSignUp && (
+//     <SignUp />
+//   )}
+// </Fragment>
 
 export default App;

@@ -1,7 +1,10 @@
 import React from "react";
 export const AuthContext = React.createContext({
+  isLoading: false,
   showNavigation: false,
   ToggleNavigationHandler: () => {},
+  login: () => {},
+  signUp: () => {},
 
   appStates: {},
   emailExist: { error: "", email: "" },

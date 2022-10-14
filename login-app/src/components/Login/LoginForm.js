@@ -18,6 +18,7 @@ const LoginForm = () => {
   const {
     showNavigation,
     ToggleNavigationHandler,
+    login,
   } = useContext(AuthContext);
   // const [isLoading, setIsLoading] =
   //   useState(false);
@@ -28,21 +29,31 @@ const LoginForm = () => {
     if (showNavigation) {
       return ToggleNavigationHandler();
     }
+    if (error) {
+      setError("");
+    }
   };
 
-  const loginFormHandler = (event) => {
+  const loginFormHandler = async (event) => {
     event.preventDefault();
     const email = emailInputRef.current.value;
     const password =
       passwordInputRef.current.value;
-    const userDetails = {
+    const userData = {
       email,
       password,
     };
 
     if (email && password) {
       setError("");
-      return userDetails;
+
+      const Response = await login(userData);
+      const { error } = Response;
+      if (error) {
+        setError(error);
+      } else {
+        console.log(Response);
+      }
     } else if (!email && !password) {
       return setError(
         "Invalid Email or Password"

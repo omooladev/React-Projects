@@ -2,6 +2,7 @@ import React, {
   useCallback,
   useState,
 } from "react";
+import LoadingSpinner from "../UI/LoadingSpinner";
 import SignUpForm1 from "./SignUpForm1";
 import styles from "./SignUpForm.module.css";
 import SignUpForm2 from "./SignUpForm2";
@@ -18,14 +19,18 @@ const SignUpForm = () => {
   const {
     showNavigation,
     ToggleNavigationHandler,
+    signUp,
   } = useContext(AuthContext);
 
   const focusFormHandler = () => {
     if (showNavigation) {
       return ToggleNavigationHandler();
     }
+    if (errorMessage) {
+      setErrorMessage(" ");
+    }
   };
-  const submitFormHandler = (event) => {
+  const submitFormHandler = async (event) => {
     event.preventDefault();
     const {
       lastname,
@@ -42,9 +47,18 @@ const SignUpForm = () => {
         email.includes("@") &&
         password.trim().length > 8
       ) {
-        return console.log(userData);
+        const Response = await signUp(userData);
+        const { error } = Response;
+        if (error) {
+          throw new Error(error);
+        } else {
+          setErrorMessage(
+            "Account Created Successfully"
+          );
+        }
+      } else {
+        throw new Error("Invalid Details");
       }
-      throw new Error("Invalid Details");
     } catch (error) {
       setErrorMessage(error.message);
     }
@@ -68,7 +82,7 @@ const SignUpForm = () => {
         </div>
         <p className="error">{errorMessage}</p>
         <div className={styles["form-actions"]}>
-          <SignUpFormActions />
+          {<SignUpFormActions />}
         </div>
       </form>
     </>
