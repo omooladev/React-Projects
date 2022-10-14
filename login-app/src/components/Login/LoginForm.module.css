@@ -60,6 +60,19 @@
   cursor: pointer;
 }
 
+.loader {
+  position: relative;
+  height: 2rem;
+  width: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  cursor: not-allowed;
+  border-radius: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
 @media (min-width: 600px) {
   .form .form-controls .form-control {
     flex-direction: row;

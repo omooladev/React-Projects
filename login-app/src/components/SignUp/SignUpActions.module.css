@@ -7,6 +7,11 @@
   padding: 0.5rem 0;
   font-size: 0.9rem;
 }
+.register-button:disabled {
+  cursor: not-allowed;
+  background-color: rgb(51, 1, 51);
+  color: rgb(156, 154, 154);
+}
 .third-party_signUp {
   margin: 0.5rem 0;
   font-size: 0.9rem;

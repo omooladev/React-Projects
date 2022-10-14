@@ -11,19 +11,18 @@ const SignUpFormActions = (props) => {
   const { isLoading } = useContext(AuthContext);
   return (
     <>
-      {!isLoading && (
-        <Button
-          className={`${styles["register-button"]}`}
-          type="submit"
-        >
-          Create account
-        </Button>
-      )}
       {isLoading && (
         <div className={`${styles.loader} `}>
           <LoadingSpinner1 />
         </div>
       )}
+      <Button
+        className={`${styles["register-button"]}`}
+        type="submit"
+        disabled={isLoading ? "disabled" : ""}
+      >
+        Create account
+      </Button>
       <Button
         className={styles["third-party_signUp"]}
       >

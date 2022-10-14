@@ -11,11 +11,13 @@ import NoAccount from "./NoAccount";
 import { useRef, useState } from "react";
 import { useContext } from "react";
 import { AuthContext } from "../../store/auth-context";
+import LoadingSpinner1 from "../UI/LoadingSpinner1";
 
 const LoginForm = () => {
   const match = useRouteMatch();
-  const isLoading = false;
+
   const {
+    isLoading,
     showNavigation,
     ToggleNavigationHandler,
     login,
@@ -105,11 +107,17 @@ const LoginForm = () => {
       </section>
       {error && <p className="error">{error}</p>}
       <section className={styles.form_actions}>
+        {isLoading && (
+          <div className={`${styles.loader} `}>
+            <LoadingSpinner1 />
+          </div>
+        )}
+
         <Button
           id={styles["login-button"]}
           disabled={isLoading ? "disabled" : ""}
         >
-          {isLoading ? "Loading..." : "Log In"}
+          Log In
         </Button>
         <Link
           to={match.path.replace(
