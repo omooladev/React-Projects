@@ -1,13 +1,12 @@
+import axios from "axios";
+import { useCallback } from "react";
 const useHttp = () => {
-  // const [error,setName]
-  // https://login-app-01-01-default-rtdb.firebaseio.com/
-  // ;
-  const sendRequest = async (url, data) => {
-    //signup user in firebase authentication
-    try {
-      const response = await fetch(
-        `${url}AIzaSyDYCXBho4OfgLlnBTKfh9l5ZUp8M0RviGU`,
-        {
+  const sendRequest = useCallback(
+    async (url, data) => {
+      //signup user in firebase authentication
+
+      try {
+        const response = await fetch(url, {
           method: "POST",
           body: JSON.stringify({
             ...data,
@@ -17,26 +16,95 @@ const useHttp = () => {
           headers: {
             "Content-type": "application/json",
           },
-        }
-      );
-      const getResponse = await response.json();
+        });
 
-      if (response.ok) {
-        console.log(getResponse);
-        return { error: "", getResponse };
-        
+        const getResponse = await response.json();
+
+        if (response.ok) {
+          return { error: "", getResponse };
+        }
+        const error = getResponse["error"];
+        if (error.message) {
+          throw new Error(
+            error.message.toLowerCase()
+          );
+        } else {
+          throw new Error(error.toLowerCase());
+        }
+      } catch (err) {
+        let error;
+        if (err.message === "email_exists") {
+          error = "Email Address already exist";
+        } else if (
+          err.message === "email_not_found"
+        ) {
+          error = "User not found";
+        } else {
+          error = err.message;
+        }
+        return {
+          error,
+          getResponse: "",
+        };
       }
-      const { message } = getResponse["error"];
-      throw new Error(message.toLowerCase());
-    } catch (error) {
-      return {
-        error: error.message,
-        getResponse: "",
-      };
+    },
+    []
+  );
+  // const sendEmailVerification = async (
+  //   url,
+  //   token
+  // ) => {
+  //   try {
+  //     const response = await fetch(url, {
+  //       method: "POST",
+  //       body: JSON.stringify({
+  //         idToken: token,
+  //         requestType: "VERIFY_EMAIL",
+  //       }),
+
+  //       headers: {
+  //         "Content-type": "application/json",
+  //       },
+  //     });
+
+  //     const getResponse = await response.json();
+
+  //     console.log(getResponse);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
+
+  const FindUser = (data, userID) => {
+    for (const key in data) {
+      if (data[key].userID === userID) {
+        return data[key];
+      }
     }
   };
+  const getData = useCallback(
+    async (url, userID) => {
+      try {
+        const { data } = await axios.get(url);
 
-  return { sendRequest };
+        const userDetails = await FindUser(
+          data,
+          userID
+        );
+
+        return userDetails;
+      } catch (error) {
+        return error;
+      }
+    },
+    []
+  );
+
+  return {
+    sendRequest,
+    getData,
+    //sendEmailVerification,
+  };
 };
 
 export default useHttp;

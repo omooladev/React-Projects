@@ -2,7 +2,7 @@ import React, {
   useCallback,
   useState,
 } from "react";
-import LoadingSpinner from "../UI/LoadingSpinner";
+
 import SignUpForm1 from "./SignUpForm1";
 import styles from "./SignUpForm.module.css";
 import SignUpForm2 from "./SignUpForm2";
@@ -10,7 +10,10 @@ import SignUpForm3 from "./SignUpForm3";
 import SignUpFormActions from "./SignUpFormActions";
 import { useContext } from "react";
 import { AuthContext } from "../../store/auth-context";
+import { useHistory } from "react-router-dom";
 const SignUpForm = () => {
+  const history = useHistory();
+
   const [userData, setUserData] = useState("");
   const [errorMessage, setErrorMessage] =
     useState("");
@@ -48,14 +51,21 @@ const SignUpForm = () => {
         password.trim().length > 8
       ) {
         const Response = await signUp(userData);
-        const { error } = Response;
-        if (error) {
-          throw new Error(error);
-        } else {
-          setErrorMessage(
-            "Account Created Successfully"
-          );
+
+        if (Response) {
+          const error = Response["error"];
+          if (error) {
+            throw new Error(error);
+          } else {
+            setErrorMessage(
+              "Account Created Successfully"
+            );
+            return setTimeout(() => {
+              history.push("/auth/login");
+            }, 1000);
+          }
         }
+        throw new Error("An error occurred");
       } else {
         throw new Error("Invalid Details");
       }

@@ -1,18 +1,22 @@
 import { useState } from "react";
 import useHttp from "../hooks/useHttp";
-// import LoginUser from "../db/LoginUser";
-// import { LoginAppStates } from "../localStorage";
 
 import { AuthContext } from "./auth-context";
 // const fireBaseUsersUri =
 //   "https://login-app-01-01-default-rtdb.firebaseio.com/users.json";
 
+const WEBKEYAPI =
+  "AIzaSyDYCXBho4OfgLlnBTKfh9l5ZUp8M0RviGU";
+const REALTIMEDATABASEURL =
+  "https://login-app-01-01-default-rtdb.firebaseio.com/users.json";
+
 const AuthContextProvider = (props) => {
+  const [userData, setUserData] = useState("");
   const [showNavigation, setShowNavigation] =
     useState(false);
   const [isLoading, setIsLoading] =
     useState(false);
-  const { sendRequest } = useHttp();
+  const { sendRequest, getData } = useHttp();
 
   const ToggleNavigationHandler = () => {
     setShowNavigation((prevState) => {
@@ -21,20 +25,67 @@ const AuthContextProvider = (props) => {
   };
   const loginHandler = async (data) => {
     setIsLoading(true);
-    const url =
-      "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=";
-    const Request = await sendRequest(url, data);
-    setIsLoading(false);
-    return Request;
+    const url = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${WEBKEYAPI}`;
+    const Response = await sendRequest(url, data);
+    if (Response) {
+      const error = Response["error"];
+      const { localId } = Response["getResponse"];
+      if (error) {
+        setIsLoading(false);
+        return Response;
+      } else {
+        const Response = await getData(
+          REALTIMEDATABASEURL,
+          localId
+        );
+        setIsLoading(false);
+        return Response;
+      }
+    }
   };
   const signUpHandler = async (data) => {
     setIsLoading(true);
-    const url =
-      "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=";
-    const Request = await sendRequest(url, data);
-    setIsLoading(false);
-
-    return Request;
+    const url = `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${WEBKEYAPI}`;
+    const Response = await sendRequest(url, {
+      email: data["email"],
+      password: data["password"],
+    });
+    if (Response) {
+      const error = Response["error"];
+      const { localId } = Response["getResponse"];
+      if (error) {
+        setIsLoading(false);
+        return Response;
+      } else {
+        // const verifyEmail =
+        //   await sendEmailVerification(
+        //     `https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${WEBKEYAPI}`,
+        //     token
+        //   );
+        const Response = await sendRequest(
+          REALTIMEDATABASEURL,
+          {
+            userID: localId,
+            email: data["email"],
+            lastname: data["lastname"],
+            firstname: data["firstname"],
+          }
+        );
+        setIsLoading(false);
+        const { error } = Response;
+        if (!error) {
+          setUserData((prevData) => {
+            return {
+              ...prevData,
+              email: data["email"],
+              lastname: data["lastname"],
+              firstname: data["firstname"],
+            };
+          });
+        }
+        return Response;
+      }
+    }
   };
   return (
     <AuthContext.Provider
@@ -44,6 +95,7 @@ const AuthContextProvider = (props) => {
         ToggleNavigationHandler,
         login: loginHandler,
         signUp: signUpHandler,
+        userData: userData,
       }}
     >
       {props.children}

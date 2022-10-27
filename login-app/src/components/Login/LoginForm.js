@@ -27,6 +27,7 @@ const LoginForm = () => {
   const [error, setError] = useState("");
   const emailInputRef = useRef();
   const passwordInputRef = useRef();
+
   const focusFormHandler = () => {
     if (showNavigation) {
       return ToggleNavigationHandler();
