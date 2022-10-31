@@ -4,6 +4,7 @@ export const AuthContext = React.createContext({
   isLoading: false,
   isLoggedIn: false,
   showNavigation: false,
+  onResetPassword: () => {},
   ToggleNavigationHandler: () => {},
   login: () => {},
   signUp: () => {},

@@ -43,34 +43,34 @@ const LoginForm = () => {
     event.preventDefault();
     login();
     return history.replace("/account");
-    const email = emailInputRef.current.value;
-    const password =
-      passwordInputRef.current.value;
-    const userData = {
-      email,
-      password,
-    };
+    // const email = emailInputRef.current.value;
+    // const password =
+    //   passwordInputRef.current.value;
+    // const userData = {
+    //   email,
+    //   password,
+    // };
 
-    if (email && password) {
-      setError("");
+    // if (email && password) {
+    //   setError("");
 
-      const Response = await login(userData);
-      const { error } = Response;
-      if (error) {
-        setError(error);
-      } else {
-        console.log(Response);
-        history.replace("/account");
-      }
-    } else if (!email && !password) {
-      return setError(
-        "Invalid Email or Password"
-      );
-    } else if (!email || !email.includes("@")) {
-      return setError("Invalid Email");
-    } else if (!password) {
-      return setError("Invalid Password");
-    }
+    //   const Response = await login(userData);
+    //   const { error } = Response;
+    //   if (error) {
+    //     setError(error);
+    //   } else {
+    //     console.log(Response);
+    //     history.replace("/account");
+    //   }
+    // } else if (!email && !password) {
+    //   return setError(
+    //     "Invalid Email or Password"
+    //   );
+    // } else if (!email || !email.includes("@")) {
+    //   return setError("Invalid Email");
+    // } else if (!password) {
+    //   return setError("Invalid Password");
+    // }
   };
 
   return (

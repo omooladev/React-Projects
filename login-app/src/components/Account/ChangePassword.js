@@ -1,11 +1,20 @@
-import { useEffect } from "react";
+import React, {
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import useInput from "../../hooks/useInput";
 import Button from "../UI/Button";
 import Card from "../UI/Card";
 import FormControl from "../UI/FormControl";
 import styles from "./ChangePassword.module.css";
-
+import { AuthContext } from "../../store/auth-context";
+import LoadingSpinner1 from "../UI/LoadingSpinner1";
 const ChangePassword = () => {
+  const { isLoading, onResetPassword } =
+    useContext(AuthContext);
+  const [error, setError] = useState("");
+  console.log(isLoading);
   const {
     inputState: passwordState,
     changeInputHandler: changePassword,
@@ -17,9 +26,16 @@ const ChangePassword = () => {
     isValid: passwordIsValid,
     errorName: passwordErrorName,
   } = passwordState;
+  const focusFormHandler = () => {
+    setError("");
+  };
   const resetPasswordHandler = (event) => {
     event.preventDefault();
+    if (passwordValue.trim().length === 0) {
+      setError("Please provide a password");
+    }
     if (passwordIsValid) {
+      onResetPassword();
       //TODO send request to change password here
     }
   };
@@ -42,6 +58,7 @@ const ChangePassword = () => {
       <form
         className={styles.form}
         onSubmit={resetPasswordHandler}
+        onFocus={focusFormHandler}
       >
         <FormControl
           Input={{
@@ -61,13 +78,25 @@ const ChangePassword = () => {
           errorName={passwordErrorName}
           inputIsValid={passwordIsValid}
         />
-        <p>reply here</p>
-        <Button className={styles.reset_password}>
-          Reset Password
-        </Button>
+        {error && (
+          <p className="error">{error}</p>
+        )}
+        <section className={styles.form_actions}>
+          {isLoading && (
+            <div className={`${styles.loader} `}>
+              <LoadingSpinner1 />
+            </div>
+          )}
+          <Button
+            disabled={isLoading ? "disabled" : ""}
+            className={styles.reset_password}
+          >
+            Reset Password
+          </Button>
+        </section>
       </form>
     </Card>
   );
 };
 
-export default ChangePassword;
+export default React.memo(ChangePassword);

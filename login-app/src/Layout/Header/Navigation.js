@@ -1,7 +1,6 @@
 import React, { useContext } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { AuthContext } from "../../store/auth-context";
-import Button from "../../components/UI/Button";
 
 import styles from "./Navigation.module.css";
 const Navigation = (props) => {
@@ -53,9 +52,12 @@ const Navigation = (props) => {
         )}
         {isLoggedIn && (
           <li>
-            <a className={styles["logout"]}>
+            <Link
+              className={styles["logout"]}
+              to="/logout"
+            >
               Logout
-            </a>
+            </Link>
           </li>
         )}
       </ul>

@@ -12,27 +12,27 @@ import Card from "../UI/Card";
 import styles from "./Account.module.css";
 import { AuthContext } from "../../store/auth-context";
 import Button from "../UI/Button";
-import { useCallback } from "react";
+
 const Account = (props) => {
   const match = useRouteMatch();
   const history = useHistory();
   const { revealProfile } = props;
-  const [showProfile, setShowProfile] =
-    useState(false);
-  const toggleProfileHandler = useCallback(() => {
+  const [showProfile, setShowProfile] = useState(
+    revealProfile
+  );
+
+  const toggleProfileHandler = () => {
     if (!showProfile) {
       history.push(`${match.url}/profile`);
     } else {
       const url = match.url.split("/")[1];
       history.push(`/${url}`);
     }
-  }, []);
+  };
   const { userData } = useContext(AuthContext);
   useEffect(() => {
     if (revealProfile) {
-      setShowProfile((prevState) => {
-        return { ...prevState, revealProfile };
-      });
+      setShowProfile(true);
     } else {
       setShowProfile(false);
     }

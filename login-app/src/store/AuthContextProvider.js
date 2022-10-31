@@ -18,7 +18,8 @@ const AuthContextProvider = (props) => {
     useState(false);
   const [isLoading, setIsLoading] =
     useState(false);
-  const { sendRequest, getData } = useHttp();
+  const { sendRequest } = useHttp();
+  //getData
 
   const ToggleNavigationHandler = () => {
     setShowNavigation((prevState) => {
@@ -27,25 +28,25 @@ const AuthContextProvider = (props) => {
   };
   const loginHandler = async (data) => {
     return setIsLoggedIn(true);
-    setIsLoading(true);
-    const url = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${WEBKEYAPI}`;
+    // setIsLoading(true);
+    // const url = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${WEBKEYAPI}`;
 
-    const Response = await sendRequest(url, data);
-    if (Response) {
-      const error = Response["error"];
-      const { localId } = Response["getResponse"];
-      if (error) {
-        setIsLoading(false);
-        return Response;
-      } else {
-        const Response = await getData(
-          REALTIMEDATABASEURL,
-          localId
-        );
-        setIsLoading(false);
-        return Response;
-      }
-    }
+    // const Response = await sendRequest(url, data);
+    // if (Response) {
+    //   const error = Response["error"];
+    //   const { localId } = Response["getResponse"];
+    //   if (error) {
+    //     setIsLoading(false);
+    //     return Response;
+    //   } else {
+    //     const Response = await getData(
+    //       REALTIMEDATABASEURL,
+    //       localId
+    //     );
+    //     setIsLoading(false);
+    //     return Response;
+    //   }
+    // }
   };
   const signUpHandler = async (data) => {
     setIsLoading(true);
@@ -91,6 +92,9 @@ const AuthContextProvider = (props) => {
       }
     }
   };
+  const resetPasswordHandler = () => {
+    setIsLoading(true);
+  };
   return (
     <AuthContext.Provider
       value={{
@@ -98,6 +102,7 @@ const AuthContextProvider = (props) => {
         isLoggedIn,
         showNavigation,
         ToggleNavigationHandler,
+        onResetPassword: resetPasswordHandler,
         login: loginHandler,
         signUp: signUpHandler,
         userData: userData,
