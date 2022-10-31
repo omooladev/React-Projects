@@ -12,6 +12,8 @@ const REALTIMEDATABASEURL =
 
 const AuthContextProvider = (props) => {
   const [userData, setUserData] = useState("");
+  const [isLoggedIn, setIsLoggedIn] =
+    useState(false);
   const [showNavigation, setShowNavigation] =
     useState(false);
   const [isLoading, setIsLoading] =
@@ -24,8 +26,10 @@ const AuthContextProvider = (props) => {
     });
   };
   const loginHandler = async (data) => {
+    return setIsLoggedIn(true);
     setIsLoading(true);
     const url = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${WEBKEYAPI}`;
+
     const Response = await sendRequest(url, data);
     if (Response) {
       const error = Response["error"];
@@ -91,6 +95,7 @@ const AuthContextProvider = (props) => {
     <AuthContext.Provider
       value={{
         isLoading,
+        isLoggedIn,
         showNavigation,
         ToggleNavigationHandler,
         login: loginHandler,

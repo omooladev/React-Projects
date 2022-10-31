@@ -7,17 +7,19 @@ import { AuthContext } from "../../store/auth-context";
 const Login = () => {
   const { userData } = useContext(AuthContext);
 
-  const surname = userData.lastname || "Name";
+  const surname = userData.lastname || "";
   return (
     <Card className="form-card">
       <h1 id={styles.user_surname}>
         <span id={styles.welcome}>
-          {"Welcome back"}
+          {`Welcome ${surname ? "back" : ""}`}
         </span>
         <span id={styles.surname}>{surname}</span>
       </h1>
       <p id={styles.welcome_message}>
-        Welcome back! Please enter your details
+        {`Welcome ${
+          surname ? "back!" : ""
+        } Please enter your details`}
       </p>
       <LoginForm />
     </Card>

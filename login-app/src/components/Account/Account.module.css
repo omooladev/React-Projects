@@ -24,9 +24,7 @@
   padding: 0.5rem 0;
   font-size: 0.8rem;
 }
-.home-card button:hover {
-  background-color: rgba(230, 5, 230, 0.3);
-}
+
 .home-card .profile {
   width: 100%;
   padding: 1rem 0;
@@ -48,6 +46,12 @@
   text-transform: lowercase;
 }
 
+.change_password {
+  display: block;
+  text-align: center;
+  width: 100%;
+}
+
 @media (min-width: 500px) {
   .profile h3 {
     flex-direction: row;
@@ -56,5 +60,10 @@
   .profile p {
     font-size: 1.1rem;
     padding: 0.4rem 1rem;
+  }
+}
+@media (min-width: 600px) {
+  .home-card button:hover {
+    background-color: rgba(230, 5, 230, 0.3);
   }
 }

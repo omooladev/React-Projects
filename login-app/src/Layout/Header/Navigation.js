@@ -1,16 +1,13 @@
 import React, { useContext } from "react";
-import {
-  NavLink,
-  
-} from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { AuthContext } from "../../store/auth-context";
+import Button from "../../components/UI/Button";
 
 import styles from "./Navigation.module.css";
 const Navigation = (props) => {
-  
-  const isLoggedIn = false;
-  const { showNavigation } =
+  const { showNavigation, isLoggedIn } =
     useContext(AuthContext);
+
   return (
     <nav
       className={`${styles.navigation} ${
@@ -42,8 +39,25 @@ const Navigation = (props) => {
             </NavLink>
           </li>
         )}
-        {isLoggedIn && <li>Profile</li>}
-        {isLoggedIn && <li>Logout</li>}
+        {isLoggedIn && (
+          <li>
+            <NavLink
+              to="/account/profile"
+              activeClassName={
+                styles["active_navLink"]
+              }
+            >
+              Profile
+            </NavLink>
+          </li>
+        )}
+        {isLoggedIn && (
+          <li>
+            <a className={styles["logout"]}>
+              Logout
+            </a>
+          </li>
+        )}
       </ul>
     </nav>
   );

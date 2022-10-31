@@ -1,5 +1,6 @@
 import {
   Link,
+  useHistory,
   useRouteMatch,
 } from "react-router-dom";
 import FormControl from "../UI/FormControl";
@@ -15,6 +16,7 @@ import LoadingSpinner1 from "../UI/LoadingSpinner1";
 
 const LoginForm = () => {
   const match = useRouteMatch();
+  const history = useHistory();
 
   const {
     isLoading,
@@ -39,6 +41,8 @@ const LoginForm = () => {
 
   const loginFormHandler = async (event) => {
     event.preventDefault();
+    login();
+    return history.replace("/account");
     const email = emailInputRef.current.value;
     const password =
       passwordInputRef.current.value;
@@ -56,6 +60,7 @@ const LoginForm = () => {
         setError(error);
       } else {
         console.log(Response);
+        history.replace("/account");
       }
     } else if (!email && !password) {
       return setError(

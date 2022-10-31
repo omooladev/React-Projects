@@ -20,6 +20,10 @@ import LoadingSpinner from "./components/UI/LoadingSpinner";
 const AuthPage = React.lazy(() =>
   import("./pages/AuthPage")
 );
+
+const AccountPage = React.lazy(() =>
+  import("./pages/AccountPage")
+);
 // const NotFound = React.lazy(() =>
 //   import("./pages/NotFound")
 // );
@@ -35,6 +39,9 @@ const App = () => {
           </Route>
           <Route path="/auth">
             <AuthPage />
+          </Route>
+          <Route path="/account">
+            <AccountPage />
           </Route>
           {/* <Route path="*">
           <NotFound />
