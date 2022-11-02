@@ -19,6 +19,13 @@ const AuthContextProvider = (props) => {
   const [isLoading, setIsLoading] =
     useState(false);
   const { sendRequest, getData } = useHttp();
+   const history = useHistory();
+  const logoutHandler = () => {
+    localStorage.removeItem("login-app-states");
+    history.push("/auth");
+    setAppStates("");
+    setUserData("")
+  };
 
   const ToggleNavigationHandler = () => {
     setShowNavigation((prevState) => {
@@ -132,18 +139,13 @@ const AuthContextProvider = (props) => {
         setIsLoading(false);
         return Response;
       } else {
-        const { idToken } = Response.response;
+       // const { idToken } = Response.response;
         setIsLoading(false);
         return Response;
       }
     }
   };
-  const history = useHistory();
-  const logoutHandler = () => {
-    localStorage.removeItem("login-app-states");
-    history.push("/auth");
-    setAppStates("");
-  };
+ 
   useEffect(() => {
     localStorage.setItem(
       "login-app-states",
