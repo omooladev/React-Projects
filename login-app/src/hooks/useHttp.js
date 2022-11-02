@@ -3,14 +3,11 @@ import { useCallback } from "react";
 const useHttp = () => {
   const sendRequest = useCallback(
     async (url, data) => {
-      //signup user in firebase authentication
-
       try {
-        const response = await fetch(url, {
+        const request = await fetch(url, {
           method: "POST",
           body: JSON.stringify({
             ...data,
-            returnSecureToken: true,
           }),
 
           headers: {
@@ -18,12 +15,12 @@ const useHttp = () => {
           },
         });
 
-        const getResponse = await response.json();
+        const response = await request.json();
 
-        if (response.ok) {
-          return { error: "", getResponse };
+        if (request.ok) {
+          return { response };
         }
-        const error = getResponse["error"];
+        const error = response.error;
         if (error.message) {
           throw new Error(
             error.message.toLowerCase()
@@ -39,12 +36,17 @@ const useHttp = () => {
           err.message === "email_not_found"
         ) {
           error = "User not found";
+        } else if (
+          err.message === "invalid_password"
+        ) {
+          error =
+            "Incorrect Email Address or Password";
         } else {
-          error = err.message;
+          error =
+            "an error has occurred,please try again";
         }
         return {
           error,
-          getResponse: "",
         };
       }
     },
@@ -93,8 +95,15 @@ const useHttp = () => {
         );
 
         return userDetails;
-      } catch (error) {
-        return error;
+      } catch (err) {
+        let error;
+        if (
+          err.message ===
+          "Request failed with status code 404"
+        ) {
+          error = "an error occurred,try again";
+        }
+        return { error };
       }
     },
     []

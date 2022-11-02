@@ -11,10 +11,14 @@ import styles from "./ChangePassword.module.css";
 import { AuthContext } from "../../store/auth-context";
 import LoadingSpinner1 from "../UI/LoadingSpinner1";
 const ChangePassword = () => {
-  const { isLoading, onResetPassword } =
-    useContext(AuthContext);
+  const {
+    isLoading,
+    onResetPassword,
+    showNavigation,
+    ToggleNavigationHandler,
+  } = useContext(AuthContext);
   const [error, setError] = useState("");
-  console.log(isLoading);
+
   const {
     inputState: passwordState,
     changeInputHandler: changePassword,
@@ -27,16 +31,30 @@ const ChangePassword = () => {
     errorName: passwordErrorName,
   } = passwordState;
   const focusFormHandler = () => {
-    setError("");
+    if (showNavigation) {
+      return ToggleNavigationHandler();
+    }
+    if (error) {
+      setError("");
+    }
   };
-  const resetPasswordHandler = (event) => {
+  const resetPasswordHandler = async (event) => {
     event.preventDefault();
     if (passwordValue.trim().length === 0) {
       setError("Please provide a password");
     }
     if (passwordIsValid) {
-      onResetPassword();
-      //TODO send request to change password here
+      const Response = await onResetPassword(
+        passwordValue
+      );
+      
+      const { error } = Response || ""; //* check if an error occurred
+      if (error) {
+        setError(error);
+      } else {
+        setError("password changed successfully");
+      }
+    
     }
   };
 

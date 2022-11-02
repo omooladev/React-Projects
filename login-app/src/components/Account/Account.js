@@ -14,6 +14,9 @@ import { AuthContext } from "../../store/auth-context";
 import Button from "../UI/Button";
 
 const Account = (props) => {
+  const { userData } = useContext(AuthContext);
+ 
+
   const match = useRouteMatch();
   const history = useHistory();
   const { revealProfile } = props;
@@ -29,7 +32,7 @@ const Account = (props) => {
       history.push(`/${url}`);
     }
   };
-  const { userData } = useContext(AuthContext);
+
   useEffect(() => {
     if (revealProfile) {
       setShowProfile(true);
@@ -48,15 +51,15 @@ const Account = (props) => {
       {showProfile && (
         <div className={styles.profile}>
           <h3>
-            Last Name:<p>{userData.lastName}</p>
+            Last Name:<p>{userData.lastname}</p>
           </h3>
           <h3>
             First Name:
-            <p>{userData.firstName}</p>
+            <p>{userData.firstname}</p>
           </h3>
           <h3>
             Email Address:
-            <p>{userData.emailAddress}</p>
+            <p>{userData.email}</p>
           </h3>
           <Link
             to={`${match.url}/change-password`}

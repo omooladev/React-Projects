@@ -8,6 +8,7 @@ export const AuthContext = React.createContext({
   ToggleNavigationHandler: () => {},
   login: () => {},
   signUp: () => {},
+  logout: () => {},
 
   appStates: {},
   emailExist: { error: "", email: "" },

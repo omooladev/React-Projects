@@ -7,8 +7,8 @@ import FormControl from "../UI/FormControl";
 
 import Button from "../UI/Button";
 import styles from "./LoginForm.module.css";
-import ThirdPartyLogin from "./ThirdPartyLogin";
-import NoAccount from "./NoAccount";
+// import ThirdPartyLogin from "./ThirdPartyLogin";
+// import NoAccount from "./NoAccount";
 import { useRef, useState } from "react";
 import { useContext } from "react";
 import { AuthContext } from "../../store/auth-context";
@@ -24,9 +24,9 @@ const LoginForm = () => {
     ToggleNavigationHandler,
     login,
   } = useContext(AuthContext);
-  // const [isLoading, setIsLoading] =
-  //   useState(false);
+
   const [error, setError] = useState("");
+  //? Get input data
   const emailInputRef = useRef();
   const passwordInputRef = useRef();
 
@@ -41,36 +41,41 @@ const LoginForm = () => {
 
   const loginFormHandler = async (event) => {
     event.preventDefault();
-    login();
-    return history.replace("/account");
-    // const email = emailInputRef.current.value;
-    // const password =
-    //   passwordInputRef.current.value;
-    // const userData = {
-    //   email,
-    //   password,
-    // };
 
-    // if (email && password) {
-    //   setError("");
+    const email = emailInputRef.current.value;
+    const password =
+      passwordInputRef.current.value;
+    const emailIsValid =
+      email.includes("@") &&
+      email.trim().length > 0;
+    const passwordIsValid =
+      password.trim().length > 0;
 
-    //   const Response = await login(userData);
-    //   const { error } = Response;
-    //   if (error) {
-    //     setError(error);
-    //   } else {
-    //     console.log(Response);
-    //     history.replace("/account");
-    //   }
-    // } else if (!email && !password) {
-    //   return setError(
-    //     "Invalid Email or Password"
-    //   );
-    // } else if (!email || !email.includes("@")) {
-    //   return setError("Invalid Email");
-    // } else if (!password) {
-    //   return setError("Invalid Password");
-    // }
+    if (emailIsValid && passwordIsValid) {
+      setError("");
+
+      const Response = await login({
+        email,
+        password,
+      });
+      const { error } = Response || ""; //* check if an error occurred
+      if (error) {
+        setError(error);
+      } else {
+        return history.replace("/account");
+      }
+    } else if (
+      !emailIsValid &&
+      !passwordIsValid
+    ) {
+      return setError(
+        "Invalid Email or Password"
+      );
+    } else if (!emailIsValid) {
+      return setError("Invalid Email");
+    } else if (!passwordIsValid) {
+      return setError("Invalid Password");
+    }
   };
 
   return (
@@ -134,7 +139,7 @@ const LoginForm = () => {
           Forgot Password?
         </Link>
       </section>
-      <section
+      {/* <section
         className={styles["continue_with"]}
       >
         <hr />
@@ -142,75 +147,9 @@ const LoginForm = () => {
         <hr />
       </section>
       <ThirdPartyLogin />
-      <NoAccount />
+      <NoAccount />  */}
     </form>
   );
 };
 
 export default LoginForm;
-
-// import {
-//   useReducer,
-//   useEffect,
-//   useContext,
-// } from "react";
-
-//
-// import { AuthContext } from "../../store/auth-context";
-// import { formDefaultState } from "../../Reducers/FormDefaultState";
-// import FormReducer from "../../Reducers/FormReducer";
-// const LoginForm = () => {
-//   //* states
-//   const [formState, dispatchForm] = useReducer(
-//     FormReducer,
-//     formDefaultState
-//   );
-//   const changeEmailHandler = (event) => {
-//     const value = event.target.value;
-//     dispatchForm({
-//       type: "EMAIL_INPUT",
-//       value,
-//     });
-//   };
-
-//   const changePasswordHandler = (event) => {
-//     const value = event.target.value;
-//     dispatchForm({
-//       type: "PASSWORD_INPUT",
-//       value,
-//     });
-//   };
-
-//   //*context
-//   const authCtx = useContext(AuthContext);
-//   const clickSignUpHandler = () => {
-//     authCtx.onSaveLoginState(false, false, "");
-//     authCtx.onSignUp(true);
-//   };
-
-//   //*validity
-//   const {
-//     emailIsValid,
-//     passwordIsValid,
-//     formIsValid,
-//   } = formState;
-
-//   const submitFormHandler = (event) => {
-//     event.preventDefault();
-//     const loginDetails = {
-//       email: formState.emailValue,
-//       password: formState.passwordValue,
-//     };
-//     authCtx.onLogin(loginDetails);
-//   };
-
-//   useEffect(() => {
-//     const timeout = setTimeout(() => {
-//       dispatchForm({ type: "FORM_VALIDITY" });
-//     }, 500);
-//     return () => {
-//       clearTimeout(timeout);
-//     };
-//   }, [emailIsValid, passwordIsValid]);
-
-// export default LoginForm;
