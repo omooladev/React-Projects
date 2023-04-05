@@ -1,12 +1,4 @@
-/* global styles */
-button {
-  outline: none;
-  border: none;
-  cursor: pointer;
-}
-li {
-  list-style: none;
-}
+
 
 .container {
   background-color: white;
