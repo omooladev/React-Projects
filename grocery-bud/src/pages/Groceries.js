@@ -1,6 +1,8 @@
-import GroceriesCmp from "../Compo"
+import GroceryCmp from "../Components/Groceries/Groceries";
+import useTitle from "../hooks/useTitle";
 const Groceries = () => {
-  return <GroceriesCmp />;
+  useTitle("Groceries");
+  return <GroceryCmp />;
 };
 
 export default Groceries;

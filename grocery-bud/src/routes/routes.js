@@ -11,7 +11,7 @@ const Routes = () => {
         <Route path="/" exact>
           <Redirect to="/groceries" />
         </Route>
-        <Route path="/groceries">
+        <Route path="/groceries" exact>
           <GroceriesPage />
         </Route>
         <Route path="*">
