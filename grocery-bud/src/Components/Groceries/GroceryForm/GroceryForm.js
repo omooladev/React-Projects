@@ -1,27 +1,16 @@
-import {
-  useState,
-  useEffect,
-  useContext,
-} from "react";
+import { useState, useEffect, useContext } from "react";
 import { useHistory } from "react-router-dom";
 import { AuthContext } from "../../../store/auth-context";
 
 import Button from "../../UI/Button";
-import Input from "../../UI/Input";
 //? import statements
 import styles from "./GroceryForm.module.css";
 
 const GroceryForm = () => {
   const history = useHistory();
 
-  const {
-    isEditing,
-    editInfo,
-    onGetError,
-    onGetItem,
-    onEditItem,
-    onEditing,
-  } = useContext(AuthContext);
+  const { isEditing, editInfo, onGetError, onGetItem, onEditItem, onEditing } =
+    useContext(AuthContext);
   //* states
   const [item, setItem] = useState("");
 
@@ -57,23 +46,12 @@ const GroceryForm = () => {
     }
   };
   return (
-    <form
-      className={styles["grocery-form"]}
-      onSubmit={submitFormHandler}
-    >
-      <div className={styles["form-controls"]}>
-        <Input
-          type="text"
-          placeholder="e.g eggs"
-          value={item}
-          onChange={changeItemHandler}
-          className={styles["input"]}
-        />
+    <form className={styles["grocery-form"]} onSubmit={submitFormHandler}>
+      <div className={styles["form-control"]}>
+        <input type="text" placeholder="e.g eggs" value={item} onChange={changeItemHandler} />
       </div>
       <div className={styles["form-action"]}>
-        <Button type="submit">
-          {isEditing ? "Edit" : "Submit"}
-        </Button>
+        <Button type="submit">{isEditing ? "Edit" : "Submit"}</Button>
       </div>
     </form>
   );

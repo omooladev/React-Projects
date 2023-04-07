@@ -1,0 +1,17 @@
+.groceries_container {
+  max-width: 35rem;
+  width: 90vw;
+  background-color: white;
+  padding: 1rem 2rem;
+  margin: 4rem auto;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0px 0px 0px 2px rgb(214, 212, 212);
+}
+.groceries_container .grocery_header {
+  font-size: 1.5rem;
+  text-align: center;
+  padding: 0.5rem 0;
+}

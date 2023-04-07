@@ -3,8 +3,8 @@ import GroceryList from "./GroceryList/GroceryList";
 import styles from "./Groceries.module.css";
 const Groceries = () => {
   return (
-    <section>
-      <h1 class="grocery-header">Grocery Bud</h1>
+    <section className={styles.groceries_container}>
+      <h1 class={styles.grocery_header}>Grocery Bud</h1>
       <GroceryForm />
       <GroceryList />
     </section>
