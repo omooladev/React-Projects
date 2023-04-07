@@ -32,7 +32,7 @@
 
 .grocery-form .form-action button {
   width: 100%;
-  background-color: purple;
+  background-color: rgb(133, 11, 133);
   padding: 0.5rem;
   color: white;
   border-radius: 5px;
@@ -48,5 +48,8 @@
   .grocery-form .form-action {
     margin: 0;
     width: 5rem;
+  }
+  .grocery-form .form-action button:hover {
+    background-color: rgba(133, 11, 133, 0.8);
   }
 }

@@ -12,12 +12,15 @@ const GroceryForm = () => {
   const { isEditing, editInfo, onGetError, onGetItem, onEditItem, onEditing } =
     useContext(AuthContext);
   //* states
-  const [item, setItem] = useState("");
+  const [groceryItem, setGroceryItem] = useState("");
+  const [error, setError] = useState("");
 
   // functions
   const changeItemHandler = (event) => {
-    const item = event.target.value;
-    setItem(item);
+    const groceryItem = event.target.value;
+    setGroceryItem((prevItem) => {
+      return groceryItem;
+    });
   };
   useEffect(() => {
     if (isEditing) {
@@ -28,12 +31,10 @@ const GroceryForm = () => {
   const submitFormHandler = (event) => {
     event.preventDefault();
     if (!isEditing) {
-      if (item.trim().length === 0) {
-        const error = {
-          type: "error",
-          name: "please provide a value",
-        };
-        onGetError(error);
+      if (groceryItem.trim().length === 0) {
+        setError((prevError) => {
+          return "please provide a value";
+        });
       } else {
         setItem("");
         onGetItem(item);
@@ -50,8 +51,9 @@ const GroceryForm = () => {
       <div className={styles["form-control"]}>
         <input type="text" placeholder="e.g eggs" value={item} onChange={changeItemHandler} />
       </div>
+
       <div className={styles["form-action"]}>
-        <Button type="submit">{isEditing ? "Edit" : "Submit"}</Button>
+        <button type="submit">{isEditing ? "Edit" : "Submit"}</button>
       </div>
     </form>
   );
