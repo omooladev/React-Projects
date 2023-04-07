@@ -1,9 +1,6 @@
+import NotFoundCmp from "../Components/NotFound/NotFound";
 const NotFound = () => {
-  return (
-    <div className="not-found">
-      <h2>404 Page Not Found </h2>
-    </div>
-  );
+  return <NotFoundCmp />;
 };
 
 export default NotFound;
