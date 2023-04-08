@@ -1,16 +1,17 @@
 import { useState, useEffect, useContext } from "react";
 import { useHistory } from "react-router-dom";
 import { AuthContext } from "../../../store/auth-context";
-
-import Button from "../../UI/Button";
 //? import statements
 import styles from "./GroceryForm.module.css";
+import ErrorPopUp from "../../UI/ErrorPopUp";
+import { useDispatch } from "react-redux";
+import { appActions } from "../../../store/app";
 
 const GroceryForm = () => {
+  const dispatch = useDispatch();
   const history = useHistory();
 
-  const { isEditing, editInfo, onGetError, onGetItem, onEditItem, onEditing } =
-    useContext(AuthContext);
+  const { isEditing, editInfo, onGetItem, onEditItem, onEditing } = useContext(AuthContext);
   //* states
   const [groceryItem, setGroceryItem] = useState("");
   const [error, setError] = useState("");
@@ -24,7 +25,7 @@ const GroceryForm = () => {
   };
   useEffect(() => {
     if (isEditing) {
-      setItem(editInfo.item);
+      setGroceryItem(editInfo.groceryItem);
     }
   }, [editInfo, isEditing]);
 
@@ -36,20 +37,33 @@ const GroceryForm = () => {
           return "please provide a value";
         });
       } else {
-        setItem("");
-        onGetItem(item);
+        setGroceryItem("");
+        onGetItem(groceryItem);
       }
     } else {
-      onEditItem(item, editInfo.id);
-      setItem("");
+      onEditItem(groceryItem, editInfo.id);
+      setGroceryItem("");
       onEditing(false);
       history.push("/groceries");
     }
   };
+
+  useEffect(() => {
+    if (error) {
+      dispatch(appActions.makeBodyFixed({ bodyIsFixed: true }));
+    }
+  }, [error, dispatch]);
+
   return (
     <form className={styles["grocery-form"]} onSubmit={submitFormHandler}>
+      {error && <ErrorPopUp />}
       <div className={styles["form-control"]}>
-        <input type="text" placeholder="e.g eggs" value={item} onChange={changeItemHandler} />
+        <input
+          type="text"
+          placeholder="e.g eggs"
+          value={groceryItem}
+          onChange={changeItemHandler}
+        />
       </div>
 
       <div className={styles["form-action"]}>

@@ -5,7 +5,6 @@ import {
 import { useContext } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import { AuthContext } from "../../../store/auth-context";
-import Button from "../../UI/Button";
 
 import styles from "./GroceryItem.module.css";
 const GroceryItem = (props) => {
@@ -41,7 +40,7 @@ const GroceryItem = (props) => {
     <li className={styles["grocery-item"]}>
       <p>{item}</p>
       <div className={styles["button-container"]}>
-        <Button
+        <button
           type="button"
           onClick={() =>
             editItemHandler(true, id, item)
@@ -52,8 +51,8 @@ const GroceryItem = (props) => {
             className={styles["icon"]}
             id={styles["edit-icon"]}
           />
-        </Button>
-        <Button
+        </button>
+        <button
           type="button"
           onClick={() => deleteItemHandler(id)}
           disabled={isEditing ? true : false}
@@ -62,7 +61,7 @@ const GroceryItem = (props) => {
             className={styles["icon"]}
             id={styles["delete-icon"]}
           />
-        </Button>
+        </button>
       </div>
     </li>
   );
