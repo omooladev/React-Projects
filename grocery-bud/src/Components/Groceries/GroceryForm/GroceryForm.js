@@ -1,13 +1,16 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useCallback } from "react";
 import { useHistory } from "react-router-dom";
 import { AuthContext } from "../../../store/auth-context";
-//? import statements
-import styles from "./GroceryForm.module.css";
 import ErrorPopUp from "../../UI/ErrorPopUp";
-import { useDispatch } from "react-redux";
-import { appActions } from "../../../store/app";
+import { useDispatch, useSelector } from "react-redux";
+import { appActions } from "../../../store/appStore";
+import styles from "./GroceryForm.module.css";
+import useFixedBody from "../../../hooks/useFixedBody";
 
 const GroceryForm = () => {
+  const bodyIsFixed = useSelector((state) => state.app.bodyIsFixed);
+  useFixedBody(bodyIsFixed);
+
   const dispatch = useDispatch();
   const history = useHistory();
 
@@ -29,34 +32,48 @@ const GroceryForm = () => {
     }
   }, [editInfo, isEditing]);
 
-  const submitFormHandler = (event) => {
-    event.preventDefault();
-    if (!isEditing) {
-      if (groceryItem.trim().length === 0) {
-        setError((prevError) => {
-          return "please provide a value";
-        });
+  const submitFormHandler = useCallback(
+    (event) => {
+      event.preventDefault();
+      if (!isEditing) {
+        if (groceryItem.trim().length === 0) {
+          setError((prevError) => {
+            return "please provide a value";
+          });
+        } else {
+          setGroceryItem("");
+          onGetItem(groceryItem);
+        }
       } else {
+        onEditItem(groceryItem, editInfo.id);
         setGroceryItem("");
-        onGetItem(groceryItem);
+        onEditing(false);
+        history.push("/groceries");
       }
-    } else {
-      onEditItem(groceryItem, editInfo.id);
-      setGroceryItem("");
-      onEditing(false);
-      history.push("/groceries");
-    }
+    },
+    [history, groceryItem, editInfo, isEditing, onEditItem, onEditing, onGetItem]
+  );
+
+  const onSetError = () => {
+    setError("");
   };
+  const dispatchAppHandler = useCallback(
+    ({ bodyIsFixed }) => {
+      dispatch(appActions.makeBodyFixed({ bodyIsFixed }));
+    },
+    [dispatch]
+  );
 
   useEffect(() => {
     if (error) {
-      dispatch(appActions.makeBodyFixed({ bodyIsFixed: true }));
+      return dispatchAppHandler({ bodyIsFixed: true });
     }
-  }, [error, dispatch]);
-
+    dispatchAppHandler({ bodyIsFixed: false });
+    return () => {};
+  }, [error, dispatchAppHandler]);
   return (
     <form className={styles["grocery-form"]} onSubmit={submitFormHandler}>
-      {error && <ErrorPopUp />}
+      <ErrorPopUp error={error} onSetError={onSetError} />
       <div className={styles["form-control"]}>
         <input
           type="text"
