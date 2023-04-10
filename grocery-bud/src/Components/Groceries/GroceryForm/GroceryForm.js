@@ -1,20 +1,21 @@
-import { useState, useEffect, useContext, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useHistory } from "react-router-dom";
-import { AuthContext } from "../../../store/auth-context";
 import ErrorPopUp from "../../UI/ErrorPopUp";
 import { useDispatch, useSelector } from "react-redux";
 import { appActions } from "../../../store/appStore";
 import styles from "./GroceryForm.module.css";
 import useFixedBody from "../../../hooks/useFixedBody";
+import { itemsActions } from "../../../store/itemStore";
 
 const GroceryForm = () => {
   //* check if body is fixed
   useFixedBody(useSelector((state) => state.app.bodyIsFixed));
+  const { isEditing } = useSelector((state) => state.app);
 
   const dispatch = useDispatch();
   const history = useHistory();
 
-  const { isEditing, editInfo, onGetItem, onEditItem, onEditing } = useContext(AuthContext);
+  // const { isEditing, editInfo, onGetItem, onEditItem, onEditing } = useContext(AuthContext);
   //* states
   const [groceryItem, setGroceryItem] = useState("");
   const [error, setError] = useState("");
@@ -26,32 +27,32 @@ const GroceryForm = () => {
       return groceryItem;
     });
   };
-  useEffect(() => {
-    if (isEditing) {
-      setGroceryItem(editInfo.groceryItem);
-    }
-  }, [editInfo, isEditing]);
+  // useEffect(() => {
+  //   if (isEditing) {
+  //     setGroceryItem(editInfo.groceryItem);
+  //   }
+  // }, [editInfo, isEditing]);
 
   const submitFormHandler = useCallback(
     (event) => {
       event.preventDefault();
-      if (!isEditing) {
-        if (groceryItem.trim().length === 0) {
-          setError((prevError) => {
-            return "please provide a value";
-          });
-        } else {
-          setGroceryItem("");
-          onGetItem(groceryItem);
-        }
+
+      if (groceryItem.trim().length === 0) {
+        setError((prevError) => {
+          return "please provide a value";
+        });
       } else {
-        onEditItem(groceryItem, editInfo.id);
-        setGroceryItem("");
-        onEditing(false);
-        history.push("/groceries");
+        dispatch(itemsActions.onSaveGroceryItem({ id: Math.random(), itemName: groceryItem }));
       }
+
+      // } else {
+      //   onEditItem(groceryItem, editInfo.id);
+      //   setGroceryItem("");
+      //   onEditing(false);
+      //   history.push("/groceries");
+      // }
     },
-    [history, groceryItem, editInfo, isEditing, onEditItem, onEditing, onGetItem]
+    [dispatch, history, groceryItem, isEditing]
   );
 
   const onSetError = () => {
@@ -84,7 +85,7 @@ const GroceryForm = () => {
       </div>
 
       <div className={styles["form-action"]}>
-        <button type="submit">{isEditing ? "Edit" : "Submit"}</button>
+        <button type="submit">{"Submit"}</button>
       </div>
     </form>
   );
