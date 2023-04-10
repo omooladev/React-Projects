@@ -4,6 +4,7 @@ import styles from "./Groceries.module.css";
 const Groceries = () => {
   return (
     <section className={styles.groceries_container}>
+      
       <h1 className={styles.grocery_header}>Grocery Bud</h1>
       <GroceryForm />
       <GroceryList />

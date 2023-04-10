@@ -8,8 +8,8 @@ import styles from "./GroceryForm.module.css";
 import useFixedBody from "../../../hooks/useFixedBody";
 
 const GroceryForm = () => {
-  const bodyIsFixed = useSelector((state) => state.app.bodyIsFixed);
-  useFixedBody(bodyIsFixed);
+  //* check if body is fixed
+  useFixedBody(useSelector((state) => state.app.bodyIsFixed));
 
   const dispatch = useDispatch();
   const history = useHistory();

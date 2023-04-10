@@ -1,19 +1,17 @@
 import { Fragment, useCallback } from "react";
 import PopUp from "./PopUp";
-import { useDispatch } from "react-redux";
-import { appActions } from "../../store/appStore";
+import styles from "./ErrorPopUp.module.css";
 
 const ErrorPopUp = ({ error, onSetError }) => {
-  const dispatch = useDispatch();
   const closePopUpHandler = useCallback(() => {
     onSetError("");
-    dispatch(appActions.makeBodyFixed({ bodyIsFixed: false }));
-  }, [dispatch, onSetError]);
+  }, [onSetError]);
   return (
     <Fragment>
       {error && (
-        <PopUp onClick={closePopUpHandler}>
+        <PopUp onClick={closePopUpHandler} className={styles.error_popup}>
           <h1>Please provide a value</h1>
+          <button onClick={closePopUpHandler}>Ok</button>
         </PopUp>
       )}
     </Fragment>

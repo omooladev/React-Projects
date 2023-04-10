@@ -24,17 +24,12 @@
 .grocery-item .button-container .icon {
   font-size: 1rem;
 }
-.grocery-item
-  .button-container
-  button
-  .icon#edit-icon {
+.grocery-item .button-container button .icon#edit-icon {
   color: blue;
   opacity: 1;
 }
 
-.grocery-item
-  .button-container
-  .icon#delete-icon {
+.grocery-item .button-container .icon#delete-icon {
   color: red;
   opacity: 1;
 }
@@ -44,17 +39,11 @@
 .grocery-item .button-container button:disabled {
   cursor: not-allowed;
 }
-.grocery-item
-  .button-container
-  button:disabled
-  .icon#edit-icon {
+.grocery-item .button-container button:disabled .icon#edit-icon {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.grocery-item
-  .button-container
-  button:disabled
-  .icon#delete-icon {
+.grocery-item .button-container button:disabled .icon#delete-icon {
   opacity: 0.5;
   cursor: not-allowed;
 }

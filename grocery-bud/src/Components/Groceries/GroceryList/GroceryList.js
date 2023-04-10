@@ -9,8 +9,7 @@ const GroceryList = () => {
 
   return (
     <>
-      <div>
-        {" "}
+      <div className={styles.grocery_list}>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit obcaecati deleniti facilis.
         Delectus deleniti quod rerum earum explicabo repellat fuga labore voluptas beatae id minus
         mollitia et, sed necessitatibus tempore quis quas aliquid. Ullam illum rem cumque? Eum
