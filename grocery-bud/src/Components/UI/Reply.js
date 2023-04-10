@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
-import styles from "./Reply.module.css";
 import { useEffect } from "react";
 import { itemsActions } from "../../store/itemStore";
+import styles from "./Reply.module.css";
 const Reply = () => {
   const dispatch = useDispatch();
   const { type, message } = useSelector((state) => state.items.reply);

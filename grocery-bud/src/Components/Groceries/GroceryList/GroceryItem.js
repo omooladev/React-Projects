@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { useHistory, useRouteMatch } from "react-router-dom";
+import { useHistory} from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import { itemsActions } from "../../../store/itemStore";
@@ -11,7 +11,6 @@ const GroceryItem = (props) => {
   const isEditing = useSelector((state) => state.items.isEditing);
   const dispatch = useDispatch();
   const history = useHistory();
-  const match = useRouteMatch();
 
   const deleteItemHandler = useCallback(
     (id) => {
@@ -32,9 +31,9 @@ const GroceryItem = (props) => {
   const editItemHandler = useCallback(
     (id, itemName) => {
       dispatch(itemsActions.onEditing({ id, itemName }));
-      // history.push(`${match.url}/${id}`);
+      history.push(`${history.location.pathname}/${id}`);
     },
-    [dispatch]
+    [dispatch, history]
   );
   return (
     <li className={styles["grocery_item"]}>

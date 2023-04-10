@@ -3,6 +3,7 @@ import { Switch, Route, Redirect } from "react-router-dom";
 import SuspenseLoader from "../Components/Loaders/SuspenseLoader";
 import GroceriesPage from "../pages/Groceries";
 import NotFoundPage from "../pages/NotFound";
+import Grocery from "../pages/Grocery";
 
 const Routes = () => {
   return (
@@ -13,6 +14,9 @@ const Routes = () => {
         </Route>
         <Route path="/groceries" exact>
           <GroceriesPage />
+        </Route>
+        <Route path="/groceries/:groceryID" exact>
+          <Grocery/>
         </Route>
         <Route path="*">
           <NotFoundPage />
