@@ -7,6 +7,8 @@ const initialState = {
     { id: 3, itemName: "omosuyi adewole omosuyi fisherman programmer" },
     { id: 4, itemName: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbb aaaaaaa" },
   ],
+  editDetails: {},
+  reply: { type: null, message: "" },
   isEditing: false,
 };
 const itemsSlice = createSlice({
@@ -20,7 +22,11 @@ const itemsSlice = createSlice({
       state.groceryItems = action.payload;
     },
     onEditing: (state, action) => {
-      state.isEditing = action.payload.isEditing;
+      state.isEditing = true;
+      state.editDetails = action.payload;
+    },
+    onChangeReply: (state, action) => {
+      state.reply = action.payload;
     },
   },
 });
