@@ -19,10 +19,11 @@ const GroceryItem = (props) => {
         return groceryItem.id !== id;
       });
       dispatch(itemsActions.onDeleteGroceryItem(filteredItems));
+
       dispatch(
         itemsActions.onChangeReply({
           type: "success",
-          name: "item deleted successfully",
+          message: "item deleted successfully",
         })
       );
     },
