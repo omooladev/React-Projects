@@ -1,3 +1,8 @@
 .grocery_list {
   width: 100%;
+  overflow: hidden;
+}
+.grocery_list .no_item {
+  font-size: 1.2rem;
+  text-align: center;
 }

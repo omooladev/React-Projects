@@ -1,62 +1,58 @@
-.grocery-item {
+.grocery_item {
   margin: 1rem 0;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 0 0.5rem;
+  padding: 0.5rem;
+  width: 100%;
+  background-color: rgb(243, 240, 240);
 }
-.grocery-item li:hover {
+.grocery_item:hover {
   background-color: rgb(225, 224, 224);
   transition: 1s ease;
 }
-.grocery-item p {
-  flex-basis: 80%;
+.grocery_item p {
+  flex-basis: 60%;
   font-size: 1.2rem;
+  overflow: hidden;
 }
-.grocery-item .button-container {
-  flex-basis: 20%;
+.grocery_item .button_container {
+  width: 3.5rem;
   display: inherit;
   align-items: inherit;
   justify-content: inherit;
 }
 
-.grocery-item .button-container .icon {
+.grocery_item .button_container .icon {
   font-size: 1rem;
 }
-.grocery-item .button-container button .icon#edit-icon {
+.grocery_item .button_container button .icon#edit-icon {
   color: blue;
   opacity: 1;
 }
 
-.grocery-item .button-container .icon#delete-icon {
+.grocery_item .button_container .icon#delete-icon {
   color: red;
   opacity: 1;
 }
-.grocery-item .button-container button {
+.grocery_item .button_container button {
   cursor: pointer;
 }
-.grocery-item .button-container button:disabled {
+.grocery_item .button_container button:disabled {
   cursor: not-allowed;
 }
-.grocery-item .button-container button:disabled .icon#edit-icon {
+.grocery_item .button_container button:disabled .icon#edit-icon {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.grocery-item .button-container button:disabled .icon#delete-icon {
+.grocery_item .button_container button:disabled .icon#delete-icon {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-@media (min-width: 500px) {
-  .grocery-item {
-    background-color: rgb(243, 240, 240);
-    padding: 0.5rem;
-  }
-  .grocery-item p {
-    flex-basis: 90%;
-  }
-  .grocery-item .button-container {
-    flex-basis: 10%;
+@media (min-width: 400px) {
+  .grocery_item p {
+    flex-basis: 70%;
   }
 }
