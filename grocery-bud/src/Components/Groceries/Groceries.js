@@ -9,6 +9,7 @@ import { itemsActions } from "../../store/itemStore";
 
 const Groceries = () => {
   const dispatch = useDispatch();
+  const groceryItems = useSelector((state) => state.items.groceryItems);
   const isEditing = useSelector((state) => state.items.isEditing);
   const editDetails = useSelector((state) => state.items.editDetails);
   const clearItemsHandler = useCallback(() => {
@@ -30,7 +31,11 @@ const Groceries = () => {
       {!isEditing && (
         <>
           <GroceryList />
-          <button onClick={clearItemsHandler}>Clear Items</button>
+          {groceryItems.length > 0 && (
+            <button onClick={clearItemsHandler} className={styles.clear_items}>
+              Clear Items
+            </button>
+          )}
         </>
       )}
     </section>
