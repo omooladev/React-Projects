@@ -18,7 +18,8 @@ const GroceryItem = (props) => {
         return groceryItem.id !== id;
       });
       dispatch(itemsActions.onDeleteGroceryItem(filteredItems));
-      localStorage.removeItem("grocery-bud");
+      localStorage.setItem("grocery-bud", JSON.stringify(filteredItems));
+
       dispatch(
         itemsActions.onChangeReply({
           type: "success",
