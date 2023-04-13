@@ -18,6 +18,11 @@ const itemsSlice = createSlice({
     onSaveGroceryItem: (state, action) => {
       state.groceryItems = [action.payload, ...state.groceryItems];
     },
+    onSaveGroceryItems: (state, action) => {
+      state.isEditing = false;
+      state.editDetails = {};
+      state.groceryItems = action.payload;
+    },
     onDeleteGroceryItem: (state, action) => {
       state.groceryItems = action.payload;
     },

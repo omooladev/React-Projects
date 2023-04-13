@@ -10,12 +10,13 @@ import { itemsActions } from "../../../store/itemStore";
 const GroceryForm = () => {
   //* check if body is fixed
   useFixedBody(useSelector((state) => state.app.bodyIsFixed));
+  const groceryItems = useSelector((state) => state.items.groceryItems);
   const isEditing = useSelector((state) => state.items.isEditing);
   const editDetails = useSelector((state) => state.items.editDetails);
   const dispatch = useDispatch();
   const history = useHistory();
 
-  const [groceryItem, setGroceryItem] = useState("");
+  const [groceryItem, setGroceryItem] = useState(isEditing ? editDetails.itemName : "");
   const [error, setError] = useState("");
 
   // functions
@@ -30,7 +31,28 @@ const GroceryForm = () => {
     (event) => {
       event.preventDefault();
       if (isEditing) {
-        return;
+        if (groceryItem.trim().length === 0) {
+          return setError((prevError) => {
+            return "please provide a value";
+          });
+        }
+        const newItem = groceryItem;
+
+        const newItems = groceryItems.map((groceryItem) => {
+          if (groceryItem.id === editDetails.id) {
+            return { id: editDetails.id, itemName: newItem };
+          }
+          return groceryItem;
+        });
+        dispatch(itemsActions.onSaveGroceryItems(newItems));
+
+        history.push("/groceries");
+        dispatch(
+          itemsActions.onChangeReply({
+            type: "success",
+            message: "Edited Item successfully",
+          })
+        );
       } else {
         if (groceryItem.trim().length === 0) {
           setError((prevError) => {
@@ -40,15 +62,8 @@ const GroceryForm = () => {
           dispatch(itemsActions.onSaveGroceryItem({ id: Math.random(), itemName: groceryItem }));
         }
       }
-
-      // } else {
-      //   onEditItem(groceryItem, editInfo.id);
-      //   setGroceryItem("");
-      //   onEditing(false);
-      //   history.push("/groceries");
-      // }
     },
-    [dispatch, groceryItem, isEditing]
+    [dispatch, groceryItem, isEditing, editDetails, groceryItems, history]
   );
 
   const onSetError = () => {
@@ -68,11 +83,7 @@ const GroceryForm = () => {
     dispatchAppHandler({ bodyIsFixed: false });
     return () => {};
   }, [error, dispatchAppHandler]);
-  useEffect(() => {
-    if (isEditing) {
-      setGroceryItem(editDetails.itemName);
-    }
-  }, [editDetails, isEditing]);
+
   return (
     <form className={styles["grocery-form"]} onSubmit={submitFormHandler}>
       <ErrorPopUp error={error} onSetError={onSetError} />
