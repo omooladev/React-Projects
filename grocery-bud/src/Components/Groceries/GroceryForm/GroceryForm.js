@@ -10,13 +10,11 @@ import { itemsActions } from "../../../store/itemStore";
 const GroceryForm = () => {
   //* check if body is fixed
   useFixedBody(useSelector((state) => state.app.bodyIsFixed));
-  const { isEditing } = useSelector((state) => state.app);
-
+  const isEditing = useSelector((state) => state.items.isEditing);
+  const editDetails = useSelector((state) => state.items.editDetails);
   const dispatch = useDispatch();
   const history = useHistory();
 
-  // const { isEditing, editInfo, onGetItem, onEditItem, onEditing } = useContext(AuthContext);
-  //* states
   const [groceryItem, setGroceryItem] = useState("");
   const [error, setError] = useState("");
 
@@ -27,22 +25,20 @@ const GroceryForm = () => {
       return groceryItem;
     });
   };
-  // useEffect(() => {
-  //   if (isEditing) {
-  //     setGroceryItem(editInfo.groceryItem);
-  //   }
-  // }, [editInfo, isEditing]);
 
   const submitFormHandler = useCallback(
     (event) => {
       event.preventDefault();
-
-      if (groceryItem.trim().length === 0) {
-        setError((prevError) => {
-          return "please provide a value";
-        });
+      if (isEditing) {
+        return;
       } else {
-        dispatch(itemsActions.onSaveGroceryItem({ id: Math.random(), itemName: groceryItem }));
+        if (groceryItem.trim().length === 0) {
+          setError((prevError) => {
+            return "please provide a value";
+          });
+        } else {
+          dispatch(itemsActions.onSaveGroceryItem({ id: Math.random(), itemName: groceryItem }));
+        }
       }
 
       // } else {
@@ -52,7 +48,7 @@ const GroceryForm = () => {
       //   history.push("/groceries");
       // }
     },
-    [dispatch, history, groceryItem, isEditing]
+    [dispatch, groceryItem, isEditing]
   );
 
   const onSetError = () => {
@@ -72,6 +68,11 @@ const GroceryForm = () => {
     dispatchAppHandler({ bodyIsFixed: false });
     return () => {};
   }, [error, dispatchAppHandler]);
+  useEffect(() => {
+    if (isEditing) {
+      setGroceryItem(editDetails.itemName);
+    }
+  }, [editDetails, isEditing]);
   return (
     <form className={styles["grocery-form"]} onSubmit={submitFormHandler}>
       <ErrorPopUp error={error} onSetError={onSetError} />
@@ -85,7 +86,7 @@ const GroceryForm = () => {
       </div>
 
       <div className={styles["form-action"]}>
-        <button type="submit">{"Submit"}</button>
+        <button type="submit">{isEditing ? "Edit" : "Submit"}</button>
       </div>
     </form>
   );
