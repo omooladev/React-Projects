@@ -1,79 +1,109 @@
-import {
-  useState,
-  useEffect,
-  useContext,
-} from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useHistory } from "react-router-dom";
-import { AuthContext } from "../../../store/auth-context";
-
-import Button from "../../UI/Button";
-import Input from "../../UI/Input";
-//? import statements
+import ErrorPopUp from "../../UI/ErrorPopUp";
+import { useDispatch, useSelector } from "react-redux";
+import { appActions } from "../../../store/appStore";
 import styles from "./GroceryForm.module.css";
+import useFixedBody from "../../../hooks/useFixedBody";
+import { itemsActions } from "../../../store/itemStore";
 
 const GroceryForm = () => {
+  //* check if body is fixed
+  useFixedBody(useSelector((state) => state.app.bodyIsFixed));
+  const groceryItems = useSelector((state) => state.items.groceryItems);
+  const isEditing = useSelector((state) => state.items.isEditing);
+  const editDetails = useSelector((state) => state.items.editDetails);
+  const dispatch = useDispatch();
   const history = useHistory();
 
-  const {
-    isEditing,
-    editInfo,
-    onGetError,
-    onGetItem,
-    onEditItem,
-    onEditing,
-  } = useContext(AuthContext);
-  //* states
-  const [item, setItem] = useState("");
+  const [groceryItem, setGroceryItem] = useState(isEditing ? editDetails.itemName : "");
+  const [error, setError] = useState("");
 
   // functions
   const changeItemHandler = (event) => {
-    const item = event.target.value;
-    setItem(item);
+    const groceryItem = event.target.value;
+    setGroceryItem((prevItem) => {
+      return groceryItem;
+    });
   };
-  useEffect(() => {
-    if (isEditing) {
-      setItem(editInfo.item);
-    }
-  }, [editInfo, isEditing]);
 
-  const submitFormHandler = (event) => {
-    event.preventDefault();
-    if (!isEditing) {
-      if (item.trim().length === 0) {
-        const error = {
-          type: "error",
-          name: "please provide a value",
-        };
-        onGetError(error);
+  const submitFormHandler = useCallback(
+    (event) => {
+      event.preventDefault();
+      if (isEditing) {
+        if (groceryItem.trim().length === 0) {
+          return setError((prevError) => {
+            return "please provide a value";
+          });
+        }
+        const newItem = groceryItem;
+
+        const newItems = groceryItems.map((groceryItem) => {
+          if (groceryItem.id === editDetails.id) {
+            return { id: editDetails.id, itemName: newItem };
+          }
+          return groceryItem;
+        });
+        
+        dispatch(itemsActions.onSaveGroceryItems(newItems));
+        localStorage.setItem("grocery-bud", JSON.stringify(newItems));
+
+        history.push("/groceries");
+        dispatch(
+          itemsActions.onChangeReply({
+            type: "success",
+            message: "Edited Item successfully",
+          })
+        );
       } else {
-        setItem("");
-        onGetItem(item);
+        if (groceryItem.trim().length === 0) {
+          setError((prevError) => {
+            return "please provide a value";
+          });
+        } else {
+          dispatch(itemsActions.onSaveGroceryItem({ id: Math.random(), itemName: groceryItem }));
+          localStorage.setItem(
+            "grocery-bud",
+            JSON.stringify([{ id: Math.random(), itemName: groceryItem }, ...groceryItems])
+          );
+        }
       }
-    } else {
-      onEditItem(item, editInfo.id);
-      setItem("");
-      onEditing(false);
-      history.push("/groceries");
-    }
+    },
+    [dispatch, groceryItem, isEditing, editDetails, groceryItems, history]
+  );
+
+  const onSetError = () => {
+    setError("");
   };
+  const dispatchAppHandler = useCallback(
+    ({ bodyIsFixed }) => {
+      dispatch(appActions.makeBodyFixed({ bodyIsFixed }));
+    },
+    [dispatch]
+  );
+
+  useEffect(() => {
+    if (error) {
+      return dispatchAppHandler({ bodyIsFixed: true });
+    }
+    dispatchAppHandler({ bodyIsFixed: false });
+    return () => {};
+  }, [error, dispatchAppHandler]);
+
   return (
-    <form
-      className={styles["grocery-form"]}
-      onSubmit={submitFormHandler}
-    >
-      <div className={styles["form-controls"]}>
-        <Input
+    <form className={styles["grocery-form"]} onSubmit={submitFormHandler}>
+      <ErrorPopUp error={error} onSetError={onSetError} />
+      <div className={styles["form-control"]}>
+        <input
           type="text"
           placeholder="e.g eggs"
-          value={item}
+          value={groceryItem}
           onChange={changeItemHandler}
-          className={styles["input"]}
         />
       </div>
+
       <div className={styles["form-action"]}>
-        <Button type="submit">
-          {isEditing ? "Edit" : "Submit"}
-        </Button>
+        <button type="submit">{isEditing ? "Edit" : "Submit"}</button>
       </div>
     </form>
   );

@@ -1,9 +1,8 @@
+import NotFoundCmp from "../Components/NotFound/NotFound";
+import useTitle from "../hooks/useTitle";
 const NotFound = () => {
-  return (
-    <div className="not-found">
-      <h2>404 Page Not Found </h2>
-    </div>
-  );
+  useTitle("Page Not Found");
+  return <NotFoundCmp />;
 };
 
 export default NotFound;

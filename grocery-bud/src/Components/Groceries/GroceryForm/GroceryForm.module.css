@@ -1,43 +1,55 @@
 .grocery-form {
+  padding: 1rem 0;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 0;
-  margin: 1rem 0;
-  flex-wrap: wrap;
+  width: 100%;
 }
-
-.grocery-form .form-controls {
-  flex-basis: 60%;
+.grocery-form .form-control {
+  width: 100%;
+  margin: 0.5rem 0;
 }
-.input {
-  background-color: rgb(217, 236, 246);
+.grocery-form .form-control input {
   padding: 0.5rem 0.6rem;
-  border: 1px solid white;
   width: 100%;
   font-size: 1rem;
+  background-color: #eee;
+  border: 1px solid #eee;
+  border-radius: 5px;
+  margin: 0.5rem 0;
 }
-.input:focus {
-  border: 1px solid rgb(112, 108, 108);
+.grocery-form .form-control input:focus {
+  outline: none;
+  border: none;
+  border: 1px solid rgb(133, 11, 133);
 }
 
 .grocery-form .form-action {
-  flex-basis: 20%;
-}
-
-.form-action button {
+  margin: 0.5rem 0;
   width: 100%;
-  background-color: rgb(140, 195, 224);
-  padding: 0.5rem;
-  color: rgb(19, 18, 18);
 }
 
-@media (min-width: 400px) {
-  .grocery-form .form-controls {
-    flex-basis: 70%;
+.grocery-form .form-action button {
+  width: 100%;
+  background-color: rgb(133, 11, 133);
+  padding: 0.5rem;
+  color: white;
+  border-radius: 5px;
+}
+@media (min-width: 600px) {
+  .grocery-form {
+    flex-direction: row;
   }
-  .grocery-form .form-controls input {
-    font-size: 1.2rem;
+  .grocery-form .form-control {
+    width: 23rem;
+    margin: 0;
+  }
+  .grocery-form .form-action {
+    margin: 0;
+    width: 5rem;
+  }
+  .grocery-form .form-action button:hover {
+    background-color: rgba(133, 11, 133, 0.8);
   }
 }

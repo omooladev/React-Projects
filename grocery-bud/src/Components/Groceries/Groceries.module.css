@@ -1,0 +1,27 @@
+.groceries_container {
+  /* position: relative; */
+  max-width: 35rem;
+  width: 90vw;
+  height: auto;
+  background-color: white;
+  padding: 1rem 2rem;
+  margin: 4rem auto;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0px 0px 0px 2px rgb(214, 212, 212);
+  overflow: hidden;
+}
+/* .groceries_container .groceryHeader_Form {
+  top: 0;
+  left: 0;
+  width: 100%;
+  position: sticky;
+  height: 20vh;
+} */
+.groceries_container .groceryHeader_Form .grocery_header {
+  font-size: 1.5rem;
+  text-align: center;
+  padding: 0.5rem 0;
+}
