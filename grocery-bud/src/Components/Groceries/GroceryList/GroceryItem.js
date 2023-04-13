@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { useHistory} from "react-router-dom";
+import { useHistory } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import { itemsActions } from "../../../store/itemStore";
@@ -30,7 +30,7 @@ const GroceryItem = (props) => {
   );
   const editItemHandler = useCallback(
     (id, itemName) => {
-      dispatch(itemsActions.onEditing({ id, itemName }));
+      dispatch(itemsActions.onEditing({ isEditing: true, editDetails: { id, itemName } }));
       history.push(`${history.location.pathname}/${id}`);
     },
     [dispatch, history]

@@ -22,8 +22,8 @@ const itemsSlice = createSlice({
       state.groceryItems = action.payload;
     },
     onEditing: (state, action) => {
-      state.isEditing = true;
-      state.editDetails = action.payload;
+      state.isEditing = action.payload.isEditing;
+      state.editDetails = action.payload.editDetails;
     },
     onChangeReply: (state, action) => {
       state.reply = action.payload;

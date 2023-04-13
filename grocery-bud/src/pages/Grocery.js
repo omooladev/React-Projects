@@ -13,7 +13,7 @@ const Grocery = () => {
   const getGroceryItem = useCallback(() => {
     const groceryItem = groceryItems.find((groceryItem) => groceryItem.id.toString() === groceryID);
     if (groceryItem) {
-      dispatch(itemsActions.onEditing(groceryItem));
+      dispatch(itemsActions.onEditing({ isEditing: true, editDetails: groceryItem }));
       return;
     }
     history.push("/not_found");
