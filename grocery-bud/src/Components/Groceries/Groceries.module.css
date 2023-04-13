@@ -25,3 +25,10 @@
   text-align: center;
   padding: 0.5rem 0;
 }
+
+.clear_items {
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+  background-color: transparent;
+  color:rgb(133, 11, 133);
+}
