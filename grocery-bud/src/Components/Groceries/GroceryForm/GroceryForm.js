@@ -44,7 +44,9 @@ const GroceryForm = () => {
           }
           return groceryItem;
         });
+        
         dispatch(itemsActions.onSaveGroceryItems(newItems));
+        localStorage.setItem("grocery-bud", JSON.stringify(newItems));
 
         history.push("/groceries");
         dispatch(
@@ -60,6 +62,10 @@ const GroceryForm = () => {
           });
         } else {
           dispatch(itemsActions.onSaveGroceryItem({ id: Math.random(), itemName: groceryItem }));
+          localStorage.setItem(
+            "grocery-bud",
+            JSON.stringify([{ id: Math.random(), itemName: groceryItem }, ...groceryItems])
+          );
         }
       }
     },

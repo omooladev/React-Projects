@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const groceryItems = JSON.parse(localStorage.getItem("grocery-bud")) || [];
 const initialState = {
-  groceryItems: [],
+  groceryItems,
   editDetails: {},
   reply: { type: null, message: "" },
   isEditing: false,
