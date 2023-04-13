@@ -1,10 +1,12 @@
 import { useCallback, useEffect } from "react";
 import { useHistory, useParams } from "react-router-dom";
 import GroceryCmp from "../Components/Grocery/Grocery";
+import useTitle from "../hooks/useTitle";
 import { useDispatch, useSelector } from "react-redux";
 import { itemsActions } from "../store/itemStore";
 
 const Grocery = () => {
+  useTitle("Edit Page");
   const params = useParams();
   const history = useHistory();
   const dispatch = useDispatch();

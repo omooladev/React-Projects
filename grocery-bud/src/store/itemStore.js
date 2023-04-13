@@ -1,12 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  groceryItems: [
-    { id: 1, itemName: "olawole" },
-    { id: 2, itemName: "omosuyi adewole omosuyi" },
-    { id: 3, itemName: "omosuyi adewole omosuyi fisherman programmer" },
-    { id: 4, itemName: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbb aaaaaaa" },
-  ],
+  groceryItems: [],
   editDetails: {},
   reply: { type: null, message: "" },
   isEditing: false,
