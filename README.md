@@ -1,5 +1,21 @@
 # React Projects
 
-## This is a list of all of the projects i created while learning ReactJs
+A collection of projects built to test and enhance React skills.
 
-### All projects here are highly responsive and mobile friendly
+**GitHub:** [omooladev/React-Projects](https://github.com/omooladev/React-Projects)
+
+## Projects
+
+| # | Project | Description | README |
+|---|---------|-------------|--------|
+| 01 | Accordion | FAQ accordion with expandable/collapsible question-answer pairs | [README](accordion/README.md) |
+| 02 | Birthday App | Displays a list of people with birthdays today with ability to clear the list | [README](birthday-app/README.md) |
+| 03 | City Tours | Browse tours fetched from an API with delete and refresh functionality | [README](city-tours/README.md) |
+| 04 | Expense Tracker | Track personal expenses with year filtering and ability to add new entries | [README](expense-tracker/README.md) |
+| 05 | Grocery Bud | Full-featured grocery list manager with Redux, routing, and local storage | [README](grocery-bud/README.md) |
+| 06 | Legal Landing Page | Professional landing page for a legal services firm with contact form | [README](legal-landing-page/README.md) |
+| 07 | Login App | Complete authentication system with login and multi-step signup forms | [README](login-app/README.md) |
+| 08 | Menu | Restaurant menu display with category filtering | [README](menu/README.md) |
+| 09 | Notification Page | Social notification center with unread count and dynamic message types | [README](notification-page/README.md) |
+| 10 | Reviews | Carousel-style review display with navigation and random selection | [README](reviews/README.md) |
+| 11 | Tabs | Tabbed work history display with data fetched from an API | [README](tabs/README.md) |
